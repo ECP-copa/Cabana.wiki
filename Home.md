@@ -1,6 +1,8 @@
 # Cabana - A Co-Designed Library for Exascale Particle Simulations
 
-Cabana provides particle data structures and algorithms for implementing large-scale threaded and distributed physics codes on modern heterogeneous high performance computing architectures.
+Cabana is a performance portable library for particle-based simulations. It provides particle data structures, algorithms, and utilities to enable simulations on a variety of platforms included many-core architectures and GPUs.
+
+Cabana is developed as part of the Co-Design Center for Particle Applications (CoPA) within the Exascale Computing Project (ECP) under the U.S. Department of Energy. CoPA is a multi-institution project with developers from ORNL, LANL, SNL, LLNL, PPNL, and ANL.
 
 ## [Configure, Build, and Test](https://github.com/ECP-copa/Cabana/wiki/Configure,-Build,-and-Test)
 
