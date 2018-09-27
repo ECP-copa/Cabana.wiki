@@ -12,3 +12,4 @@ This is the best resource for information on how to configure, build, and test C
 
 The Cabana programming guide covers core library concepts and directed examples of using the library API.
 
+## [Basic memory layout of particle data structure](https://github.com/ECP-copa/Cabana/wiki/Basic-memory-layout-of-particle-data-structure)
