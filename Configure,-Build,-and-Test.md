@@ -1,0 +1,1 @@
+The following is a guide for configuring, building, and testing Cabana on a variety of computing platforms.
