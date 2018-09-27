@@ -1,1 +1,1 @@
-The Cabana programming covers core concepts, the library API, and examples of library usage.
+The Cabana programming covers core concepts and directed examples of using library API.
