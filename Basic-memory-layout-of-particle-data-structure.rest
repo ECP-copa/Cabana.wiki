@@ -31,41 +31,16 @@ precision position, and an integer material id:
        int matid;
    };
 
-An AoS is then very simply a dynamic array of these structs
-(e.g. ``std::vector<Particle>``). From a programming point of view this is
+An AoS is then very simply an array of the struct
+(e.g. ``std::vector<Particle>``). This particle data structure fits well with object-oriented programming paradigm, and is commonly employed in many legacy particle codes.  From a programming point of view this is
 very convenient as the data for a single particle is encapsulated in one data
 structure. For example, basic operations such as sorting can be performed with
 many standard library routines and communicating particles between MPI ranks
 is simple as the contiguous nature of particle data allows for easy
 serialization.
 
-An SoA is an inversion of the AoS principle. We can very easily re-write our
-``Particle`` struct from before to now be a Struct-of-Arrays:
-
-.. highlight:: c++
-
-::
-
-   struct ParticleArray
-   {
-       std::vector<double> vel_x;
-       std::vector<double> vel_y;
-       std::vector<double> vel_z;
-       std::vector<float> pos_x;
-       std::vector<float> pos_y;
-       std::vector<float> pos_z;
-       std::vector<int> matid;
-   };
-
-Here each data member is now a dynamic array holding the data for each
-particle instead of an individual particle. In the context of performance, one
-can see how looping over this data structure and performing operations on
-particles will produce a very different memory access pattern than loops over
-an AoS (e.g. ``std::vector<Particle>``).
-
-An AoSoA is a generalization of both of these principles. First consider an
-SoA of fixed size, ``ARRAY_SIZE``, where ``ARRAY_SIZE`` is typically much
-smaller than the total number of particles:
+An SoA is an inversion of the AoS principle. We re-write our
+``Particle`` struct from before to now be a Struct-of-Arrays, e.g.:
 
 .. highlight:: c++
 
@@ -82,7 +57,10 @@ smaller than the total number of particles:
        int matid[ARRAY_SIZE];
    };
 
-An AoSoA is then simply a dynamic array of these fixed-size SoA data
+Here each data member is an array holding the data for a few
+particles instead of an individual particle. In the context of performance, looping over this data structure will incur a very different memory access pattern than that of an AoS (e.g. ``std::vector<Particle>``).
+
+An AoSoA is a generalization of both of these principles. It is simply an array of SoA data
 structures (e.g. ``std::vector<SoA>``). Conveniently, this type of data
 structure encapsulates both AoS and SoA memory access patterns by simply
 altering the ``ARRAY_SIZE``:
@@ -92,8 +70,8 @@ altering the ``ARRAY_SIZE``:
   SoA.
 
 When ``ARRAY_SIZE`` is somewhere in between 1 and the number of particles,
-different types of memory access patterns can be exposed allowing for better
-performance both on different architectures and in different types of
+different types of memory access patterns can be exposed allowing for 
+performance tuning both on different architectures and in different types of
 computational kernels. In addition, the 2-dimensional nature of this data
 structure exposes opportunities for additional types of parallelism on
 architectures that support 2-dimensional thread indexing concepts.
