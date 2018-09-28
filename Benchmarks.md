@@ -1,0 +1,1 @@
+The goal of benchmarks is to ensure high performance of the library infrastructure.
