@@ -15,3 +15,7 @@ The Cabana programming guide covers core library concepts and directed examples 
 ## [Basic memory layout of particle data structure](https://github.com/ECP-copa/Cabana/wiki/Basic-memory-layout-of-particle-data-structure)
 
 The Cabana library builds in AOSOA (array-of-struct-of-array) as the basic memory layout of particle data structure.
+
+## [Benchmarks](https://github.com/ECP-copa/Cabana/wiki/Benchmarks)
+
+The goal of benchmarks is to ensure high performance of the library infrastructure.
