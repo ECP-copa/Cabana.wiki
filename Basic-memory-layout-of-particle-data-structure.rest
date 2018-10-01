@@ -553,7 +553,7 @@ A visual representation of this data layout is given in the following figure:
 
 .. _fig:aosoa:pointers_and_strings:
 
-.. figure:: ./AoSoA_images/PointersAndStrides.png
+.. figure:: ./images/PointersAndStrides.png
 
    **AoSoA pointers and strides.** *The raw data block of an AoSoA can be
    interpreted as a raw pointer to a block of data of the same type as any one
