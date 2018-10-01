@@ -1,9 +1,6 @@
 .. role:: cpp(code)
    :language: c++
 
-Portable Performance
-====================
-
 Cabana is designed and implemented for portable performance, meaning that the
 user programs with the library through a single interface while implementation
 details allow the library to execute on multiple node architectures in a
