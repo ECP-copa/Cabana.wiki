@@ -1,9 +1,6 @@
 .. role:: cpp(code)
    :language: c++
 
-On-Node Parallelism
-===================
-
 Expression of on-node parallelism in Cabana allows for the execution of
 parallel kernels on AoSoA data through a single interface which dispatches the
 kernel to the appropriate back-end threading implementation (e.g. OpenMP or
