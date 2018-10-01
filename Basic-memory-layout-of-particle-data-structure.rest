@@ -79,7 +79,7 @@ architectures that support 2-dimensional thread indexing concepts.
 To further elucidate the difference between the data structures consider the
 following figure:
 
-.. figure:: ./imiages/aosoa_layout.png
+.. figure:: ./images/aosoa_layout.png
    :width: 75%
 
    **A comparison of data layouts in Array-of-Structs (AoS), Struct-of-Arrays
