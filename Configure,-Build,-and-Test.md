@@ -1,3 +1,7 @@
+# Warning 
+**While some of this information is still useful, it has largely been deprecated and replaced by these [Build Instructions](https://github.com/ECP-copa/Cabana/wiki/Build-Instructions)**
+
+# Page
 The following is a guide for configuring, building, and testing Cabana on a variety of computing platforms.
 
 ## Dependencies
