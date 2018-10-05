@@ -21,7 +21,7 @@ struct SoA;
 
 ### Examples
 
-Example: [Tuple Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstSoA.hpp)
+Example: [SoA Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstSoA.hpp)
 
 ```C++
   using T0 = float[3];
