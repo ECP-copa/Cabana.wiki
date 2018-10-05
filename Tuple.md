@@ -29,3 +29,5 @@ Example: [Tuple Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/u
   using DataTypes = Cabana::MemberTypes<T0,T1>;
   using Tuple_t = Cabana::Tuple<DataTypes>;
 ```
+
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
