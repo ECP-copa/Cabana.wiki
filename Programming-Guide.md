@@ -2,7 +2,7 @@ The Cabana programming covers core concepts and directed examples of using libra
 
 Main User Elements:
 
-1. [Tuple]((https://github.com/ECP-copa/Cabana/wiki/Programming-Guide/Tuple))
+1. [Tuple](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide/Tuple)
 2. SoA
 3. AoSoA
 4. Slice
