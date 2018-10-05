@@ -1,6 +1,6 @@
 ## Overview 
 
-An `AoSoA` holds a subset of particle fields together in a logical collection that has the ability to be contiguous in memory.
+An `AoSoA` represents tuples and their data via an array-of-structs-of-arrays.
 
 ## Implementation
 
@@ -11,13 +11,15 @@ Usage: To store a vectorization-friendly collections of contiguous elements that
 ### Interface
 
 ```C++
-template<int VectorLength, typename... Types>
-struct SoA;
+template<class DataTypes,
+         class MemorySpace,
+         int VectorLength>
+class AoSoA
 ```
 
 ### Parameters
-- `Vector Length`: Size of `SoA` vector length -- the number of each element contiguous in memory
-- `Types`: The data type stored in the `SoA` 
+- `Data Types`: The data type stored in collections of underyling `SoA`s 
+- `Memory Space`: The memory space on which to allocate the data
 
 ### Examples
 
