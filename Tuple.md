@@ -8,8 +8,6 @@ Header File: [Cabana_Tuple.hpp](https://github.com/ECP-copa/Cabana/blob/master/c
 
 Usage: To describe a collection of typed elements, to be used as the underlying data types in vies/
 
-Example: [Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstTuple.hpp)
-
 ### Interface
 
 ```C++
@@ -19,4 +17,15 @@ struct Tuple<MemberTypes<Types...> >
 ```
 
 ### Parameters
-`Types` ...
+- `Types`: Define the datatypes to be stored in the `Tuple`. This can be any POD type who's size is known at compile time.
+
+### Examples
+
+Example: [Tuple Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstTuple.hpp)
+
+```C++
+  using T0 = float[3];
+  using T1 = double;
+  using DataTypes = Cabana::MemberTypes<T0,T1>;
+  using Tuple_t = Cabana::Tuple<DataTypes>;
+```
