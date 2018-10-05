@@ -1,3 +1,5 @@
+NOTE: The data on these pages is provisional, please open an issue if something is miss-leading or could be better clarified.
+
 The Cabana programming covers core concepts and directed examples of using library API.
 
 Main User Elements:
