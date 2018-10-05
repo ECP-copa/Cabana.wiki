@@ -6,7 +6,7 @@ An `SoA` holds a subset of particle fields together in a logical collection that
 
 Header File: [Cabana_SoA.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_SoA.hpp)
 
-Usage: To describe a collection of typed elements, to be used as the underlying data types in vies/
+Usage: To store a vectorization-friendly collections of contiguous elements that exhibit good alignment. 
 
 ### Interface
 
