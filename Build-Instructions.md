@@ -85,7 +85,7 @@ The following shows how to build a simple working version of Cabana that operate
 
 If you prefer to use an existing install of Kokkos, please do so but ensure it has GPU support enabled.
 
-Please note, you can also obtain Kokkos from spack if desired (using +cuda). 
+Please note, you can also obtain Kokkos from spack if desired (using `+cuda`). 
 
 *You will also need an install of CUDA, which can normally be loaded from a module*
 
