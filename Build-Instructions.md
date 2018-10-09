@@ -134,6 +134,7 @@ To build Kokkos manually:
     make install
 ```
 
+You may also need to set `export NVCC_DEFAULT_COMPILER_WRAPPER=`which g++`` or similar for your compiler 
 
 ## Spack
 
