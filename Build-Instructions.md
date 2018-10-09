@@ -80,13 +80,15 @@ To build Kokkos manually:
 
 The following shows how to build a simple working version of Cabana that operates on *GPU*. This is more complex, and you may choose to initially work with CPU only. 
 
-#### Building Kokkos
+#### Building Kokkos (GPU)
 
 If you prefer to use an existing install of Kokkos, please do so but ensure it has GPU support enabled.
 
 Please note, you can also obtain Kokkos from spack if desired (using +cuda). 
 
 *You will also need an install of CUDA, which can normally be loaded from a module*
+
+`module load cuda` 
 
 To build Kokkos manually: 
 
@@ -108,7 +110,7 @@ To build Kokkos manually:
     cd ../.. # Go back to top level dir 
 ```
 
-#### Building Cabana
+#### Building Cabana (GPU)
 
 ```
    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
