@@ -88,7 +88,9 @@ Please note, you can also obtain Kokkos from spack if desired (using +cuda).
 
 *You will also need an install of CUDA, which can normally be loaded from a module*
 
-`module load cuda` 
+```
+   module load cuda
+```
 
 To build Kokkos manually: 
 
