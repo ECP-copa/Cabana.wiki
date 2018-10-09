@@ -7,7 +7,7 @@ Cabana has a minimal number of dependencies:
 
 |Dependency | Version | Required | Details|
 |---------- | ------- |--------  |------- |
-|CMake      | 3.1     | Yes      | Build system
+|CMake      | 3.9     | Yes      | Build system
 |Kokkos     | 2.7.0   | Yes      | Provides portable on-node parallelism.
 |CUDA       | 9.x     | No       | Programming model for NVIDIA GPUs (optional)
 
