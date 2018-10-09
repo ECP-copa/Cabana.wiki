@@ -77,7 +77,7 @@ To build Kokkos manually:
     make install
 ```
 
-#### GPU Build (WIP)
+### GPU Build
 
 The following shows how to build a simple working version of Cabana that operates on *GPU*. This is more complex, and you may choose to initially work with CPU only. 
 
