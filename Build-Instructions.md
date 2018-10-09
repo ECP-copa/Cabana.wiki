@@ -120,7 +120,7 @@ To build Kokkos manually:
     cd ./Cabana
     mkdir build
     cd build
-    cmake \
+     CC=$KOKKOS_SRC_DIR/bin/nvcc_wrapper CXX=$KOKKOS_SRC_DIR/bin/nvcc_wrapper cmake \
      -D CMAKE_BUILD_TYPE="Debug" \
      -D CMAKE_INSTALL_PREFIX=$KOKKOS_INSTALL_DIR \
      -D Cabana_ENABLE_TESTING:BOOL=ON \
