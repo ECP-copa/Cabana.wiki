@@ -45,7 +45,7 @@ Please note, you can also obtain Kokkos from spack if desired.
 
 To build Kokkos manually: 
 
-```
+```cmake
     # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED ABSOLUTE PATH
     export KOKKOS_INSTALL_DIR=`pwd`/build/install  # try make a good guess
     cd ./kokkos
@@ -60,7 +60,7 @@ To build Kokkos manually:
 
 #### Building Cabana
 
-```
+```cmake
    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
     export CABANA_INSTALL_DIR=`pwd`/build/install  # try make a good guess
     cd ./Cabana
@@ -92,7 +92,7 @@ Please note, you can also obtain Kokkos from spack if desired (using +cuda).
 
 To build Kokkos manually: 
 
-```
+```cmake
     # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED SETTINGS
     export KOKKOS_INSTALL_DIR=`pwd`/build/install  # try make a good guess
     export GPU_SM="sm_35" 
@@ -112,7 +112,7 @@ To build Kokkos manually:
 
 #### Building Cabana (GPU)
 
-```
+```cmake
    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
     export CABANA_INSTALL_DIR=`pwd`/build/install  # try make a good guess
     cd ./Cabana
