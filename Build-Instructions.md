@@ -78,6 +78,55 @@ To build Kokkos manually:
 
 #### GPU Build (WIP)
 
+The following shows how to build a simple working version of Cabana that operates on *GPU*. This is more complex, and you may choose to initially work with CPU only. 
+
+#### Building Kokkos
+
+If you prefer to use an existing install of Kokkos, please do so but ensure it has GPU support enabled.
+
+Please note, you can also obtain Kokkos from spack if desired (using +cuda). 
+
+*You will also need an install of CUDA, which can normally be loaded from a module*
+
+To build Kokkos manually: 
+
+```
+    # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED SETTINGS
+    export KOKKOS_INSTALL_DIR=`pwd`/build/install  # try make a good guess
+    export GPU_SM="sm_35" 
+    cd ./kokkos
+    export KOKKOS_SRC_DIR=`pwd` # may have to change this?
+    mkdir build
+    cd build
+    ../generate_makefile.bash \
+      --prefix=$KOKKOS_INSTALL_DIR \
+      --with-serial --with-openmp --with-cuda \
+      --cxxflags="-arch=$GPU_SM" \
+      --with-cuda-options=enable_lambda \
+      --compiler=$KOKKOS_SRC_DIR/bin/nvcc_wrapper ;
+    make install
+    cd ../.. # Go back to top level dir 
+```
+
+#### Building Cabana
+
+```
+   # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
+    export CABANA_INSTALL_DIR=`pwd`/build/install  # try make a good guess
+    cd ./Cabana
+    mkdir build
+    cd build
+   cmake \
+     -D CMAKE_BUILD_TYPE="Debug" \
+     -D CMAKE_INSTALL_PREFIX=$KOKKOS_INSTALL_DIR \
+     -D Cabana_ENABLE_TESTS:BOOL=ON \
+     -D Cabana_ENABLE_EXAMPLES:BOOL=ON \
+     \
+     .. ;
+    make install
+```
+
+
 ## Spack
 
 A spack package is currently under development, and will be made available in future releases. 
