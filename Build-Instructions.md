@@ -1,5 +1,5 @@
 
-The following is a guide for configuring, building, and testing Cabana on a variety of computing platforms.
+The following is a guide for configuring, building, and testing Cabana on a variety of computing platforms. Please open an issue should you need assistance or desire clarification. 
 
 ## Dependencies
 
