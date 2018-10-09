@@ -93,6 +93,8 @@ Please note, you can also obtain Kokkos from spack if desired (using +cuda).
    module load cuda
 ```
 
+Please ensure you replace the correct sm version (eg: `sm_35`) below for your target platform.
+
 To build Kokkos manually: 
 
 ```cmake
@@ -138,3 +140,7 @@ You may also need to set ```export NVCC_DEFAULT_COMPILER_WRAPPER=`which g++` ```
 ## Spack
 
 A spack package is currently under development, and will be made available in future releases. 
+
+## Notes
+
+This page replaced the old version, which can still be found here:  [Configure, Build, and Test](https://github.com/ECP-copa/Cabana/wiki/Configure,-Build,-and-Test)
