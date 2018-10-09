@@ -4,7 +4,7 @@ Cabana is a performance portable library for particle-based simulations. Applica
 
 Cabana is developed as part of the Co-Design Center for Particle Applications (CoPA) within the Exascale Computing Project (ECP) under the U.S. Department of Energy. CoPA is a multi-institution project with developers from ORNL, LANL, SNL, LLNL, PPNL, and ANL.
 
-## [Configure, Build, and Test](https://github.com/ECP-copa/Cabana/wiki/Configure,-Build,-and-Test)
+## [Configure, Build, and Test](https://github.com/ECP-copa/Cabana/wiki/Build-Instructions)
 
 This is the best resource for information on how to configure, build, and test Cabana on a variety of different computing platforms.
 
