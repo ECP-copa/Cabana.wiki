@@ -125,6 +125,7 @@ To build Kokkos manually:
      -D CMAKE_INSTALL_PREFIX=$KOKKOS_INSTALL_DIR \
      -D Cabana_ENABLE_TESTS:BOOL=ON \
      -D Cabana_ENABLE_EXAMPLES:BOOL=ON \
+     -D Cabana_ENABLE_Cuda:BOOL=ON \
      \
      .. ;
     make install
