@@ -129,7 +129,6 @@ To build Kokkos manually:
      -D Cabana_ENABLE_EXAMPLES:BOOL=ON \
      -D Cabana_ENABLE_OpenMP=ON \
      -D Cabana_ENABLE_Cuda:BOOL=ON \
-     \
      .. ;
     make install
 ```
