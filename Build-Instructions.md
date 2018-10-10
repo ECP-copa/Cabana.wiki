@@ -58,7 +58,11 @@ To build Kokkos manually:
     cd ../.. # Go back to top level dir 
 ```
 
+See the help for `Kokkos/geneate_makefile.bash` for further optimization flags for your specific architecture.
+
 #### Building Cabana
+
+Cabana can be built with any of the parallel backends that Kokkos was built with (e.g. Serial, OpenMP, Pthread, and CUDA).
 
 ```cmake
    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
@@ -68,14 +72,17 @@ To build Kokkos manually:
     cd build
     cmake \
      -D CMAKE_BUILD_TYPE="Debug" \
-     -D CMAKE_INSTALL_PREFIX=$KOKKOS_INSTALL_DIR \
+     -D CMAKE_INSTALL_PREFIX=$CABANA_INSTALL_DIR \
+     -D Cabana_ENABLE_Serial=ON
      -D Cabana_ENABLE_OpenMP=ON \
-     -D Cabana_ENABLE_TESTING:BOOL=ON \
-     -D Cabana_ENABLE_EXAMPLES:BOOL=ON \
+     -D Cabana_ENABLE_TESTING=ON \
+     -D Cabana_ENABLE_EXAMPLES=ON \
      \
      .. ;
     make install
 ```
+
+To build an optimized version of Cabana change `CMAKE_BUILD_TYPE` from `Debug` to `Release`.
 
 ### GPU Build
 
@@ -93,22 +100,23 @@ Please note, you can also obtain Kokkos from spack if desired (using `+cuda`).
    module load cuda
 ```
 
-Please ensure you replace the correct sm version (eg: `sm_35`) below for your target platform.
+Cabana and Kokkos build with CUDA support using the Kokkos-provided `nvcc_wrapper` which behaves as a compiler wrapper in a similar manner to MPI compilers. The `nvcc_wrapper` is located in `kokkos/bin/nvcc_wrapper`. To indicate which host C++ compiler you would like it to wrap you need to set an environment variable, `NVCC_WRAPPER_DEFAULT_COMPILER`, to point to your desired compiler (e.g. `/usr/bin/g++`).
+
+Please ensure you replace the correct architecture flags below for your target platform (demonstrating with a P100 with compute capability 6.0 in this case). Also note that we enable CUDA lambda functions - these are required for building Cabana.
 
 To build Kokkos manually: 
 
 ```cmake
     # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED SETTINGS
     export KOKKOS_INSTALL_DIR=`pwd`/build/install  # try make a good guess
-    export GPU_SM="sm_35" 
+    export KOKKOS_SRC_DIR=./kokkos
     cd ./kokkos
-    export KOKKOS_SRC_DIR=`pwd` # may have to change this?
     mkdir build
     cd build
     ../generate_makefile.bash \
       --prefix=$KOKKOS_INSTALL_DIR \
       --with-serial --with-openmp --with-cuda \
-      --cxxflags="-arch=$GPU_SM" \
+      --arch=Pascal60 \
       --with-cuda-options=enable_lambda \
       --compiler=$KOKKOS_SRC_DIR/bin/nvcc_wrapper ;
     make install
@@ -117,25 +125,28 @@ To build Kokkos manually:
 
 #### Building Cabana (GPU)
 
+Note that we also use the `nvcc_wrapper` to compile Cabana
+
 ```cmake
    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
     export CABANA_INSTALL_DIR=`pwd`/build/install  # try make a good guess
     cd ./Cabana
     mkdir build
     cd build
-    # Need compiler to be the Kokkos NVCC wrapper
-    CC=$KOKKOS_SRC_DIR/bin/nvcc_wrapper CXX=$KOKKOS_SRC_DIR/bin/nvcc_wrapper cmake \
+    cmake \
      -D CMAKE_BUILD_TYPE="Debug" \
-     -D CMAKE_INSTALL_PREFIX=$KOKKOS_INSTALL_DIR \
-     -D Cabana_ENABLE_TESTING:BOOL=ON \
-     -D Cabana_ENABLE_EXAMPLES:BOOL=ON \
+     -D CMAKE_INSTALL_PREFIX=$CABANA_INSTALL_DIR \
+     -D CMAKE_CXX_COMPILER=$KOKKOS_SRC_DIR/bin/nvcc_wrapper \
+     -D Cabana_ENABLE_TESTING=ON \
+     -D Cabana_ENABLE_EXAMPLES=ON \
+     -D Cabana_ENABLE_Serial=ON
      -D Cabana_ENABLE_OpenMP=ON \
      -D Cabana_ENABLE_Cuda:BOOL=ON \
      .. ;
     make install
 ```
 
-You may also need to set ```export NVCC_DEFAULT_COMPILER_WRAPPER=`which g++` ``` or similar for your compiler 
+To build an optimized version of Cabana change `CMAKE_BUILD_TYPE` from `Debug` to `Release`.
 
 ## Spack
 
