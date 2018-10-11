@@ -202,6 +202,7 @@ Note that we also use the `nvcc_wrapper` to compile Cabana
     cd build
     cmake \
      -D CMAKE_BUILD_TYPE="Debug" \
+     -D CMAKE_PREFIX_PATH=$KOKKOS_INSTALL_DIR \
      -D CMAKE_INSTALL_PREFIX=$CABANA_INSTALL_DIR \
      -D CMAKE_CXX_COMPILER=$KOKKOS_SRC_DIR/bin/nvcc_wrapper \
      -D Cabana_ENABLE_TESTING=ON \
