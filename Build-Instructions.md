@@ -157,8 +157,8 @@ To build Kokkos manually:
 
 ```cmake
     # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED SETTINGS
-    export KOKKOS_INSTALL_DIR=`pwd`/build/install  # try make a good guess
-    export KOKKOS_SRC_DIR=./kokkos
+    export KOKKOS_SRC_DIR=`pwd`/kokkos
+    export KOKKOS_INSTALL_DIR=$KOKKOS_SRC_DIR/build/install  # try make a good guess
     cd ./kokkos
     mkdir build
     cd build
