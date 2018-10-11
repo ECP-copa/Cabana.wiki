@@ -74,7 +74,7 @@ Cabana can be built with any of the parallel backends that Kokkos was built with
      -D CMAKE_BUILD_TYPE="Debug" \
      -D CMAKE_PREFIX_PATH=$KOKKOS_INSTALL_DIR 
      -D CMAKE_INSTALL_PREFIX=$CABANA_INSTALL_DIR \
-     -D Cabana_ENABLE_Serial=ON
+     -D Cabana_ENABLE_Serial=ON \
      -D Cabana_ENABLE_OpenMP=ON \
      -D Cabana_ENABLE_TESTING=ON \
      -D Cabana_ENABLE_EXAMPLES=ON \
