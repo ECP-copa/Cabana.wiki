@@ -205,7 +205,7 @@ Note that we also use the `nvcc_wrapper` to compile Cabana
      -D CMAKE_CXX_COMPILER=$KOKKOS_SRC_DIR/bin/nvcc_wrapper \
      -D Cabana_ENABLE_TESTING=ON \
      -D Cabana_ENABLE_EXAMPLES=ON \
-     -D Cabana_ENABLE_Serial=ON
+     -D Cabana_ENABLE_Serial=ON \
      -D Cabana_ENABLE_OpenMP=ON \
      -D Cabana_ENABLE_Cuda:BOOL=ON \
      .. ;
