@@ -24,7 +24,9 @@ class deep_copy(
 
 ### Examples
 
-Example: [AoSoA Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstDeepCopy.hpp)
+Example: [Deep Copy Tutorial](https://github.com/ECP-copa/Cabana/blob/master/core/example/tutorial/06_deep_copy/deep_copy.cpp)
+
+Example: [Deep Copy Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstDeepCopy.hpp)
 
 ```C++
   using T0 = float[3];
