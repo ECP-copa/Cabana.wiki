@@ -13,11 +13,10 @@ Usage: To describe a collection of typed elements, to be used as the underlying 
 ```C++
 template<typename... Types>
 struct Tuple<MemberTypes<Types...> >
-   : SoA<1,MemberTypes<Types...> >
 ```
 
-### Parameters
-- `Types`: Define the datatypes to be stored in the `Tuple`. This can be any POD type who's size is known at compile time.
+### Template Parameters
+- `Types`: Define the datatypes to be stored in the `Tuple` via `Cabana::MemberDataTypes`. The types defined in `Cabana::MemberDataTypes` can be any POD type who's size is known at compile time or any type that is trivial.
 
 ### Examples
 
