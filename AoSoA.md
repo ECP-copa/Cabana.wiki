@@ -158,6 +158,9 @@ over components. Second, this can offer potential performance advantages as
 all components for a single variable can be accessed in a single memory
 transaction.
 
+**Note: See the current implementation of Cabana::AoSoA for the maximum number
+of supported tuple data dimensions.**
+
 ### Vector Length
 
 The size of the static arrays within each struct of a ``Cabana::AoSoA`` are
