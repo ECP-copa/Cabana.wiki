@@ -124,7 +124,7 @@ that:
 * its base class and non-static data members (if any) are themselves also
   trivial types.
 
-Cabana provides a type to users, ``Cabana::MemberDataTypes``, which is then
+Cabana provides a type to users, ``Cabana::MemberTypes``, which is then
 used to define the data associated with a particle. For example, using our
 particle example from above we would define the following types of particle
 data:
@@ -133,16 +133,16 @@ data:
 
 ::
 
-   using DataTypes = Cabana::MemberDataTypes<double, // vel_x
-                                             double, // vel_y
-                                             double, // vel_z
-                                             float,  // pos_x
-                                             float,  // pos_y
-                                             float,  // pos_z
-                                             int>;   // matid
+   using DataTypes = Cabana::MemberTypes<double, // vel_x
+                                         double, // vel_y
+                                         double, // vel_z
+                                         float,  // pos_x
+                                         float,  // pos_y
+                                         float,  // pos_z
+                                         int>;   // matid
 
 There are a few things to note in this definition. First,
-``Cabana::MemberDataTypes`` is itself simply just a list of types and the
+``Cabana::MemberTypes`` is itself simply just a list of types and the
 comments associated with each entry in the list indicates which type relates
 to which particle variable. Second, the types of a larger size
 (e.g. ``sizeof(double) > sizeof(float)``) are listed first. We recommend
@@ -161,9 +161,9 @@ individually:
 
 ::
 
-   using DataTypes = Cabana::MemberDataTypes<double[3], // velocity
-                                             float[3],  // position
-                                             int>;      // matid
+   using DataTypes = Cabana::MemberTypes<double[3], // velocity
+                                         float[3],  // position
+                                         int>;      // matid
 
 This provides two distinct advantages over the scalar data approach. First, it
 reduces the overall amount of code as multiple components of the same variable
@@ -174,13 +174,13 @@ all components for a single variable can be accessed in a single memory
 transaction.
 
 
-Inner Array Size
+Vector Length
 ----------------
 
 The size of the static arrays within each struct of a ``Cabana::AoSoA`` are
-defined via the type ``Cabana::InnerArraySize``. This inner array size is
+defined via a vector length integer template parameter. This vector length is
 simply a compile-time integral constant which defines the static size of each
-SoA within the AoSoA. Users may define their own inner array size. For
+SoA within the AoSoA. Users may define their own vector length as long is a power of 2. For
 example, to define 128 particles per SoA one would use:
 
 .. highlight:: c++
@@ -191,8 +191,7 @@ example, to define 128 particles per SoA one would use:
 
 If the user does not specify the inner array size, the library will
 auto-select a (hopefully) reasonably performing inner array size based on the
-execution space in which parallel computations will be performed.
-
+hardware on which the library was compiled.
 
 Creating an AoSoA
 -----------------
@@ -208,9 +207,9 @@ material id would be achieved by:
 
 ::
 
-   using DataTypes = Cabana::MemberDataTypes<double[3], // velocity
-                                             float[3],  // position
-                                             int>;      // matid
+   using DataTypes = Cabana::MemberTypes<double[3], // velocity
+                                         float[3],  // position
+                                         int>;      // matid
 
    int num_particle = static_cast<int>(1e7);
    Cabana::AoSoA<DataTypes,Cabana::CudaUVMSpace> aosoa( num_particle );
@@ -224,14 +223,12 @@ execution and to use an inner array size of 128 they would write:
 
 ::
 
-   using DataTypes = Cabana::MemberDataTypes<double[3], // velocity
-                                             float[3],  // position
-                                             int>;      // matid
-
-   using ArraySize = Cabana::InnerArraySize<128>;
+   using DataTypes = Cabana::MemberTypes<double[3], // velocity
+                                         float[3],  // position
+                                         int>;      // matid
 
    int num_particle = static_cast<int>(1e7);
-   Cabana::AoSoA<DataTypes,ArraySize,Cabana::OpenMP> aosoa( num_particle );
+   Cabana::AoSoA<DataTypes,ArraySize,Cabana::OpenMP,128> aosoa( num_particle );
 
 In this case, the particles will be allocated in a memory space
 (e.g. HostSpace) compatible with OpenMP execution. Users may assign any
@@ -240,7 +237,7 @@ array size. Note, however, that although the size may be the requested number
 of particles, the amount of memory allocated by the AoSoA will always be in
 multiples of the inner array size and therefore more memory may actually
 be allocated. The number of structs allocated within an AoSoA can be accessed
-via ``AoSoA::numSoA``.
+via ``AoSoA::numSoA()``.
 
 
 Resizing and Reserving Memory
@@ -304,66 +301,6 @@ In all use cases of ``AoSoA::resize`` and ``AoSoA::reserve``, the allocated
 storage of the container never decreased - it will either stay the same or
 increase.
 
-
-Indices
--------
-
-A ``Cabana::Index`` is a multi-dimensional index into an AoSoA. Each particle
-within a given AoSoA resides in a struct and in an array element within that
-struct. From the user's perspective, the index is simply a local id to a given
-particle within an AoSoA that can be used to write kernels and access member
-data for a given particle.
-
-An AoSoA has an index pointing to its beginning and its end, accessed through
-the ``AoSoA::begin`` and ``AoSoA::end`` functions, and these indices can be
-used to write simple loops over the particles in a container. The indices
-themselves behave similarly to standard forward iterators although they cannot
-be dereferenced. For example, looping over all particles would be accomplished
-as:
-
-.. highlight:: c++
-
-::
-
-   for ( Cabana::Index idx = aosoa.begin(); idx < aosoa.end(); ++idx )
-   {
-       // Do operations on aosoa particle at index idx...
-   }
-
-In practice, for most users basic computations such as initializing particle
-data can be performed with basic loops of this type.
-
-More advanced use cases include loops over custom sets of indices (e.g. over a
-block of particles with a given property), and multidimensional loops over
-individual structs and arrays. Within a given index the following sub-indices
-and sizes may be accessed to allow for finer granularity of loop composition:
-
-* ``index.a()`` gives the size of the inner arrays in the AoSoA.
-* ``index.s()`` gives the local index of the struct. Struct indices start
-  at 0.
-* ``index.i()`` gives the local index in the inner array within the
-  struct. Array indices start at 0.
-
-For example, a decomposed loop may be implemented as follows:
-
-.. highlight:: c++
-
-::
-
-   // Loop over structs
-   for ( int s = 0; s < aosoa.numSoa(); ++s )
-   {
-       // Loop over inner arrays.
-       for ( int i = 0; i < aosoa.arraySize(); ++i )
-       {
-           // Create an index from the current struct and array index.
-           Cabana::Index idx( AoSoA::array_size, s, i );
-
-           // Do operations on aosoa particle at index idx...
-       }
-   }
-
-
 Querying Member Data Properties
 -------------------------------
 
@@ -376,9 +313,9 @@ following particle data types:
 
 ::
 
-   using DataTypes = Cabana::MemberDataTypes<double[3][3], // member 0
-                                             float[2],     // member 1
-                                             int>;         // member 2
+   using DataTypes = Cabana::MemberTypes<double[3][3], // member 0
+                                         float[2],     // member 1
+                                         int>;         // member 2
 
 In this case member 0 is of rank 2 and dimensions 0 and 1 both have an extent
 of 3. Member 1 is of rank 1 it its 0 dimension has an extent of 2. Member 2 is
