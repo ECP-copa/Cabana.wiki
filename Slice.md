@@ -272,7 +272,7 @@ Here we can think of this index as broken into three pieces. The first piece,
 `s * A_stride_0` calculates the offset from the first overall element of
 member `A` to the first element of member `A` in the current struct
 `s`. The second piece, `n * A_stride_0`, calculates the offset from the
-first element of member `A` in the current struct the first array value for element `n` in the SoA. The last piece, `i`, indicates stride-1 access to the array dimension (i.e. `slice_A.stride(1) = 1`).
+first element of member `A` in the current struct the first array value for element `n` in the SoA. The last piece, `i`, indicates stride-1 access to the array dimension (i.e. `slice_A.stride(1) == 1`).
 
 ## Implementation
 
