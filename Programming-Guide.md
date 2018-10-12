@@ -2,7 +2,7 @@ NOTE: The data on these pages is provisional and but attempts to stay up to date
 
 The Cabana programming covers core concepts and directed examples of using library API.
 
-Main User Elements:
+## Core Package
 
 1. [On-Node Runtime](https://github.com/ECP-copa/Cabana/wiki/Cabana-On-Node-Runtime)
 2. [Tuple](https://github.com/ECP-copa/Cabana/wiki/Tuple)
@@ -14,4 +14,4 @@ Main User Elements:
 8. [LinkedCellList](https://github.com/ECP-copa/Cabana/wiki/LinkedCellList)
 9. [NeighborList/VerletList](https://github.com/ECP-copa/Cabana/wiki/NeighborList)
 
-Note: these are likely best understood in order.
+Note: these are likely best understood in this order.
