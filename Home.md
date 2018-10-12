@@ -12,6 +12,10 @@ Information on how to configure, build, and test Cabana on a variety of differen
 
 The Cabana programming guide covers core library concepts and directed examples of using the library API.
 
+## [Doxygen](https://ecp-copa.github.io/Cabana/doxygen/index.html)
+
+Up-to-date builds of Doxygen for the Cabana master branch.
+
 ## [Basic memory layout of particle data structure](https://github.com/ECP-copa/Cabana/wiki/Basic-memory-layout-of-particle-data-structure)
 
 The Cabana library builds in AOSOA (array-of-struct-of-array) as the basic memory layout of particle data structure.
