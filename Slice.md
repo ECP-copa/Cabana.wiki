@@ -29,6 +29,8 @@ NOTE: Arguments should be automatically generated/implied by the internal cabana
 
 ### Examples
 
+Example: [Slice Tutorial](https://github.com/ECP-copa/Cabana/tree/master/core/example/tutorial/05_slice)
+
 Example: [Slice Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstSlice.hpp)
 
 ```C++
