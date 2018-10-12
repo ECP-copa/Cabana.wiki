@@ -24,6 +24,8 @@ class AoSoA
 
 ### Examples
 
+Example: [AoSoA Tutorial](https://github.com/ECP-copa/Cabana/blob/master/core/example/tutorial/04_aosoa/aosoa_example.cpp)
+
 Example: [AoSoA Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstAoSoA.hpp)
 
 ```C++
