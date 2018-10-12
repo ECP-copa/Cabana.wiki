@@ -26,7 +26,7 @@ class VerletList
 
 Example: [Verlet List Tutorial](https://github.com/ECP-copa/Cabana/blob/master/core/example/tutorial/09_verlet_list/verlet_list.cpp)
 
-Example: [Deep Copy Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstNeighborList.hpp)
+Example: [Verlet List Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstNeighborList.hpp)
 
 ```C++
 // Define data including particle coordinates
