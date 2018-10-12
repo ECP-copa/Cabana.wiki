@@ -1,6 +1,6 @@
 ## Overview 
 
-A `slice` gives an accessor to a "slice" of single particle property of an `AoSoA`, which represents an array-style accessor to access values of a single given property
+A `Slice` gives an accessor to a "slice" of single particle property of an `AoSoA`, which represents an array-style accessor to access values of a single given property
 
 ## Implementation
 
@@ -18,9 +18,9 @@ template<typename DataType,
 class Slice
 ```
 
-### Parameters
+### Template Parameters
 
-NOTE: Arguments should be automatically generated/implied by the internal cabana accessors which generate slices for you. It's unlikely you want to spend a lot of effort making your own slices without `auto` type detection
+NOTE: Arguments should be automatically generated/implied by the internal Cabana accessors which generate slices for you. It's unlikely you want to spend a lot of effort making your own slices without `auto` type detection
 
 - `Data Type`: The data type of the underlying element
 - `Memory Space`: The memory space on which the data live
@@ -46,6 +46,6 @@ Example: [Slice Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/u
    auto slice_0 = particle_list.slice<0>();
 ```
 
-NOTE: This is aiming to document the users view of `Slice` as returned by the AoSoA accessor `slice()`, rather then the implementation details of it under the covers.
+NOTE: This is aiming to document the user's view of `Slice` as returned by the AoSoA accessor `slice()`, rather then the implementation details of it under the covers.
 
 This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
