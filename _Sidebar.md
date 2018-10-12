@@ -11,9 +11,9 @@
 4. [Struct-of-Arrays](https://github.com/ECP-copa/Cabana/wiki/SoA)
 5. [Array-of-Structs-of-Arrays](https://github.com/ECP-copa/Cabana/wiki/AoSoA)
 6. [Slices](https://github.com/ECP-copa/Cabana/wiki/Slice)
-7. [Deep Copy](https://github.com/ECP-copa/Cabana/wiki/DeepCopy)
-8. [Sorting and Binning]()
-9. [Linked Cell List]()
-10. [Neighbor Lists]()
+7. [Deep Copy](https://github.com/ECP-copa/Cabana/wiki/Deep-Copy)
+8. [Sorting and Binning](https://github.com/ECP-copa/Cabana/wiki/Sorting-and-Binning)
+9. [Linked Cell List](https://github.com/ECP-copa/Cabana/wiki/Linked-Cell-List)
+10. [Neighbor Lists](https://github.com/ECP-copa/Cabana/wiki/Neighbor-Lists)
 
 ## [Doxygen](https://ecp-copa.github.io/Cabana/doxygen/index.html)
