@@ -18,7 +18,7 @@ class deep_copy(
 )
 ```
 
-### Parameters
+### Template Parameters
 - `Destination AoSoA`: The destination for the copied data.
 - `Source AoSoA`: The source of the copied data.
 
