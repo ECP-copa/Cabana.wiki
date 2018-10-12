@@ -1,6 +1,6 @@
 ## Overview 
 
-Slices are a mechanism to access a tuple member across all tuples in an AoSoA as if it were one large multidimensional array. We will overview the way in which a user can generate a slice and access it's data. Slices, like the AoSoA from which they are derived, can be accessed via 1-dimensional and 2-dimensional indices with the later exposing vectorizable loops over the inner elements of each SoA in the data structure.
+Slices are a mechanism to access a tuple member across all tuples in an AoSoA as if it were one large multidimensional array. We will overview the way in which a user can generate a slice and access it's data. Slices, like the AoSoA from which they are derived, can be accessed via 1-dimensional and 2-dimensional indices with the latter exposing vectorizable loops over the inner elements of each SoA in the data structure.
 
 A slice does not copy the AoSoA data - rather it simply points to the
 data as an unmanaged shallow copy. Because there is no reference
@@ -52,11 +52,11 @@ write a function like this:
                         const VelocitySlice& velocity,
                         PositionSlice& position )
    {
-       int space_dim = velocity.extent(0);
+       int space_dim = velocity.extent(2);
 
-       for ( Cabana::Index idx = velocity.begin(); idx < velocity.end(); ++idx )
+       for ( int i = 0; i < velocity.size(); ++i )
            for ( int d = 0; d < space_dim; ++d )
-               position( idx, d ) += velocity( idx, d ) * delta_t;
+               position( i, d ) += velocity( i, d ) * delta_t;
    }
 ```
 
@@ -104,7 +104,7 @@ index and the array index are passed to this function. Also note that the slice 
     }
 ```
 
-Now let's do the same thing but this time we will access the data tuple-by-tuple using 1-dimensional indexing rather than using the 2-dimensional indexing. As with the AoSoA, the upside to this approach is that the indexing is easy. The downside is that we lose the stride-1 vector length loops over the array index. Note that the slice data access syntax in 1D uses `operator()`.
+Now let's do the same thing but this time we will access the data tuple-by-tuple using 1-dimensional indexing rather than using the 2-dimensional indexing. As with the AoSoA, the upside to this approach is that the indexing is easy. The downside is that we lose the stride-1 vector-length loops over the array index. Note that the slice data access syntax in 1D uses `operator()`.
 
 ```C++
     for ( int t = 0; t < num_tuple; ++t )
@@ -122,7 +122,7 @@ Now let's do the same thing but this time we will access the data tuple-by-tuple
 
 ### Querying Member Data Properties
 
-Data members are of trivial type and can be multidimensional. The number of
+Slice data members are of trivial type and can be multidimensional. The number of
 dimensions in a given member data type is defined as its **rank** and the size
 of a given dimension is defined as its **extent**. For example, consider the
 following particle data types:
@@ -131,48 +131,45 @@ following particle data types:
    using DataTypes = Cabana::MemberTypes<double[3][3], // member 0
                                          float[2],     // member 1
                                          int>;         // member 2
+
+    int num_tuple = 12;
+    Cabana::AoSoA<DataTypes,MemorySpace,8> aosoa( num_tuple );
 ```
 
 In this case member 0 is of rank 2 and dimensions 0 and 1 both have an extent
 of 3. Member 1 is of rank 1 it its 0 dimension has an extent of 2. Member 2 is
 a scalar and is therefore of rank 0. A `Slice` provides access to these values
-through the `Slice::rank` and `Slice::extent` functions in the context of its 2D decomposition. For example, for
-the member data types above:
+through the `Slice::rank` and `Slice::extent` functions in the context of its 2D decomposition meaning that two extra data dimensions are added to the front of the list - one for the struct index and one for the array index. For example, for the member data types above:
 
 ```C++
-   int m0_rank = aosoa.rank( 0 );         // returns 2
-   int m0_extent0 = aosoa.extent( 0, 0 ); // returns 3
-   int m0_extent1 = aosoa.extent( 0, 1 ); // returns 3
+   int m0_rank = slice_0.rank();         // returns 4
+   int m0_extent0 = slice_0.extent( 0 ); // returns 2 (# of SoAs)
+   int m0_extent1 = slice_0.extent( 1 ); // returns 8 (vector length)
+   int m0_extent2 = slice_0.extent( 2 ); // returns 3
+   int m0_extent3 = slice_0.extent( 3 ); // returns 3
 
-   int m1_rank = aosoa.rank( 1 );         // returns 1
-   int m1_extent0 = aosoa.extent( 1, 0 ); // returns 2
+   int m1_rank = slice_1.rank();         // returns 3
+   int m1_extent0 = slice_1.extent( 0 ); // returns 2 (# of SoAs)
+   int m1_extent1 = slice_1.extent( 1 ); // returns 8 (vector length)
+   int m1_extent2 = slice_1.extent( 2 ); // returns 2
 
-   int m2_rank = aosoa.rank( 2 );         // returns 0;
+   int m2_rank = slice_2.rank();         // returns 2;
+   int m2_extent0 = slice_2.extent( 0 ); // returns 2 (# of SoAs)
+   int m2_extent1 = slice_2.extent( 1 ); // returns 8 (vector length)
 ```
 
-Note in this example that a template parameter is used to specify access to an
-individual member data element (i.e. ``AoSoA::get<2>`` gets data for member
-data element 2). The actual arguments to ``AoSoA::get`` are the index at which to access
-the data and, if multidimensional, the indices into the actual individual data
-components.
-
-For all data types, using ``AoSoA::get`` with an incorrect number of dimension
-arguments will cause a compile error. Consider using accessing data in the 3x3
-particle stress tensor defined above:
+For all data types, using `Cabana::Slice::operator()` or `Cabana::Slice::access()` with an incorrect number of dimension arguments will cause a compile error. Consider using accessing data in the 3x3 member defined above:
 
 ```C++
-   double s_1 = aosoa.get<Stress>(idx,2);     // Error! Too few arguments.
-   double s_2 = aosoa.get<Stress>(idx,0,1);   // No errors.
-   double s_3 = aosos.get<Stress>(idx,1,1,0); // Error! Too many arguments.
+   double s_1 = slice_0(i,2);     // Error! Too few arguments.
+   double s_2 = slice_0(i,0,1);   // No errors.
+   double s_3 = slice_0(i,1,1,0); // Error! Too many arguments.
 ```
 
 In addition to compile time checking of multidimensional data access users
 should also have an expectation of run time checks in a debug build that
 ensure all memory accesses are within bounds for a given call to
-`AoSoA::get`. For example, using an ``Index`` that is past the end of an
-AoSoA or attempting to access component 4 of a particle dimension that only
-has an rank of 2 should result in a thrown exception.
-
+`Cabana::Slice::operator()` or `Cabana::Slice::access()`.
 
 ### Raw Data Access: Pointers and Strides
 
