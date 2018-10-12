@@ -72,6 +72,12 @@ To further elucidate the difference between the data structures consider the
 following figure:
 
 ![A comparison of data layouts in Array-of-Structs (AoS), Struct-of-Arrays    (SoA), and Array-of-Structs-of-Arrays (AoSoA).** *In AoS, particle data    (x,y,w) is represented in a contiguous block for every particle. In SoA,    there is a contiguous array of x, an array of y, and an array of w, each of    the size of the number of particles. In AoSoA, each component is stored in    smaller contiguous chunks (perhaps the size of a vectorization unit).](./images/aosoa_layout.png)
+**A comparison of data layouts in Array-of-Structs (AoS), Struct-of-Arrays
+   (SoA), and Array-of-Structs-of-Arrays (AoSoA).** _In AoS, particle data
+   (x,y,w) is represented in a contiguous block for every particle. In SoA,
+   there is a contiguous array of x, an array of y, and an array of w, each of
+   the size of the number of particles. In AoSoA, each component is stored in
+   smaller contiguous chunks (perhaps the size of a vectorization unit)._
 
 From a performance and usability point of view, there is a potential benefit to
 all three layouts. In the case of AoS, this allows for a very clean set of
