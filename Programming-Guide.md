@@ -9,9 +9,9 @@ The Cabana programming covers core concepts and directed examples of using libra
 3. [SoA](https://github.com/ECP-copa/Cabana/wiki/SoA)
 4. [AoSoA](https://github.com/ECP-copa/Cabana/wiki/AoSoA)
 5. [Slice](https://github.com/ECP-copa/Cabana/wiki/Slice)
-6. [DeepCopy](https://github.com/ECP-copa/Cabana/wiki/DeepCopy)
+6. [Deep Copy](https://github.com/ECP-copa/Cabana/wiki/DeepCopy)
 7. [Sorting and Binning](https://github.com/ECP-copa/Cabana/wiki/Sorting-and-Binning)
-8. [LinkedCellList](https://github.com/ECP-copa/Cabana/wiki/Linked-Cell-List)
-9. [NeighborList/VerletList](https://github.com/ECP-copa/Cabana/wiki/Neighbor-List)
+8. [Linked Cell List](https://github.com/ECP-copa/Cabana/wiki/Linked-Cell-List)
+9. [Neighbor Lists](https://github.com/ECP-copa/Cabana/wiki/Neighbor-Lists)
 
 Note: these are likely best understood in this order.
