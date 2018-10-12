@@ -21,7 +21,7 @@ struct Tuple<MemberTypes<Types...> >
 
 ### Examples
 
-Example: [Tutorial](https://github.com/ECP-copa/Cabana/blob/master/core/example/tutorial/02_tuple/tuple_example.cpp)
+Example: [Tuple Tutorial](https://github.com/ECP-copa/Cabana/blob/master/core/example/tutorial/02_tuple/tuple_example.cpp)
 
 Example: [Tuple Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstTuple.hpp)
 
