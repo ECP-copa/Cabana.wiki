@@ -25,9 +25,10 @@ Example: [Linked Cell List Tutorial](https://github.com/ECP-copa/Cabana/blob/mas
 Example: [Linked Cell List Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstLinkedCellList.hpp)
 
 ```C++
+// Create data including a member for particle coordinates.
 using DataTypes = Cabana::MemberTypes<double[3],int>;
 using MemorySpace = Cabana::HostSpace;
-Cabana::AoSoA<DataTypes,MemorySpace,VectorLength> aosoa( num_tuple );
+Cabana::AoSoA<DataTypes,MemorySpace> aosoa( num_tuple );
 auto positions = aosoa.slice<0>();
 
 double grid_min[3] = {0.0,0.0,0.0};
