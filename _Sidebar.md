@@ -6,7 +6,7 @@
 
 ### Core
 1. [Introduction]()
-2. [Initialize/Finalize]()
+2. [On-Node Runtime](https://github.com/ECP-copa/Cabana/wiki/Cabana-On-Node-Runtime)
 3. [Tuple](https://github.com/ECP-copa/Cabana/wiki/Tuple)
 4. [Struct-of-Arrays](https://github.com/ECP-copa/Cabana/wiki/SoA)
 5. [Array-of-Structs-of-Arrays](https://github.com/ECP-copa/Cabana/wiki/AoSoA)
