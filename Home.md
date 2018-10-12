@@ -16,18 +16,6 @@ The Cabana programming guide covers core library concepts and directed examples 
 
 Up-to-date builds of Doxygen for the Cabana master branch.
 
-## [Basic memory layout of particle data structure](https://github.com/ECP-copa/Cabana/wiki/Basic-memory-layout-of-particle-data-structure)
-
-The Cabana library builds in AOSOA (array-of-struct-of-array) as the basic memory layout of particle data structure.
-
-## [Performance portability](https://github.com/ECP-copa/Cabana/wiki/PortablePerformance)
-
-The Cabana library is built on the Kokkos library, which is a C++ Performance Portability Programming EcoSystem.
-
-## [On-Node Parallelism](https://github.com/ECP-copa/Cabana/wiki/OnNodeParallel)
-
-Breakdown of basic programming constructs for portable on-node parallelism.
-
 ## [Benchmarks](https://github.com/ECP-copa/Cabana/wiki/Benchmarks)
 
 The goal of benchmarks is to ensure high performance of the library infrastructure.
