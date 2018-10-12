@@ -4,7 +4,7 @@ The Cabana programming covers core concepts and directed examples of using libra
 
 Main User Elements:
 
-1. [Intialize/Finalize](https://github.com/ECP-copa/Cabana/wiki/InitializeFinalize)
+1. [On-Node Runtime](https://github.com/ECP-copa/Cabana/wiki/Cabana-On-Node-Runtime)
 2. [Tuple](https://github.com/ECP-copa/Cabana/wiki/Tuple)
 3. [SoA](https://github.com/ECP-copa/Cabana/wiki/SoA)
 4. [AoSoA](https://github.com/ECP-copa/Cabana/wiki/AoSoA)
