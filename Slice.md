@@ -176,20 +176,20 @@ ensure all memory accesses are within bounds for a given call to
 For the composition of C and Fortran interfaces as well as for potential
 (although not recommended) use by expert C++ users, access to the raw AoSoA data
 block and data for individual members is exposed through a general and
-template-free pointer interface. A pointer to the first element of each member
-is accessed through the ``Slice::data`` function which users can then cast to the appropriate type for that data
+template-free pointer interface in Slices. A pointer to the first element of each member
+is accessed through the `Slice::data()` function which users can then cast to the appropriate type for that data
 member. 
 
 To allow users to stream through a single member of the AoSoA data block via a Slice and operate on the data for a
 single member as if the data block were entirely composed of the member's data
-type we have introduced the concept of **strides**. A stride gives the
+type we have introduced the concept of **strides**. The first stride gives the
 distance between the beginning of each inner array of a given member in terms
-of the number of elements for that member's type. Using the stride, a user can
+of the number of elements for that member's type. The remaining strides give the distance between individual dimensions of a data member, including the array dimension. Using these strides, a user can
 access the member data block in a given struct, operate on the member array in
-that struct, and then use the stride to move forward to the next block. This
+that struct, and then use the first stride to move forward to the next block. This
 is possible because the particle data is composed of trivial types and
 therefore the data within each struct is aligned on a byte boundary which is a
-multiple of all of the types within the particle. The total number of bytes
+multiple of all of the types within the tuple. The total number of bytes
 between each struct is the same, however, when those bytes are interpreted to
 be data of the same type as the member variable, the effective number of
 member variable elements represented by those bytes changes.
@@ -219,12 +219,12 @@ A visual representation of this data layout is given in the following figure:
 
 In the case of this example, all of the data will be aligned on 8-byte
 boundaries within the structs as our largest data member is of type
-``double``. If member ``A`` would have been a single precision ``float`` as
+`double`. If member `A` would have been a single precision `float` as
 well, the data would have been aligned on 4-byte boundaries. The total size of
 the struct is 48 bytes (4 doubles, 2 floats, and 2 ints) and therefore so is
 the byte size between structs. Based on this, the stride for each member is
 the number of elements of that member's type that would consume 48 bytes of
-memory. For member ``A`` this is 6, and for members ``B`` and ``C`` this
+memory. For member `A` this is 6, and for members `B` and `C` this
 is 12.
 
 Using pointers and strides a C-style approach may be used to access the data:
@@ -234,24 +234,28 @@ Using pointers and strides a C-style approach may be used to access the data:
    float* B_ptr = slice_B.data();
    int* C_ptr = slice_C.data();
 
-   int A_stride = slice_A.stride( 0 );
-   int B_stride = slice_B.stride( 0 );
-   int C_stride = slice_C.stride( 0 );
+   int A_stride_0 = slice_A.stride( 0 );
+   int B_stride_0 = slice_B.stride( 0 );
+   int C_stride_0 = slice_C.stride( 0 );
 
-   int A_extent = slice_A.extent( 2 );
+   int num_soa = slice_A.extent( 0 );
+   int vector_length = slice_A.extent( 1 );
+
+   int A_dim_2 = slice_A.extent( 2 );
+   int A_stride_2 = slice_A.stride( 2 );
 
    int array_size = 2;
 
-   for ( int s = 0; s < slice_A.numSoA(); ++s )
+   for ( int s = 0; s < num_soa; ++s )
    {
-       for ( int i = 0; i < array_size; ++i )
+       for ( int i = 0; i < vector_length; ++i )
        {
-           for ( int n = 0; n < A_extent; ++n )
-               A_ptr[ s * A_stride + n * array_size + i ] = 1.2;
+           for ( int n = 0; n < A_dim; ++n )
+               A_ptr[ s * A_stride_0 + n * A_stride_2 + i ] = 1.2;
 
-           B_ptr[ s * B_stride + i ] = 3.4;
+           B_ptr[ s * B_stride_0 + i ] = 3.4;
 
-           C_ptr[ s * C_stride + i ] = 9;
+           C_ptr[ s * C_stride_0 + i ] = 9;
        }
    }
 ```
@@ -261,14 +265,14 @@ Also note in this example the use of multidimensional data for member
 code above:
 
 ```C++
-   A_ptr[ s * A_stride + n * array_size + i ] = 1.2;
+   A_ptr[ s * A_stride_0 + n * A_stride_2 + i ] = 1.2;
 ```
 
 Here we can think of this index as broken into three pieces. The first piece,
-`s * A_stride` calculates the offset from the first overall element of
+`s * A_stride_0` calculates the offset from the first overall element of
 member `A` to the first element of member `A` in the current struct
-`s`. The second piece, ``n * array_size``, calculates the offset from the
-first element of member ``A`` in the current struct the first array value for element `n` in the SoA. The last piece, ``i``, indicates stride-1 access to the array dimension.
+`s`. The second piece, `n * A_stride_0`, calculates the offset from the
+first element of member `A` in the current struct the first array value for element `n` in the SoA. The last piece, `i`, indicates stride-1 access to the array dimension (i.e. `slice_A.stride(1) = 1`).
 
 ## Implementation
 
