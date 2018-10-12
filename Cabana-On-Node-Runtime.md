@@ -31,3 +31,5 @@ int main( int argc, char*** argv)
 ```
 
 See the [Hello World Tutorial](https://github.com/ECP-copa/Cabana/blob/master/core/example/tutorial/01_hello_world/hello_world.cpp) for an example of initialization and finalization.
+
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
