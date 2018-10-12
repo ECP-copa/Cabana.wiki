@@ -29,7 +29,6 @@ Example: [SoA Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/uni
   using T0 = float[3];
   using T1 = double;
   using member_types = Cabana::MemberTypes<T0,T1>;
-  //using Tuple_t = Cabana::Tuple<DataTypes>;
   using soa_type = Cabana::SoA<vector_length,member_types>;
 ```
 
