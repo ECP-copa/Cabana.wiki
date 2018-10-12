@@ -1,7 +1,7 @@
 ## Overview 
 
-An `AoSoA` represents tuples and their data via an array-of-structs-of-arrays. Particles in Cabana are not represented individually by a singular data
-structure. Rather, they are always represented in groups within a data
+An `AoSoA` represents tuples and their data via an array-of-structs-of-arrays. Tuples in Cabana are not normally represented individually by a singular data
+structure (although `Cabana::Tuple` is available for convenience). Rather, they are always represented in groups within a data
 structure known as AoSoA. An AoSoA is a generalization of the more commonly
 known Struct-of-Arrays (SoA) and Array-of-Structs (AoS) with both being common
 choices in practice depending on the type of computation and the architecture
@@ -58,7 +58,7 @@ structure encapsulates both AoS and SoA memory access patterns by simply
 altering the `ARRAY_SIZE`:
 
 - If `ARRAY_SIZE` is 1, the AoSoA is identical to an AoS.
-- If `ARRAY_SIZE` is equal to the number of particles, it is identical to an
+- If `ARRAY_SIZE` is equal to the number of tuples, it is identical to an
   SoA.
 
 When `ARRAY_SIZE` is somewhere in between 1 and the number of particles,
@@ -71,7 +71,7 @@ architectures that support 2-dimensional thread indexing concepts.
 To further elucidate the difference between the data structures consider the
 following figure:
 
-![A comparison of data layouts in Array-of-Structs (AoS), Struct-of-Arrays    (SoA), and Array-of-Structs-of-Arrays (AoSoA).** *In AoS, particle data    (x,y,w) is represented in a contiguous block for every particle. In SoA,    there is a contiguous array of x, an array of y, and an array of w, each of    the size of the number of particles. In AoSoA, each component is stored in    smaller contiguous chunks (perhaps the size of a vectorization unit).](./images/aosoa_layout.png)
+![AoSoA Layout](./images/aosoa_layout.png)
 **A comparison of data layouts in Array-of-Structs (AoS), Struct-of-Arrays
    (SoA), and Array-of-Structs-of-Arrays (AoSoA).** _In AoS, particle data
    (x,y,w) is represented in a contiguous block for every particle. In SoA,
@@ -114,8 +114,8 @@ that:
   trivial types.
 
 Cabana provides a type to users, `Cabana::MemberTypes`, which is then
-used to define the data associated with a particle. For example, using our
-particle example from above we would define the following types of particle
+used to define the data associated with a tuple. For example, using our
+particle example from above we would define the following types of tuple
 data:
 
 ```C++
@@ -131,16 +131,16 @@ data:
 There are a few things to note in this definition. First,
 `Cabana::MemberTypes` is itself simply just a list of types and the
 comments associated with each entry in the list indicates which type relates
-to which particle variable. Second, the types of a larger size
+to which tuple variable. Second, the types of a larger size
 (e.g. `sizeof(double) > sizeof(float)`) are listed first. We recommend
 listing larger data types first and like types sequentially to ensure a
-minimal amount of storage of particle data. Storage sizes of particle data
+minimal amount of storage of tuple data. Storage sizes of tuple data
 (even for the SoA and AoS examples above) can vary depending on the order of
 the data members due to padding to satisfy alignment requirements.
 
 One benefit of allowing for general trivial data types to be associated with
-particles is that we can also define **multidimensional** data on
-particles. For example, we can re-write our particle data types above to use
+tuples is that we can also define **multidimensional** data on
+tuples. For example, we can re-write our particle data types above to use
 multidimensional data instead of representing each data component
 individually:
 
@@ -164,18 +164,18 @@ of supported tuple data dimensions.**
 ### Vector Length
 
 The size of the static arrays within each struct of a ``Cabana::AoSoA`` are
-defined via a vector length integer template parameter. This vector length is
+defined via a `VectorLength` template parameter. This vector length is
 simply a compile-time integral constant which defines the static size of each
-SoA within the AoSoA. Users may define their own vector length as long is a power of 2. If the user does not specify the inner array size, the library will
-auto-select a (hopefully) reasonably performing inner array size based on the
+SoA within the AoSoA. Users may define their own vector length as long is a power of 2. If the user does not specify the vector length, the library will
+auto-select a (hopefully) reasonably performing vector length based on the vector length of the
 hardware on which the library was compiled.
 
 ### Creating an AoSoA
 
 There are several template parameters associated with the `Cabana::AoSoA`
 class, however, the most basic definition of the structure only requires the
-member data types of the particles and a memory space in which to allocate the
-particles. For example, allocating `10^7` particles using CUDA UVM with a
+member data types of the tuples and a memory space in which to allocate the
+tuples. For example, allocating `10^7` particles using CUDA UVM with a
 double precision velocity, a single precision position, and an integer
 material id would be achieved by:
 
@@ -184,8 +184,8 @@ material id would be achieved by:
                                          float[3],  // position
                                          int>;      // matid
 
-   int num_particle = static_cast<int>(1e7);
-   Cabana::AoSoA<DataTypes,Cabana::CudaUVMSpace> aosoa( num_particle );
+   int num_tuple = static_cast<int>(1e7);
+   Cabana::AoSoA<DataTypes,Cabana::CudaUVMSpace> aosoa( num_tuple );
 ```
 
 In this case, the inner array size will be auto-selected based on the CUDA
@@ -198,13 +198,13 @@ execution and to use an inner array size of 128 they would write:
                                          float[3],  // position
                                          int>;      // matid
 
-   int num_particle = static_cast<int>(1e7);
-   Cabana::AoSoA<DataTypes,ArraySize,Cabana::OpenMP,128> aosoa( num_particle );
+   int num_tuple = static_cast<int>(1e7);
+   Cabana::AoSoA<DataTypes,ArraySize,Cabana::OpenMP,128> aosoa( num_tuple );
 ```
 
-In this case, the particles will be allocated in a memory space
+In this case, the tuples will be allocated in a memory space
 (e.g. `HostSpace`) compatible with OpenMP execution. Users may assign any
-arbitrary number of particles to the AoSoA independent of the choice of inner
+arbitrary number of tuples to the AoSoA independent of the choice of inner
 array size. Note, however, that although the size may be the requested number
 of particles, the amount of memory allocated by the AoSoA will always be in
 multiples of the inner array size and therefore more memory may actually
@@ -219,21 +219,21 @@ is identical to `std::vector` within the C++ standard library. The `size`
 of the container refers to the number of elements in the container over which
 computations can be performed (e.g. the number of particles in the container)
 and the `capacity` of the container refers to the size of the storage space
-currently allocated for the container (e.g. the maximum number of particles
+currently allocated for the container (e.g. the maximum number of tuples
 the container can currently store). The size of the container is not
 necessarily equal to the capacity of the container. The capacity of the
 container is always greater than or equal to the size of the container. This
 allows for an up-front allocation of memory in the AoSoA which can be followed
-by incremental addition of particles to the container without the need for
+by incremental addition of tuples to the container without the need for
 reallocation. When more capacity is needed, the container automatically
 expands it by reallocating a new, contiguous storage space.
 
 To query the current size of an AoSoA and then to resize it:
 
 ```C++
-   int old_num_particle = aosoa.size();
-   int new_num_particle = static_cast<int>(6.5e6);
-   aosoa.resize( new_num_particle );
+   int old_num_tuple = aosoa.size();
+   int new_num_tuple = static_cast<int>(6.5e6);
+   aosoa.resize( new_num_tuple );
 ```
 
 When resizing the AoSoA to a new size `n`, it behaves in the following manner:
@@ -249,9 +249,9 @@ To query the current capacity of an AoSoA and the to reserve more memory
 (thereby increasing its capacity):
 
 ```C++
-   int old_particle_capacity = aosoa.capacity();
-   int new_particle_capacity = static_cast<int>(9.4e7);
-   aosoa.reserve( new_particle_capacity );
+   int old_tuple_capacity = aosoa.capacity();
+   int new_tuple_capacity = static_cast<int>(9.4e7);
+   aosoa.reserve( new_tuple_capacity );
 ```
 
 When reserving a new capacity `n` the container behaves in the following
