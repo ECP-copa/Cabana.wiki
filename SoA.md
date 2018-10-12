@@ -21,6 +21,8 @@ struct SoA;
 
 ### Examples
 
+Example: [SoA Tutorial](https://github.com/ECP-copa/Cabana/blob/master/core/example/tutorial/03_struct_of_arrays/soa_example.cpp)
+
 Example: [SoA Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstSoA.hpp)
 
 ```C++
