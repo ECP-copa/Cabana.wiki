@@ -2,7 +2,7 @@
 
 ## [Build Instructions](https://github.com/ECP-copa/Cabana/wiki/Build-Instructions)
 
-## Programming Guide
+## [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide)
 
 ### Core
 1. [Introduction]()
