@@ -78,7 +78,6 @@ Cabana can be built with any of the parallel backends that Kokkos was built with
      -D Cabana_ENABLE_OpenMP=ON \
      -D Cabana_ENABLE_TESTING=ON \
      -D Cabana_ENABLE_EXAMPLES=ON \
-     \
      .. ;
     make install
 ```
