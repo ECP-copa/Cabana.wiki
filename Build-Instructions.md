@@ -85,6 +85,16 @@ Cabana can be built with any of the parallel backends that Kokkos was built with
 
 To build an optimized version of Cabana change `CMAKE_BUILD_TYPE` from `Debug` to `Release`.
 
+#### Specifying Additional Compiler Options
+
+If you want to set additional compiler options (such as asking the compiler to do platform specific optimizations, or have it return optimization reports), as with normal `cmake` applications, you can use the variable `CMAKE_CXX_FLAGS`. An example of this may looks like adding:
+
+```
+   -D CMAKE_CXX_FLAGS="-march=native" 
+```
+
+To the above
+
 ### GPU Build
 
 The following shows how to build a simple working version of Cabana that operates on *GPU*. This is more complex, and you may choose to initially work with CPU only. 
