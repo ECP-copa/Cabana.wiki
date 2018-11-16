@@ -12,7 +12,7 @@ Usage: To store a vectorization-friendly collections of contiguous elements that
 
 ```C++
 template<int VectorLength, typename... Types>
-struct SoA;
+struct SoA<MemberTypes<Types...>,VectorLength>;
 ```
 
 ### Parameters
