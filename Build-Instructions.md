@@ -10,6 +10,7 @@ Cabana has a minimal number of dependencies:
 |CMake      | 3.9+    | Yes      | Build system
 |Kokkos     | 2.7.0   | Yes      | Provides portable on-node parallelism.
 |CUDA       | 9.x     | No       | Programming model for NVIDIA GPUs (optional)
+|MPI        | GPU Aware if CUDA Enabled | No     | Message Passing Interface
 
 #### Obtaining Kokkos
 
@@ -224,6 +225,10 @@ Note that we also use the `nvcc_wrapper` to compile Cabana
 ```
 
 To build an optimized version of Cabana change `CMAKE_BUILD_TYPE` from `Debug` to `Release`.
+
+### Building Cabana with MPI
+
+If MPI is in your system paths, add `-D Cabana_ENABLE_MPI=ON` to your Cabana configuration to enable to MPI components of Cabana. This will automatically add and link the primary MPI in your system. CMake can be used to specify alternative MPI settings. If you have built Cabana with CUDA support, you must also have a GPU-aware MPI implementation as Cabana directly uses this capability for efficient communication. See your MPI implementation for details on how to enable this. If GPU support is not enabled in Cabana then a GPU-aware MPI implementation is not needed.
 
 ## Spack
 
