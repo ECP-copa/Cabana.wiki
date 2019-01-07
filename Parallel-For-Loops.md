@@ -78,3 +78,11 @@ Where now we have directly used a `Kokkos::RangePolicy` to perform the parallel 
 It should be noted that the Cabana `Slice` and `AoSoA` can also be directly used with the remaining Kokkos parallel concepts including `Kokkos::parallel_scan` and `Kokkos::reduce`. As well as the available hierarchical parallelism. 
 
 We highly recommend reviewing the [Kokkos documentation for parallel dispatch](https://github.com/kokkos/kokkos/wiki/ParallelDispatch) before using the Cabana parallel for operations if you are not already familiar.
+
+### Examples
+
+Example: [Parallel For Tutorial](https://github.com/ECP-copa/Cabana/blob/master/core/example/tutorial/11_parallel_for/parallel_for_example.cpp)
+
+Example: [Parallel For Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstParallel.hpp)
+
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
