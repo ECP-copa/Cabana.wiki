@@ -76,3 +76,5 @@ Where now we have directly used a `Kokkos::RangePolicy` to perform the parallel 
 # Other Parallel Dispatch Modes
 
 It should be noted that the Cabana `Slice` and `AoSoA` can also be directly used with the remaining Kokkos parallel concepts including `Kokkos::parallel_scan` and `Kokkos::reduce`. As well as the available hierarchical parallelism. 
+
+We highly recommend reviewing the [Kokkos documentation for parallel dispatch](https://github.com/kokkos/kokkos/wiki/ParallelDispatch) before using the Cabana parallel for operations if you are not already familiar.
