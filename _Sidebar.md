@@ -16,5 +16,6 @@
 9. [Sorting and Binning](https://github.com/ECP-copa/Cabana/wiki/Sorting-and-Binning)
 10. [Linked Cell List](https://github.com/ECP-copa/Cabana/wiki/Linked-Cell-List)
 11. [Neighbor Lists](https://github.com/ECP-copa/Cabana/wiki/Neighbor-Lists)
+12. [MPI Communication](https://github.com/ECP-copa/Cabana/wiki/MPI-Communication)
 
 ## [Doxygen](https://ecp-copa.github.io/Cabana/doxygen/index.html)
