@@ -185,7 +185,7 @@ material id would be achieved by:
                                          int>;      // matid
 
    int num_tuple = static_cast<int>(1e7);
-   Cabana::AoSoA<DataTypes,Cabana::CudaUVMSpace> aosoa( num_tuple );
+   Cabana::AoSoA<DataTypes,Kokkos::CudaUVMSpace> aosoa( num_tuple );
 ```
 
 In this case, the inner array size will be auto-selected based on the CUDA
@@ -199,11 +199,10 @@ execution and to use an inner array size of 128 they would write:
                                          int>;      // matid
 
    int num_tuple = static_cast<int>(1e7);
-   Cabana::AoSoA<DataTypes,ArraySize,Cabana::OpenMP,128> aosoa( num_tuple );
+   Cabana::AoSoA<DataTypes,ArraySize,Kokkos::HostSpace,128> aosoa( num_tuple );
 ```
 
-In this case, the tuples will be allocated in a memory space
-(e.g. `HostSpace`) compatible with OpenMP execution. Users may assign any
+In this case, the tuples will be allocated in the host space. Users may assign any
 arbitrary number of tuples to the AoSoA independent of the choice of inner
 array size. Note, however, that although the size may be the requested number
 of particles, the amount of memory allocated by the AoSoA will always be in
@@ -284,7 +283,7 @@ class AoSoA
 
 ### Parameters
 - `Data Types`: The data type stored in collections of underyling `SoA`s 
-- `Memory Space`: The memory space on which to allocate the data
+- `Memory Space`: The Kokkos memory space on which to allocate the data
 - `Vector Length`: The internal size of the `SoA` which specifies the block size of contiguous element data. If this is not specified, a sensible default will be chosen based on default execution space/platform 
 
 ### Examples
@@ -297,7 +296,7 @@ Example: [AoSoA Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/u
   using T0 = float[3];
   using T1 = double;
   using member_types = Cabana::MemberTypes<T0,T1>;
-  using memspace = Cabana::HostSpace;
+  using memspace = Kokkos::HostSpace;
   const int vector_length = 16;
   
   Cabana::AoSoA<member_types,memspace,vector_length> particle_list( num_particles );
