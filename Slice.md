@@ -23,7 +23,7 @@ A member slice allows for member data to be accessed with a simpler syntax:
                                              float,     // B
                                              int>;      // C
 
-   Cabana::AoSoA<DataTypes,Cabana::HostSpace> aosoa( 6 );
+   Cabana::AoSoA<DataTypes,Kokkos::HostSpace> aosoa( 6 );
 
    auto slice_A = aosoa.slice<A>();
    auto slice_B = aosoa.slice<B>();
@@ -79,7 +79,7 @@ index and the array index are passed to this function. Also note that the slice 
                                           float[4],
                                           int>;
 
-    using MemorySpace = Cabana::HostSpace;
+    using MemorySpace = Kokkos::HostSpace;
 
     int num_tuple = 5;
     Cabana::AoSoA<DataTypes,MemorySpace,VectorLength> aosoa( num_tuple );
@@ -205,7 +205,7 @@ To visualize this assume we have defined a particle structure as follows:
                                              float,     // B
                                              int>;      // C
 
-   Cabana::AoSoA<DataTypes,Cabana::HostSpace> aosoa( 6 );
+   Cabana::AoSoA<DataTypes,Kokkos::HostSpace> aosoa( 6 );
 ```
 
 A visual representation of this data layout is given in the following figure:
@@ -286,7 +286,8 @@ Usage: To access the particle data stored in an AoSoA. Most notably the class `S
 template<typename DataType,
          typename MemorySpace,
          typename MemoryAccessType,
-         int VectorLength>
+         int VectorLength,
+         int Stride>
 class Slice
 ```
 
@@ -295,9 +296,10 @@ class Slice
 NOTE: Arguments should be automatically generated/implied by the internal Cabana accessors which generate slices for you. It's unlikely you want to spend a lot of effort making your own slices without `auto` type detection
 
 - `Data Type`: The data type of the underlying element
-- `Memory Space`: The memory space on which the data live
+- `Memory Space`: The Kokkos memory space in which the data is allocated
 - `MemoryAccessType`: The type of memory access (default, random, atomic) into the data (as described by [member access tags](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_Types.hpp#L57))
 - `Vector Length`: The internal size of the `SoA` which specifies the block size of contiguous element data. Needed for striding between blocks
+- `Stride`: The number of elements in the Slice's value type between the first element of two adjacent `SoA`s.
 
 ### Examples
 
@@ -309,7 +311,7 @@ Example: [Slice Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/u
   using T0 = float[3];
   using T1 = double;
   using member_types = Cabana::MemberTypes<T0,T1>;
-  using memspace = Cabana::HostSpace;
+  using memspace = Kokkos::HostSpace;
   const int vector_length = 16;
   
   Cabana::AoSoA<member_types,memspace,vector_length> particle_list( num_particles );
