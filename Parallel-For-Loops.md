@@ -79,7 +79,7 @@ It should be noted that the Cabana `Slice` and `AoSoA` can also be directly used
 
 We highly recommend reviewing the [Kokkos documentation for parallel dispatch](https://github.com/kokkos/kokkos/wiki/ParallelDispatch) before using the Cabana parallel for operations if you are not already familiar.
 
-### Examples
+# Examples
 
 Example: [Parallel For Tutorial](https://github.com/ECP-copa/Cabana/blob/master/core/example/tutorial/11_parallel_for/parallel_for_example.cpp)
 
