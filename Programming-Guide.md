@@ -14,5 +14,6 @@ The Cabana programming covers core concepts and directed examples of using libra
 8. [Sorting and Binning](https://github.com/ECP-copa/Cabana/wiki/Sorting-and-Binning)
 9. [Linked Cell List](https://github.com/ECP-copa/Cabana/wiki/Linked-Cell-List)
 10. [Neighbor Lists](https://github.com/ECP-copa/Cabana/wiki/Neighbor-Lists)
+11. [MPI Communication](https://github.com/ECP-copa/Cabana/wiki/MPI-Communication)
 
 Note: these are likely best understood in this order.
