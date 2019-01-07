@@ -22,6 +22,24 @@ auto slice_0 = aosoa.slice<0>();
 auto slice_1 = aosoa.slice<1>();
 ```
 Next we will write a simple kernel known to vectorize:
-``
+```cpp
+auto vector_kernel =
+    KOKKOS_LAMBDA( const int s, const int a )
+    { slice_0.access(s,a) = slice_1.access(s,a); };
+```
+There are a few salient features of this kernel as compared to a functor that would normally be written for use with `Kokkos::parallel_for`. First note that there are 2 index arguments instead of one. The first index, `s`, corresponds to the struct index of the data element on which the operations will be performed and the second index, `a`, is the array index (i.e. the location of the data element in the vector-length array in the struct). Exposing two indices allows the compiler to easily see that data access will be stride-1 over index `a`.
+
+Next, we make an execution policy to use with the new Cabana parallel for loop concept. Again, this is a complementary concept and data structure to those already implemented in Kokkos. In this case we make a `SimdPolicy`:
+```cpp
+using ExecutionSpace = Kokkos::OpenMP;
+Cabana::SimdPolicy<VectorLength,ExecutionSpace> simd_policy( 0, num_tuple );
+```
+The Cabana SIMD execution policy specifies the Kokkos execution space in which the functor will execute, the vector length of the data structure which is used to compose parallel loop bounds, and the range of 1D indices over which to execute the functor. The parallel for loop will automatically create an appropriate 2D index range and pass these indices to the user-defined functor. This includes 1D index ranges that do not start or stop directly on the boundary of a struct (i.e. `begin` and `end` are not a multiple of `VectorLength`).
+
+Finally, we execute the SIMD kernel using the Cabana parallel for concept:
+```cpp
+Cabana::simd_parallel_for( simd_policy, vector_kernel, "vector_op" );
+```
+Like `Kokkos::parallel_for`, arguments for this function include the execution policy, the SIMD kernel, and a name for the parallel code region. When certain memory spaces are used (e.g. `Kokkos::CudaUVMSpace`) a call to `Kokkos::fence()` may be needed after the kernel is executed to ensure the computation finishes before data is accessed on the host.
 
 # Kernels that do not Vectorize/Coalesce
