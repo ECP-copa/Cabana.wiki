@@ -48,8 +48,8 @@ To build Kokkos manually:
 
 ```cmake
     # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED ABSOLUTE PATH
-    export KOKKOS_INSTALL_DIR=`pwd`/build/install  # try make a good guess
     cd ./kokkos
+    export KOKKOS_INSTALL_DIR=`pwd`/build/install  # try make a good guess
     mkdir build
     cd build
     ../generate_makefile.bash \
