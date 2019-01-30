@@ -67,8 +67,8 @@ Cabana can be built with any of the parallel backends that Kokkos was built with
 
 ```cmake
    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
-    export CABANA_INSTALL_DIR=`pwd`/build/install  # try make a good guess
     cd ./Cabana
+    export CABANA_INSTALL_DIR=`pwd`/build/install  # try make a good guess
     mkdir build
     cd build
     cmake \
