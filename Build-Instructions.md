@@ -12,6 +12,8 @@ Cabana has a minimal number of dependencies:
 |CUDA       | 9.x     | No       | Programming model for NVIDIA GPUs (optional)
 |MPI        | GPU Aware if CUDA Enabled | No     | Message Passing Interface
 
+* Please note that you should compile both Kokkos and Cabana with the same compiler (both family and version)
+
 #### Obtaining Kokkos
 
 Many systems will already have Kokkos available. If your system has your desired configuration available you are able to skip this step.
