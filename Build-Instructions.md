@@ -208,8 +208,8 @@ Note that we also use the `nvcc_wrapper` to compile Cabana
 
 ```cmake
    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
-    export CABANA_INSTALL_DIR=`pwd`/build/install  # try make a good guess
     cd ./Cabana
+    export CABANA_INSTALL_DIR=`pwd`/build/install  # try make a good guess
     mkdir build
     cd build
     cmake \
