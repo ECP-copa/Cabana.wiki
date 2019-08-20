@@ -14,10 +14,10 @@ If we have a kernel we know that will easily vectorize/coalesce then we want to 
 Consider the following data structure:
 ```cpp
 using DataTypes = Cabana::MemberTypes<double,double>;
-using MemorySpace = Kokkos::HostSpace
+using DeviceType = Kokkos::Device<Kokkos::Serial, Kokkos::HostSpace>;
 const int VectorLength = 8;
 const int num_tuple = 100;
-Cabana::AoSoA<DataTypes,MemorySpace,VectorLength> aosoa( num_tuple );
+Cabana::AoSoA<DataTypes,DeviceType,VectorLength> aosoa( num_tuple );
 auto slice_0 = aosoa.slice<0>();
 auto slice_1 = aosoa.slice<1>();
 ```
