@@ -15,5 +15,7 @@ The Cabana programming covers core concepts and directed examples of using libra
 9. [Linked Cell List](https://github.com/ECP-copa/Cabana/wiki/Linked-Cell-List)
 10. [Neighbor Lists](https://github.com/ECP-copa/Cabana/wiki/Neighbor-Lists)
 11. [MPI Communication](https://github.com/ECP-copa/Cabana/wiki/MPI-Communication)
+12. [Migration](https://github.com/ECP-copa/Cabana/wiki/Migration)
+13. [Halo Exchange](https://github.com/ECP-copa/Cabana/wiki/Halo-Exchange)
 
 Note: these are likely best understood in this order.
