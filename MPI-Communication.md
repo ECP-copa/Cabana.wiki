@@ -1,4 +1,4 @@
-# Overview
+## Overview
 
 MPI communication in Cabana is provided through several high-level algorithms and their associated communication plans for migrating data and performing halo exchanges. When GPU data is communicated, a GPU-aware MPI implementation is required as Cabana will directly use communication buffers allocated in GPU memory.
 
