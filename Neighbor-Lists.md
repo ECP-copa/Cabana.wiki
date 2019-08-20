@@ -14,7 +14,7 @@ Usage: Creating a neighbor list via a Verlet List
 ### Interface
 
 ```C++
-template<class MemorySpace,class AlgorithmTag>
+template<class MemorySpace,class AlgorithmTag,class LayoutTag>
 class VerletList
 ```
 
@@ -32,7 +32,8 @@ Example: [Verlet List Unit Test](https://github.com/ECP-copa/Cabana/blob/master/
 ```C++
 // Define data including particle coordinates
 using DataTypes = Cabana::MemberTypes<double[3],int>;
-Cabana::AoSoA<DataTypes,MemorySpace> aosoa( num_tuple );
+using DeviceType = Kokkos::Device<Kokkos::Serial, Kokkos::HostSpace>;
+Cabana::AoSoA<DataTypes,DeviceType> aosoa( num_tuple );
 auto positions = aosoa.slice<0>();
 
 // Define the bounding box of the grid
@@ -44,7 +45,7 @@ double neighborhood_radius = 0.25;
 double cell_ratio = 1.0;
 using ListAlgorithm = Cabana::FullNeighborTag;
 using ListLayout = Cabana::VerletLayoutCSR;
-using ListType = Cabana::VerletList<MemorySpace,ListAlgorithm,ListLayout>;
+using ListType = Cabana::VerletList<DeviceType,ListAlgorithm,ListLayout>;
 ListType verlet_list( positions, 0, positions.size(),
                       neighborhood_radius, cell_ratio,
                       grid_min, grid_max );
