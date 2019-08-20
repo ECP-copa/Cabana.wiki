@@ -1,4 +1,4 @@
-## Migration
+## Overview
 
 Migration is the movement of data using MPI from one uniquely owned decomposition to another uniquely owned decomposition. In Cabana, the communication plan for migration is encapsulated in the `Distributor` class and is moved with the `migrate` function.
 
