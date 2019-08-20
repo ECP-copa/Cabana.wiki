@@ -17,8 +17,8 @@ Example: [Sorting/Binning Unit Test](https://github.com/ECP-copa/Cabana/blob/mas
 
 ```C++
 using DataTypes = Cabana::MemberTypes<double,int>;
-using MemorySpace = Cabana::HostSpace;
-Cabana::AoSoA<DataTypes,MemorySpace> aosoa( num_tuple );
+using DeviceType = Kokkos::Device<Kokkos::Serial, Kokkos::HostSpace>;
+Cabana::AoSoA<DataTypes,DeviceType> aosoa( num_tuple );
 
 // Create keys
 auto keys = aosoa.slice<1>();
