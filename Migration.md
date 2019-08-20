@@ -29,10 +29,9 @@ Example: [Distributor Unit Test](https://github.com/ECP-copa/Cabana/blob/master/
 MPI_Comm_rank( MPI_COMM_WORLD, &comm_rank );
 MPI_Comm_size( MPI_COMM_WORLD, &comm_size );
 
-// Define data including particle coordinates
+// Define particle data 
 using DataTypes = Cabana::MemberTypes<double[3],int>;
 Cabana::AoSoA<DataTypes,MemorySpace> aosoa( num_tuple );
-auto positions = aosoa.slice<0>();
 
 // Define MPI ranks to send each particle to
 Kokkos::View<int*,MemorySpace> export_ranks( "export_ranks", num_tuple );
