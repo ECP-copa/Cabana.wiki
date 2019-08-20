@@ -11,12 +11,12 @@ Usage: To bin particles in a Cartesian grid.
 ### Interface
 
 ```C++
-template<class MemorySpace>
+template<class DeviceType>
 class LinkedCellList
 ```
 
 ### Template Parameters
-- `MemorySpace`: The memory space in which the cell list will be allocated.
+- `DeviceType`: The device type for which the halo data will be allocated and where parallel execution will occur.
 
 ### Examples
 
@@ -27,8 +27,8 @@ Example: [Linked Cell List Unit Test](https://github.com/ECP-copa/Cabana/blob/ma
 ```C++
 // Create data including a member for particle coordinates.
 using DataTypes = Cabana::MemberTypes<double[3],int>;
-using MemorySpace = Cabana::HostSpace;
-Cabana::AoSoA<DataTypes,MemorySpace> aosoa( num_tuple );
+using DeviceType = Kokkos::Device<Kokkos::Serial, Kokkos::HostSpace>;
+Cabana::AoSoA<DataTypes,DeviceType> aosoa( num_tuple );
 auto positions = aosoa.slice<0>();
 
 double grid_min[3] = {0.0,0.0,0.0};
@@ -36,7 +36,7 @@ double grid_max[3] = {3.0,3.0,3.0};
 double grid_delta[3] = {1.0,1.0,1.0};
 
 // Create the list
-Cabana::LinkedCellList<MemorySpace> cell_list(
+Cabana::LinkedCellList<DeviceType> cell_list(
     positions, grid_delta, grid_min, grid_max );
 
 // Permute the particles to be ordered by grid cell
