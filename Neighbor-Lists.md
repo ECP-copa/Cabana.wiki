@@ -21,6 +21,7 @@ class VerletList
 ### Template Parameters
 - `Memory`: The memory space in which the neighbor list data will be allocated
 - `AlgorithmTag`: Algorithm type indicator. Valid parameters are `FullNeighborTag` for building full neighbor lists and `HalfNeighborTag` for building half neighbor lists.
+- `LayoutTag`: Data layout indicator. Valid parameters are `VerletLayoutCSR` for using compressed sparse row and `VerletLayout2D` for using a two dimensional array.
 
 ### Examples
 
@@ -42,7 +43,8 @@ double grid_max[3] = {3.0,3.0,3.0};
 double neighborhood_radius = 0.25;
 double cell_ratio = 1.0;
 using ListAlgorithm = Cabana::FullNeighborTag;
-using ListType = Cabana::VerletList<MemorySpace,ListAlgorithm>;
+using ListLayout = Cabana::VerletLayoutCSR;
+using ListType = Cabana::VerletList<MemorySpace,ListAlgorithm,ListLayout>;
 ListType verlet_list( positions, 0, positions.size(),
                       neighborhood_radius, cell_ratio,
                       grid_min, grid_max );
