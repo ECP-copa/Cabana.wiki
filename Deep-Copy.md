@@ -33,7 +33,7 @@ Example: [Deep Copy Unit Test](https://github.com/ECP-copa/Cabana/blob/master/co
   using T1 = double;
   using DataTypes = Cabana::MemberTypes<T0,T1>;
   using SrcDeviceType = Kokkos::Device<Kokkos::Serial, Kokkos::HostSpace>;
-  using DstDeviceType = Kokkos::Device<Kokkos::CudaUVMSpace, Kokkos::Cuda>;
+  using DstDeviceType = Kokkos::Device<Kokkos::Cuda, Kokkos::CudaUVMSpace>;
 
   using DstAoSoA_t = Cabana::AoSoA<DataTypes,SrcDeviceType,16>;
   using SrcAoSoA_t = Cabana::AoSoA<DataTypes,DstDeviceType,1>;
