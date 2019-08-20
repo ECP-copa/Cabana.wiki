@@ -322,4 +322,8 @@ Example: [Slice Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/u
 
 NOTE: This is aiming to document the user's view of `Slice` as returned by the AoSoA accessor `slice()`, rather then the implementation details of it under the covers.
 
+Example: [Slice Advanced Tutorial - OpenMP atomic](https://github.com/ECP-copa/Cabana/tree/master/core/example/tutorial/10_advanced_slice_openmp)
+
+Example: [Slice Advanced Tutorial - Cuda atomic](https://github.com/ECP-copa/Cabana/tree/master/core/example/tutorial/10_advanced_slice_cuda)
+
 This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
