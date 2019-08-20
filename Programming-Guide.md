@@ -4,7 +4,7 @@ The Cabana programming covers core concepts and directed examples of using libra
 
 ## Core Package
 
-1. [On-Node Runtime](https://github.com/ECP-copa/Cabana/wiki/Cabana-On-Node-Runtime)
+1. [Introduction](https://github.com/ECP-copa/Cabana/wiki/Introduction)
 2. [Tuple](https://github.com/ECP-copa/Cabana/wiki/Tuple)
 3. [SoA](https://github.com/ECP-copa/Cabana/wiki/SoA)
 4. [AoSoA](https://github.com/ECP-copa/Cabana/wiki/AoSoA)
