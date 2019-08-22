@@ -20,3 +20,5 @@
 13. [Halo Exchange](https://github.com/ECP-copa/Cabana/wiki/Halo-Exchange)
 
 ## [Doxygen](https://ecp-copa.github.io/Cabana/doxygen/index.html)
+
+## [Benchmarks](https://github.com/ECP-copa/Cabana/wiki/Benchmarks)
