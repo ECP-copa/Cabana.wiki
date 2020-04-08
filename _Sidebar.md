@@ -21,8 +21,8 @@
 10. [Neighbor Lists](https://github.com/ECP-copa/Cabana/wiki/Neighbor-Lists)
 
 * [Particle MPI Communication](https://github.com/ECP-copa/Cabana/wiki/MPI-Communication):
-12. [Migration](https://github.com/ECP-copa/Cabana/wiki/Migration)
-13. [Halo Exchange](https://github.com/ECP-copa/Cabana/wiki/Halo-Exchange)
+11. [Migration](https://github.com/ECP-copa/Cabana/wiki/Migration)
+12. [Halo Exchange](https://github.com/ECP-copa/Cabana/wiki/Halo-Exchange)
 
 ## [Doxygen](https://ecp-copa.github.io/Cabana/doxygen/index.html)
 
