@@ -14,8 +14,8 @@
 5. [Slices](https://github.com/ECP-copa/Cabana/wiki/Slice)
 
 * Particle algorithms:
-6. [Parallel For](https://github.com/ECP-copa/Cabana/wiki/Parallel-For-Loops)
-7. [Deep Copy](https://github.com/ECP-copa/Cabana/wiki/Deep-Copy)
+6. [Deep Copy](https://github.com/ECP-copa/Cabana/wiki/Deep-Copy)
+7. [Parallel For](https://github.com/ECP-copa/Cabana/wiki/Parallel-For-Loops)
 8. [Sorting and Binning](https://github.com/ECP-copa/Cabana/wiki/Sorting-and-Binning)
 9. [Linked Cell List](https://github.com/ECP-copa/Cabana/wiki/Linked-Cell-List)
 10. [Neighbor Lists](https://github.com/ECP-copa/Cabana/wiki/Neighbor-Lists)
