@@ -8,8 +8,8 @@ Cabana has a minimal number of dependencies:
 |Dependency | Version | Required | Details|
 |---------- | ------- |--------  |------- |
 |CMake      | 3.9+    | Yes      | Build system
-|Kokkos     | 2.7.0   | Yes      | Provides portable on-node parallelism.
-|CUDA       | 9.x     | No       | Programming model for NVIDIA GPUs (optional)
+|Kokkos     | 3.0.0   | Yes      | Provides portable on-node parallelism.
+|CUDA       | 9+      | No       | Programming model for NVIDIA GPUs (optional)
 |MPI        | GPU Aware if CUDA Enabled | No     | Message Passing Interface
 
 * Please note that you should compile both Kokkos and Cabana with the same compiler (both family and version), as the Cabana build system inherits compile flags from Kokkos.
@@ -51,37 +51,41 @@ To build Kokkos manually:
 ```cmake
     # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED ABSOLUTE PATH
     cd ./kokkos
-    export KOKKOS_INSTALL_DIR=`pwd`/build/install  # try make a good guess
+    export KOKKOS_INSTALL_DIR=`pwd`/build/install
     mkdir build
     cd build
-    ../generate_makefile.bash \
-      --prefix=$KOKKOS_INSTALL_DIR \
-      --with-serial --with-openmp ;
+    cmake \
+      -D CMAKE_BUILD_TYPE="Release" \
+      -D CMAKE_INSTALL_PREFIX=$KOKKOS_INSTALL_DIR \
+      -D Kokkos_ENABLE_OPENMP=ON \
+      -D Kokkos_ENABLE_SERIAL=ON \
+      \
+      .. ;
     make install
     cd ../.. # Go back to top level dir 
 ```
 
-See the help for `Kokkos/geneate_makefile.bash` for further optimization flags for your specific architecture.
+See `kokkos/BUILD.md` for further options and optimization flags for your specific architecture.
 
 #### Building Cabana
 
-Cabana can be built with any of the parallel backends that Kokkos was built with (e.g. Serial, OpenMP, Pthread, and CUDA).
+Cabana will be built with any of the parallel backends that Kokkos was built with (e.g. Serial, OpenMP, Pthread, and CUDA). The `REQUIRE` options ensure a given backend desired for Cabana was built for Kokkos.
 
 ```cmake
    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
     cd ./Cabana
-    export CABANA_INSTALL_DIR=`pwd`/build/install  # try make a good guess
+    export CABANA_INSTALL_DIR=`pwd`/build/install
     mkdir build
     cd build
     cmake \
-     -D CMAKE_BUILD_TYPE="Debug" \
-     -D CMAKE_PREFIX_PATH=$KOKKOS_INSTALL_DIR \
-     -D CMAKE_INSTALL_PREFIX=$CABANA_INSTALL_DIR \
-     -D Cabana_ENABLE_Serial=ON \
-     -D Cabana_ENABLE_OpenMP=ON \
-     -D Cabana_ENABLE_TESTING=ON \
-     -D Cabana_ENABLE_EXAMPLES=ON \
-     .. ;
+      -D CMAKE_BUILD_TYPE="Debug" \
+      -D CMAKE_PREFIX_PATH=$KOKKOS_INSTALL_DIR \
+      -D CMAKE_INSTALL_PREFIX=$CABANA_INSTALL_DIR \
+      -D Cabana_REQUIRE_OpenMP=ON \
+      -D Cabana_ENABLE_TESTING=ON \
+      -D Cabana_ENABLE_EXAMPLES=ON \
+      \
+      .. ;
     make install
 ```
 
@@ -94,8 +98,6 @@ If you want to set additional compiler options (such as asking the compiler to d
 ```
    -D CMAKE_CXX_FLAGS="-march=native" 
 ```
-
-To the above
 
 ### GPU Build
 
@@ -134,31 +136,8 @@ check this by using NVIDIA device query:
     Memory Clock rate:                             3505 Mhz
     Memory Bus Width:                              256-bit
     L2 Cache Size:                                 524288 bytes
-    Maximum Texture Dimension Size (x,y,z)         1D=(65536), 2D=(65536, 65536), 3D=(4096, 4096, 4096)
-    Maximum Layered 1D Texture Size, (num) layers  1D=(16384), 2048 layers
-    Maximum Layered 2D Texture Size, (num) layers  2D=(16384, 16384), 2048 layers
-    Total amount of constant memory:               65536 bytes
-    Total amount of shared memory per block:       49152 bytes
-    Total number of registers available per block: 65536
-    Warp size:                                     32
-    Maximum number of threads per multiprocessor:  2048
-    Maximum number of threads per block:           1024
-    Max dimension size of a thread block (x,y,z): (1024, 1024, 64)
-    Max dimension size of a grid size    (x,y,z): (2147483647, 65535, 65535)
-    Maximum memory pitch:                          2147483647 bytes
-    Texture alignment:                             512 bytes
-    Concurrent copy and kernel execution:          Yes with 1 copy engine(s)
-    Run time limit on kernels:                     Yes
-    Integrated GPU sharing Host Memory:            No
-    Support host page-locked memory mapping:       Yes
-    Alignment requirement for Surfaces:            Yes
-    Device has ECC support:                        Disabled
-    Device supports Unified Addressing (UVA):      Yes
-    Supports Cooperative Kernel Launch:            No
-    Supports MultiDevice Co-op Kernel Launch:      No
-    Device PCI Domain ID / Bus ID / location ID:   0 / 1 / 0
-    Compute Mode:
-       < Default (multiple host threads can use ::cudaSetDevice() with device simultaneously) >
+
+    ...
 
   deviceQuery, CUDA Driver = CUDART, CUDA Driver Version = 9.1, CUDA Runtime Version = 9.0, NumDevs = 1
   Result = PASS
@@ -171,26 +150,27 @@ To build Kokkos manually:
 ```cmake
     # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED SETTINGS
     export KOKKOS_SRC_DIR=`pwd`/kokkos
-    export KOKKOS_INSTALL_DIR=$KOKKOS_SRC_DIR/build/install  # try make a good guess
+    export KOKKOS_INSTALL_DIR=$KOKKOS_SRC_DIR/build/install
     cd ./kokkos
     mkdir build
     cd build
-    ../generate_makefile.bash \
-      --prefix=$KOKKOS_INSTALL_DIR \
-      --with-serial --with-openmp --with-cuda \
-      --arch=Kepler30 \
-      --with-cuda-options=enable_lambda \
-      --compiler=$KOKKOS_SRC_DIR/bin/nvcc_wrapper ;
+    cmake \
+      -D CMAKE_BUILD_TYPE="Release" \
+      -D CMAKE_CXX_COMPILER=$KOKKOS_SRC_DIR/bin/nvcc_wrapper \
+      -D CMAKE_INSTALL_PREFIX=$KOKKOS_INSTALL_DIR \
+      -D Kokkos_ENABLE_SERIAL=ON \
+      -D Kokkos_ENABLE_OPENMP=ON \
+      -D Kokkos_ENABLE_CUDA=ON \
+      -D Kokkos_ENABLE_CUDA_LAMBDA=ON \
+      -D Kokkos_ARCH_KEPLER30=ON \
+      \
+      .. ;
     make install
     cd ../.. # Go back to top level dir 
 ```
 
-There are a couple of key features to this configuration:
+There are a few key features to this configuration:
 
-* ``generate_makefile.bash`` is the mechanism by which the Kokkos makefiles are
-  generated and the options are passed into this script.
-* We have set ``KOKKOS_INSTALL_DIR`` as the location for the installation of
-  Kokkos
 * Because we are doing a CUDA-enabled build we are using ``nvcc_wrapper`` to
   compile Kokkos. If you are not using CUDA you can simply use your host C++
   compiler in this case.
@@ -217,11 +197,9 @@ Note that we also use the `nvcc_wrapper` to compile Cabana
      -D CMAKE_PREFIX_PATH=$KOKKOS_INSTALL_DIR \
      -D CMAKE_INSTALL_PREFIX=$CABANA_INSTALL_DIR \
      -D CMAKE_CXX_COMPILER=$KOKKOS_SRC_DIR/bin/nvcc_wrapper \
+     -D Cabana_REQUIRE_CUDA=ON \
      -D Cabana_ENABLE_TESTING=ON \
      -D Cabana_ENABLE_EXAMPLES=ON \
-     -D Cabana_ENABLE_Serial=ON \
-     -D Cabana_ENABLE_OpenMP=ON \
-     -D Cabana_ENABLE_Cuda:BOOL=ON \
      .. ;
     make install
 ```
