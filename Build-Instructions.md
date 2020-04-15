@@ -25,7 +25,7 @@ refer to as ``./kokkos`` (you may find it useful to add the full path as a varia
 ```
    git clone https://github.com/kokkos/kokkos.git
 ```
-Most head versions of Kokkos should work, but the current officially support version is *2.7*
+Most head versions of Kokkos should work, but the current officially supported version is *3.0* (note that versions prior to 3.0 did not offer CMake builds).
 
 ### Obtaining Cabana
 
