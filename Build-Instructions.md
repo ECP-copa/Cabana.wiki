@@ -8,8 +8,8 @@ Cabana has a minimal number of dependencies:
 |Dependency | Version | Required | Details|
 |---------- | ------- |--------  |------- |
 |CMake      | 3.9+    | Yes      | Build system
-|Kokkos     | 3.0.0   | Yes      | Provides portable on-node parallelism.
-|CUDA       | 9+      | No       | Programming model for NVIDIA GPUs (optional)
+|Kokkos     | 3.1.0   | Yes      | Provides portable on-node parallelism.
+|CUDA       | 9+      | No       | Programming model for NVIDIA GPUs
 |MPI        | GPU Aware if CUDA Enabled | No     | Message Passing Interface
 
 * Please note that you should compile both Kokkos and Cabana with the same compiler (both family and version), as the Cabana build system inherits compile flags from Kokkos.
@@ -189,7 +189,7 @@ Note that we also use the `nvcc_wrapper` to compile Cabana
 ```cmake
    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
     cd ./Cabana
-    export CABANA_INSTALL_DIR=`pwd`/build/install  # try make a good guess
+    export CABANA_INSTALL_DIR=`pwd`/build/install
     mkdir build
     cd build
     cmake \
@@ -230,43 +230,112 @@ this (with different tests depending on the version of Cabana and your configura
 
 ```bash
    bash$ ctest
-   Test project build/Cabana/release
-         Start  1: Core_Version_test
-    1/12 Test  #1: Core_Version_test ................   Passed    0.10 sec
-         Start  2: Core_Index_test
-    2/12 Test  #2: Core_Index_test ..................   Passed    0.06 sec
-         Start  3: Core_SoA_test
-    3/12 Test  #3: Core_SoA_test ....................   Passed    0.05 sec
-         Start  4: Core_AoSoA_test_Serial
-    4/12 Test  #4: Core_AoSoA_test_Serial ...........   Passed    0.07 sec
-         Start  5: Core_MemberSlice_test_Serial
-    5/12 Test  #5: Core_MemberSlice_test_Serial .....   Passed    0.07 sec
-         Start  6: Core_Parallel_test_Serial
-    6/12 Test  #6: Core_Parallel_test_Serial ........   Passed    0.11 sec
-         Start  7: Core_AoSoA_test_OpenMP
-    7/12 Test  #7: Core_AoSoA_test_OpenMP ...........   Passed    0.08 sec
-         Start  8: Core_MemberSlice_test_OpenMP
-    8/12 Test  #8: Core_MemberSlice_test_OpenMP .....   Passed    0.06 sec
-         Start  9: Core_Parallel_test_OpenMP
-    9/12 Test  #9: Core_Parallel_test_OpenMP ........   Passed    0.10 sec
-         Start 10: Core_AoSoA_test_CudaUVM
-   10/12 Test #10: Core_AoSoA_test_CudaUVM ..........   Passed    0.08 sec
-         Start 11: Core_MemberSlice_test_CudaUVM
-   11/12 Test #11: Core_MemberSlice_test_CudaUVM ....   Passed    0.06 sec
-         Start 12: Core_Parallel_test_CudaUVM
-   12/12 Test #12: Core_Parallel_test_CudaUVM .......   Passed    0.11 sec
+Test project /build/Cabana/release
+      Start  1: Version_test
+ 1/48 Test  #1: Version_test ......................   Passed    0.07 sec
+      Start  2: Index_test
+ 2/48 Test  #2: Index_test ........................   Passed    0.01 sec
+      Start  3: CartesianGrid_test
+ 3/48 Test  #3: CartesianGrid_test ................   Passed    0.01 sec
+      Start  4: SoA_test
+ 4/48 Test  #4: SoA_test ..........................   Passed    0.01 sec
+      Start  5: AoSoA_test_SERIAL
+ 5/48 Test  #5: AoSoA_test_SERIAL .................   Passed    0.01 sec
+      Start  6: Slice_test_SERIAL
+ 6/48 Test  #6: Slice_test_SERIAL .................   Passed    0.01 sec
+      Start  7: DeepCopy_test_SERIAL
+ 7/48 Test  #7: DeepCopy_test_SERIAL ..............   Passed    0.03 sec
+      Start  8: Tuple_test_SERIAL
+ 8/48 Test  #8: Tuple_test_SERIAL .................   Passed    0.01 sec
+      Start  9: Sort_test_SERIAL
+ 9/48 Test  #9: Sort_test_SERIAL ..................   Passed    0.04 sec
+      Start 10: LinkedCellList_test_SERIAL
+10/48 Test #10: LinkedCellList_test_SERIAL ........   Passed    0.01 sec
+      Start 11: NeighborList_test_SERIAL
+11/48 Test #11: NeighborList_test_SERIAL ..........   Passed    0.27 sec
+      Start 12: Parallel_test_SERIAL
+12/48 Test #12: Parallel_test_SERIAL ..............   Passed    0.02 sec
+      Start 13: AoSoA_test_OPENMP_1
+13/48 Test #13: AoSoA_test_OPENMP_1 ...............   Passed    0.02 sec
+      Start 14: AoSoA_test_OPENMP_2
+14/48 Test #14: AoSoA_test_OPENMP_2 ...............   Passed    0.01 sec
+      Start 15: Slice_test_OPENMP_1
+15/48 Test #15: Slice_test_OPENMP_1 ...............   Passed    0.02 sec
+      Start 16: Slice_test_OPENMP_2
+16/48 Test #16: Slice_test_OPENMP_2 ...............   Passed    0.01 sec
+      Start 17: DeepCopy_test_OPENMP_1
+17/48 Test #17: DeepCopy_test_OPENMP_1 ............   Passed    0.02 sec
+      Start 18: DeepCopy_test_OPENMP_2
+18/48 Test #18: DeepCopy_test_OPENMP_2 ............   Passed    0.01 sec
+      Start 19: Tuple_test_OPENMP_1
+19/48 Test #19: Tuple_test_OPENMP_1 ...............   Passed    0.03 sec
+      Start 20: Tuple_test_OPENMP_2
+20/48 Test #20: Tuple_test_OPENMP_2 ...............   Passed    0.01 sec
+      Start 21: Sort_test_OPENMP_1
+21/48 Test #21: Sort_test_OPENMP_1 ................   Passed    0.02 sec
+      Start 22: Sort_test_OPENMP_2
+22/48 Test #22: Sort_test_OPENMP_2 ................   Passed    0.01 sec
+      Start 23: LinkedCellList_test_OPENMP_1
+23/48 Test #23: LinkedCellList_test_OPENMP_1 ......   Passed    0.01 sec
+      Start 24: LinkedCellList_test_OPENMP_2
+24/48 Test #24: LinkedCellList_test_OPENMP_2 ......   Passed    0.01 sec
+      Start 25: NeighborList_test_OPENMP_1
+25/48 Test #25: NeighborList_test_OPENMP_1 ........   Passed    0.28 sec
+      Start 26: NeighborList_test_OPENMP_2
+26/48 Test #26: NeighborList_test_OPENMP_2 ........   Passed    0.14 sec
+      Start 27: Parallel_test_OPENMP_1
+27/48 Test #27: Parallel_test_OPENMP_1 ............   Passed    0.01 sec
+      Start 28: Parallel_test_OPENMP_2
+28/48 Test #28: Parallel_test_OPENMP_2 ............   Passed    0.01 sec
+      Start 29: CommunicationPlan_test_SERIAL_1
+29/48 Test #29: CommunicationPlan_test_SERIAL_1 ...   Passed    1.09 sec
+      Start 30: Distributor_test_SERIAL_1
+30/48 Test #30: Distributor_test_SERIAL_1 .........   Passed    0.72 sec
+      Start 31: Halo_test_SERIAL_1
+31/48 Test #31: Halo_test_SERIAL_1 ................   Passed    0.71 sec
+      Start 32: CommunicationPlan_test_OPENMP_1
+32/48 Test #32: CommunicationPlan_test_OPENMP_1 ...   Passed    0.84 sec
+      Start 33: Distributor_test_OPENMP_1
+33/48 Test #33: Distributor_test_OPENMP_1 .........   Passed    0.81 sec
+      Start 34: Halo_test_OPENMP_1
+34/48 Test #34: Halo_test_OPENMP_1 ................   Passed    0.71 sec
+      Start 35: Core_tutorial_01
+35/48 Test #35: Core_tutorial_01 ..................   Passed    0.01 sec
+      Start 36: Core_tutorial_02
+36/48 Test #36: Core_tutorial_02 ..................   Passed    0.01 sec
+      Start 37: Core_tutorial_03
+37/48 Test #37: Core_tutorial_03 ..................   Passed    0.01 sec
+      Start 38: Core_tutorial_04_unmanaged
+38/48 Test #38: Core_tutorial_04_unmanaged ........   Passed    0.02 sec
+      Start 39: Core_tutorial_04
+39/48 Test #39: Core_tutorial_04 ..................   Passed    0.01 sec
+      Start 40: Core_tutorial_05
+40/48 Test #40: Core_tutorial_05 ..................   Passed    0.01 sec
+      Start 41: Core_tutorial_07
+41/48 Test #41: Core_tutorial_07 ..................   Passed    0.01 sec
+      Start 42: Core_tutorial_08
+42/48 Test #42: Core_tutorial_08 ..................   Passed    0.01 sec
+      Start 43: Core_tutorial_09
+43/48 Test #43: Core_tutorial_09 ..................   Passed    0.01 sec
+      Start 44: Core_tutorial_11
+44/48 Test #44: Core_tutorial_11 ..................   Passed    0.67 sec
+      Start 45: Core_tutorial_12
+45/48 Test #45: Core_tutorial_12 ..................   Passed    0.69 sec
+      Start 46: Core_tutorial_05_openmp
+46/48 Test #46: Core_tutorial_05_openmp ...........   Passed    0.01 sec
+      Start 47: Core_tutorial_10_neighbor
+47/48 Test #47: Core_tutorial_10_neighbor .........   Passed    0.01 sec
+      Start 48: Core_tutorial_10_simd
+48/48 Test #48: Core_tutorial_10_simd .............   Passed    0.01 sec
 
-   100% tests passed, 0 tests failed out of 12
+100% tests passed, 0 tests failed out of 48
 
-   Label Time Summary:
-   Core    =   0.96 sec (12 tests)
-
-   Total Test time (real) =   0.97 sec
+Total Test time (real) =   7.60 sec
 ```
 
 If any tests fail, start by checking your configuration to ensure proper
 installation of each back-end implementation. Individual tests my be run with
-more detailed output is well to help with checking configuration issues. For
+more detailed output as well to help with checking configuration issues. For
 example, if all of the CUDA tests are failing they can be run with more
 verbose output for diagnostics as:
 
