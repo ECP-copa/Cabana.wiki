@@ -19,3 +19,7 @@ Up-to-date builds of Doxygen for the Cabana master branch.
 ## [Benchmarks](https://github.com/ECP-copa/Cabana/wiki/Benchmarks)
 
 The goal of benchmarks is to ensure high performance of the library infrastructure.
+
+## [Proxy apps](https://github.com/ECP-copa/Cabana/wiki/Proxy-Apps)
+
+Links and descriptions of the proxy applications using Cabana.
