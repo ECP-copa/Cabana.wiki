@@ -51,4 +51,4 @@ It is worthwhile to combine the above two bencharks together to scan the combine
 ### Examples
 Performance tests comparing pure C++, Kokkos, and Cabana implementations of the peakflops kernel:
 
-Example: [C++ Performance Test](https://github.com/ECP-copa/Cabana/tree/master/core/performance_test/peakflops)
+Example: [Peakflops Performance Test](https://github.com/ECP-copa/Cabana/tree/master/core/performance_test/peakflops)
