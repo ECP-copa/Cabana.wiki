@@ -48,3 +48,7 @@ It is worthwhile to combine the above two bencharks together to scan the combine
 |:--:| 
 | *Number of flops per clock cycle as a function of worksize and nstep. Produed on a Intel(R) Xeon(R) CPU E5-2660 v3 (Haswell), using Intel C++ compiler version 17.0.6, with compiler options `-march=core-avx2 -O3`.* |
 
+### Examples
+Performance tests comparing pure C++, Kokkos, and Cabana implementations of the peakflops kernel:
+
+Example: [C++ Performance Test](https://github.com/ECP-copa/Cabana/tree/master/core/performance_test/peakflops)
