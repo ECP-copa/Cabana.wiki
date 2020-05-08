@@ -4,8 +4,10 @@ Multiple proxy applications have been created to exhibit, test, and explore with
     - Represents the LAMMPS production code
     - Run-time flexible number of AoSoAs for combined or separate particle properties
     - Lennard-Jones and neural network interatomic potentials
-* [CabanaPIC](https://github.com/ECP-copa/CabanaPIC) - Structured particle-in-cell
+* [CabanaPIC](https://github.com/ECP-copa/CabanaPIC) - Structured Particle-In-Cell
     - Represents the VPIC production code
+    - Shares motifs with other plasma PIC codes
+    - Relies heavily on atomics for particle deposition 
 * [ExaMPM](https://github.com/ECP-copa/ExaMPM) - Material point method
     - Represents the ExaAM production code
     - Kernel fusion for performance improvement
