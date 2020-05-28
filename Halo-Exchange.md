@@ -20,7 +20,7 @@ class Halo
 
 ### Examples
 
-Example: [Halo Exchange Tutorial](https://github.com/ECP-copa/Cabana/blob/master/core/example/tutorial/halo_exchange_example.cpp)
+Example: [Halo Exchange Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/tutorial/12_halo_exchange/halo_exchange_example.cpp)
 
 Example: [Halo Exchange Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstHalo.hpp)
 
