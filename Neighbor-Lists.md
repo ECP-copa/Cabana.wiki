@@ -25,7 +25,7 @@ class VerletList
 
 ### Examples
 
-Example: [Verlet List Tutorial](https://github.com/ECP-copa/Cabana/blob/master/core/example/tutorial/09_verlet_list/verlet_list.cpp)
+Example: [Verlet List Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/tutorial/09_verlet_list/verlet_list_example.cpp)
 
 Example: [Verlet List Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstNeighborList.hpp)
 
