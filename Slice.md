@@ -303,7 +303,7 @@ NOTE: Arguments should be automatically generated/implied by the internal Cabana
 
 ### Examples
 
-Example: [Slice Tutorial](https://github.com/ECP-copa/Cabana/tree/master/core/example/tutorial/05_slice)
+Example: [Slice Tutorial](https://github.com/ECP-copa/Cabana/tree/master/example/tutorial/05_slice/slice_example.cpp)
 
 Example: [Slice Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstSlice.hpp)
 
@@ -320,10 +320,10 @@ Example: [Slice Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/u
    auto slice_0 = particle_list.slice<0>();
 ```
 
-NOTE: This is aiming to document the user's view of `Slice` as returned by the AoSoA accessor `slice()`, rather then the implementation details of it under the covers.
+NOTE: This aims to document the user's view of `Slice` as returned by the AoSoA accessor `slice()`, rather then the implementation details of it under the covers.
 
-Example: [Slice Advanced Tutorial - OpenMP atomic](https://github.com/ECP-copa/Cabana/tree/master/core/example/tutorial/10_advanced_slice_openmp)
+Example: [Slice Advanced Tutorial - OpenMP atomic](https://github.com/ECP-copa/Cabana/tree/master/example/tutorial/05_slice_advanced_openmp/advanced_slice_openmp.cpp)
 
-Example: [Slice Advanced Tutorial - Cuda atomic](https://github.com/ECP-copa/Cabana/tree/master/core/example/tutorial/10_advanced_slice_cuda)
+Example: [Slice Advanced Tutorial - Cuda atomic](https://github.com/ECP-copa/Cabana/tree/master/example/tutorial/05_slice_advanced_cuda/advanced_slice_cuda.cpp)
 
 This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
