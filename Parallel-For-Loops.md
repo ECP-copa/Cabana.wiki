@@ -79,10 +79,16 @@ It should be noted that the Cabana `Slice` and `AoSoA` can also be directly used
 
 We highly recommend reviewing the [Kokkos documentation for parallel dispatch](https://github.com/kokkos/kokkos/wiki/ParallelDispatch) before using the Cabana parallel for operations if you are not already familiar.
 
+The `Cabana::neighbor_parallel_for` is also available for loops over both central particles and their neighbors. 
+
 ## Examples
 
-Example: [Parallel For Tutorial](https://github.com/ECP-copa/Cabana/blob/master/core/example/tutorial/11_parallel_for/parallel_for_example.cpp)
+Example: [SIMD Parallel For Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/tutorial/10_simd_parallel_for/simd_parallel_for_example.cpp)
 
-Example: [Parallel For Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstParallel.hpp)
+Example: [Neighbor Parallel For Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/tutorial/10_neighbor_parallel_for/neighbor_parallel_for_example.cpp)
+
+Example: [SIMD Parallel For Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstParallel.hpp)
+
+Example: [Neighbor Parallel For Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstNeighborList.hpp)
 
 This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
