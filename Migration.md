@@ -20,7 +20,7 @@ class Distributor
 
 ### Examples
 
-Example: [Distributor Tutorial](https://github.com/ECP-copa/Cabana/blob/master/core/example/tutorial/12_migration)
+Example: [Distributor Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/tutorial/11_migration/migration_example.cpp)
 
 Example: [Distributor Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstDistributor.hpp)
 
