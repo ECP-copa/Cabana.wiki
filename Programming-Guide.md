@@ -1,6 +1,6 @@
 NOTE: The data on these pages is provisional and but attempts to stay up to date with latest release of the library. Please open an issue if something is misleading or could be better clarified.
 
-The Cabana programming covers core concepts and directed examples of using library API.
+The Cabana programming guide covers core concepts and directed examples of using the library API.
 
 ## Core Package
 
@@ -21,3 +21,15 @@ The Cabana programming covers core concepts and directed examples of using libra
 13. [Halo Exchange](https://github.com/ECP-copa/Cabana/wiki/Halo-Exchange)
 
 Note: these are likely best understood in this order.
+
+## Particle-grid
+
+The Cajita library has been added to Cabana for particle-grid capabilities and will continue to be integrated.
+
+1. [MPI Partitioners](https://github.com/ECP-copa/Cabana/wiki/Partitioners)
+2. [Grid](https://github.com/ECP-copa/Cabana/wiki/Grid)
+3. [Mesh](https://github.com/ECP-copa/Cabana/wiki/Mesh)
+4. [Grid Halo Exchange](https://github.com/ECP-copa/Cabana/wiki/Grid-Halo-Exchange)
+5. [Interpolation](https://github.com/ECP-copa/Cabana/wiki/Interpolation)
+6. [Solvers](https://github.com/ECP-copa/Cabana/wiki/Solvers)
+7. [FFT](https://github.com/ECP-copa/Cabana/wiki/FFT)
