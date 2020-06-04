@@ -26,10 +26,10 @@ Note: these are likely best understood in this order.
 
 The Cajita library has been added to Cabana for particle-grid capabilities and will continue to be integrated.
 
-1. [MPI Partitioners](https://github.com/ECP-copa/Cabana/wiki/Partitioners)
-2. [Grid](https://github.com/ECP-copa/Cabana/wiki/Grid)
-3. [Mesh](https://github.com/ECP-copa/Cabana/wiki/Mesh)
-4. [Grid Halo Exchange](https://github.com/ECP-copa/Cabana/wiki/Grid-Halo-Exchange)
-5. [Interpolation](https://github.com/ECP-copa/Cabana/wiki/Interpolation)
-6. [Solvers](https://github.com/ECP-copa/Cabana/wiki/Solvers)
-7. [FFT](https://github.com/ECP-copa/Cabana/wiki/FFT)
+1. MPI Partitioners
+2. Grid
+3. Mesh
+4. Grid Halo Exchange
+5. Interpolation
+6. Solvers
+7. FFT
