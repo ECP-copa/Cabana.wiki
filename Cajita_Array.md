@@ -179,13 +179,13 @@ class ArrayLayout
             void assign(Array_t &array, const typename Array_t::value_type alpha,
                         DecompositionTag tag )
         ```
-        - scale -- by a scalar: $$\forall i,j,k; \forall d \in [0, dof), array(i,j,k,d) = \alpha\cdot array(i,j,k,d)$$
+        - scale -- by a scalar: ![f1](https://latex.codecogs.com/gif.latex?%5Cinline%20%5Cforall%7Bi%2Cj%2Ck%7D%3B%5Cforall%7Bd%7D%5Cin%5B0%2C%20dof%29%2Carray%28i%2Cj%2Ck%2Cd%29%3D%5Calpha%5Ccdot%20array%28i%2Cj%2Ck%2Cd%29).
         ```c++
             template <class Array_t, class DecompositionTag>
             void scale(Array_t &array, const typename Array_t::value_type alpha,
                        DecompositionTag tag)
         ```
-        - scale -- by a dof-dim vector: $$\forall i,j,k; \forall d \in [0, dof), array(i,j,k,d) = \alpha[d]\cdot array(i,j,k,d)$$
+        - scale -- by a dof-dim vector: ![f2](https://latex.codecogs.com/gif.latex?%5Cinline%20%5Cforall%20i%2Cj%2Ck%3B%20%5Cforall%20d%20%5Cin%20%5B0%2C%20dof%29%2C%20array%28i%2Cj%2Ck%2Cd%29%20%3D%20%5Calpha%5Bd%5D%5Ccdot%20array%28i%2Cj%2Ck%2Cd%29)
         ```c++
             template <class Array_t, class DecompositionTag>
             void scale(Array_t &array,
@@ -202,14 +202,14 @@ class ArrayLayout
             template <class Array_t, class DecompositionTag>
             std::shared_ptr<Array_t> cloneCopy(const Array_t &array, DecompositionTag tag)
         ```
-        - update: update OutArray $$a$$ (with tag) by InArray $$b$$ and two scalars $$\alpha, \beta$$; $$\forall i,j,k; \forall d \in [0, dof), a(i,j,k,d) = \alpha\cdot a(i,j,k,d)+\beta\cdot b(i,j,k,d)$$
+        - update: update OutArray ![f3](https://latex.codecogs.com/gif.latex?%5Cinline%20a) (with tag) by InArray ![f4](https://latex.codecogs.com/gif.latex?%5Cinline%20b) and two scalars ![f5](https://latex.codecogs.com/gif.latex?%5Cinline%20%5Calpha%2C%20%5Cbeta); ![f6](https://latex.codecogs.com/gif.latex?%5Cinline%20%5Cforall%20i%2Cj%2Ck%3B%20%5Cforall%20d%20%5Cin%20%5B0%2C%20dof%29%2C%20a%28i%2Cj%2Ck%2Cd%29%20%3D%20%5Calpha%5Ccdot%20a%28i%2Cj%2Ck%2Cd%29&plus;%5Cbeta%5Ccdot%20b%28i%2Cj%2Ck%2Cd%29)
         ```c++
             template <class Array_t, class DecompositionTag>
             void update(Array_t &a, const typename Array_t::value_type alpha,
                         const Array_t &b, const typename Array_t::value_type beta,
                         DecompositionTag tag)
         ```
-        - Dotproduct: compute dot product of each DOF. `products` should be init as size of DOF.$$\forall d \in [0, dof), products[d] = \sum_{i,j,k}a(i,j,k,d)\cdot b(i,j,k,d)$$
+        - Dotproduct: compute dot product of each DOF. `products` should be init as size of DOF. ![f7](https://latex.codecogs.com/gif.latex?%5Cinline%20%5Cforall%20d%20%5Cin%20%5B0%2C%20dof%29%2C%20products%5Bd%5D%20%3D%20%5Csum_%7Bi%2Cj%2Ck%7Da%28i%2Cj%2Ck%2Cd%29%5Ccdot%20b%28i%2Cj%2Ck%2Cd%29)
         ```c++
             template <class Array_t>
             void dot(const Array_t &a, const Array_t &b,
