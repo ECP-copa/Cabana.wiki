@@ -39,7 +39,7 @@ Cajita is a library for computations on logically rectilinear grids.
 
 * Basic
 1. [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita_Types)
-2. [Array and Array Layout](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array.md)
+2. [Array and Array Layout](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array)
 3. Index Space
 4. Mesh and Grid
 5. Splines
