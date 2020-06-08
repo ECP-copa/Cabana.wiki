@@ -33,3 +33,18 @@ The Cajita library has been added to Cabana for particle-grid capabilities and w
 5. Interpolation
 6. Solvers
 7. FFT
+
+## Cajita -- More details
+Cajita is a library for computations on logically rectilinear grids.
+
+* Basic
+1. [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita_Types)
+2. [Array and Array Layout](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array.md)
+3. Index Space
+4. Mesh and Grid
+5. Splines
+* Grid-related Algorithms
+6. Interplations
+7. Halo Region Handling
+
+
