@@ -64,7 +64,7 @@ struct Spline
 ```
 - Related Info
     - Spline order.
-    - The bnumber of the knot.
+    - The number of the knot.
 ```c++
 constexpr int Order = ...;
 using spline_type = Spline<Order>;
