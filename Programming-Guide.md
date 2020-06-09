@@ -22,29 +22,23 @@ The Cabana programming guide covers core concepts and directed examples of using
 
 Note: these are likely best understood in this order.
 
-## Particle-grid
+## Particle-grid (Cajita)
 
-The Cajita library has been added to Cabana for particle-grid capabilities and will continue to be integrated.
+The Cajita library for computations on logically rectilinear grids has been added to Cabana for particle-grid capabilities and will continue to be integrated.
 
-1. MPI Partitioners
-2. Grid
-3. Mesh
-4. Grid Halo Exchange
-5. Interpolation
-6. Solvers
-7. FFT
-
-## Cajita -- More details
-Cajita is a library for computations on logically rectilinear grids.
-
-* Basic
+* Particle-grid data structures
 1. [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita_Types)
 2. [Array and Array Layout](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array)
 3. Index Space
 4. [Mesh and Grid](https://github.com/ECP-copa/Cabana/wiki/Cajita_MeshGrid)
 5. Splines
-* Grid-related Algorithms
-6. Interplations
-7. Halo Region Handling
+
+* Particle-grid algorithms
+6. Interpolation
+7. FFT
+
+* Grid MPI Communication
+8. Partitioners
+9. Halo
 
 
