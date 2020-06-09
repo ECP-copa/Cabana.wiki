@@ -18,7 +18,7 @@ Cajita::SplineData<value_type, order, Cajita::Node> sd_n;
 Cajita::evaluateSpline(local_mesh, x, sd_n); //< given x, local_mesh, evaluate the spline data at this point and saved to sd_n
 ```
 
-## Interfaces (for users)
+## Interfaces
 ### SplineData
 `SplineData` serves as a container for spline related data at a given point
 ```c++
