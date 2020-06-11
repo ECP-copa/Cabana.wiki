@@ -81,7 +81,6 @@ Cabana will be built with any of the parallel backends that Kokkos was built wit
       -D CMAKE_BUILD_TYPE="Debug" \
       -D CMAKE_PREFIX_PATH=$KOKKOS_INSTALL_DIR \
       -D CMAKE_INSTALL_PREFIX=$CABANA_INSTALL_DIR \
-      -D CMAKE_CXX_STANDARD="14" \
       -D Cabana_REQUIRE_OpenMP=ON \
       -D Cabana_ENABLE_TESTING=ON \
       -D Cabana_ENABLE_EXAMPLES=ON \
@@ -89,7 +88,7 @@ Cabana will be built with any of the parallel backends that Kokkos was built wit
       .. ;
     make install
 ```
-Cabana requires C++14.
+
 To build an optimized version of Cabana change `CMAKE_BUILD_TYPE` from `Debug` to `Release`.
 
 #### Specifying Additional Compiler Options
@@ -198,7 +197,6 @@ Note that we also use the `nvcc_wrapper` to compile Cabana
      -D CMAKE_PREFIX_PATH=$KOKKOS_INSTALL_DIR \
      -D CMAKE_INSTALL_PREFIX=$CABANA_INSTALL_DIR \
      -D CMAKE_CXX_COMPILER=$KOKKOS_SRC_DIR/bin/nvcc_wrapper \
-      -D CMAKE_CXX_STANDARD="14" \
      -D Cabana_REQUIRE_CUDA=ON \
      -D Cabana_ENABLE_TESTING=ON \
      -D Cabana_ENABLE_EXAMPLES=ON \
