@@ -24,6 +24,10 @@
 11. [Migration](https://github.com/ECP-copa/Cabana/wiki/Migration)
 12. [Halo Exchange](https://github.com/ECP-copa/Cabana/wiki/Halo-Exchange)
 
+* Particle-grid data structures
+* Particle-grid algorithms
+* Grid MPI Communication
+
 ## [Doxygen](https://ecp-copa.github.io/Cabana/doxygen/index.html)
 
 ## [Benchmarks](https://github.com/ECP-copa/Cabana/wiki/Benchmarks)
