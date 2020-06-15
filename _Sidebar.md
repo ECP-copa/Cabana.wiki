@@ -24,6 +24,7 @@
 11. [Migration](https://github.com/ECP-copa/Cabana/wiki/Migration)
 12. [Halo Exchange](https://github.com/ECP-copa/Cabana/wiki/Halo-Exchange)
 
+### Particle-Grid (Cajita)
 * Particle-grid data structures
 * Particle-grid algorithms
 * Grid MPI Communication
