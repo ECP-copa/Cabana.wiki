@@ -45,7 +45,7 @@ The following shows how to build a simple working version of Cabana that operate
 
 #### Building Kokkos
 
-If you prefer to use an existing install of Kokkos, skip this step and move to [building Cabana](https://github.com/ECP-copa/Cabana/wiki/Build-Instructions/_edit#building-cabana). 
+If you prefer to use an existing install of Kokkos, skip this step and move to [building Cabana](https://github.com/ECP-copa/Cabana/wiki/Build-Instructions/#building-cabana). 
 
 Please note, you can also obtain Kokkos from spack if desired. 
 
