@@ -26,8 +26,19 @@
 
 ### Particle-Grid (Cajita)
 * Particle-grid data structures
+1. [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita_Types)
+2. [Array and Array Layout](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array)
+3. Index Space
+4. [Mesh and Grid](https://github.com/ECP-copa/Cabana/wiki/Cajita_MeshGrid)
+5. [Splines](https://github.com/ECP-copa/Cabana/wiki/Cajita_Spline)
+
 * Particle-grid algorithms
+6. Interpolation
+7. FFT (Experimental)
+
 * Grid MPI Communication
+8. Partitioners
+9. Halo
 
 ## [Doxygen](https://ecp-copa.github.io/Cabana/doxygen/index.html)
 
