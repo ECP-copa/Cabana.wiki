@@ -8,8 +8,8 @@ Here lists the types and related type checkers supported by Cajita.
 
 - Logical dimension index: label the x/y/z dimension
 - Entity type: specify the logical place where gird-related quantities locate
-- Decomposition type: indicate whether the quantities are owned by grid
-- Index type: indicate whether use global or local index
+- Decomposition type: indicate whether the quantities are owned by grid or ghosted
+- Index type: indicate whether to use global or local index
 - Mesh type: indicate uniform/non-uniform mesh type
 
 ## Details
