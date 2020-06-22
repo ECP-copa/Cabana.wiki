@@ -1,20 +1,20 @@
 (under construction)
 
 ## Overview
-*Cajita* is a performance-portable library for grid-based simulations, and can be generalized to particle-grid based applications when combined with *Cabana*. Before allocating grid fields for computation, one needs to specify the grid to work on. 
+Before creating grid fields for computation, one needs to specify the grid to work on. 
 
-In general, there is a unique logical grid which would be divided into several partitions to save in different memory spaces. We use ***Global Mesh*** to specify the part of logical uniform rectilinear meshes one is going to work on. Once there is a logically identical mesh, one would like to decide how to divide and assign grids to different partitions. According to these information, we establish the ***Global Grid***. After that, one needs to know how to index each grid locally on each partition, i.e. to set up the ***Local Grid***. And there are also some operations (e.g., reduce and broadcast) needed for the halo grids to ensure the data correctness.
+In general, there is a unique logical grid which could be divided into several partitions in distributed memory. We use ***Global Mesh*** to specify the part of logical uniform rectilinear meshes one is going to work on. Once there is a logically identical mesh, one would like to decide how to divide and assign grids to different partitions. According to these decisions, we establish the ***Global Grid***. After that, one needs to know how to index each grid locally on each partition, i.e. to set up the ***Local Grid***. Finally, there are operations (e.g., reduce and broadcast) needed for the halo grids to ensure the data correctness.
 
-Here we list these grid-realted concepts in a more detailed way.
+Here we list these grid-related concepts in a more detailed way.
 ### Concepts
 - Global Mesh: 
     - Global mesh is a partial specialization of the uniform mesh. 
     - Uniform meshes are rectilinear meshes where every cell in the mesh is identical.
     - Each cell is described by its width in every dimension.
 - Global Grid
-    - Global grid holds the information for both the logical uniform mesh and the global information of how the cells are going to be arranged on to each partition.
+    - Global grid holds the information for both the logical uniform mesh and the global information of how the cells are going to be arranged across partitions.
 - Local Grid
-    - Specify the grid index space and provide data access interfaces on each partition.
+    - Specify the grid index space and provide data access interfaces on a given partition.
 
 ### Header Files
 [Cajita_GlobalMesh.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_GlobalMesh.hpp)
@@ -24,7 +24,7 @@ Here we list these grid-realted concepts in a more detailed way.
 [Cajita_LocalGrid.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_LocalGrid.hpp)
 
 ## Code Example
-The general ideas fro creating a grid andthe grid storage are:
+The general ideas for creating a grid and the grid storage are:
 
 1. Create a ***Global Mesh*** to represent the logically identical global rectilinear mesh
 2. Create a ***Global Grid*** and analyze the partition/rank information
@@ -61,10 +61,10 @@ template <class MeshType>
 class GlobalMesh;
 ```
 1. Possible MeshType 
-    1. `UnifromMesh<Scalar>`
+    1. `UniformMesh<Scalar>`
         - Uniform mesh has a fix cell size in each dimension
         - The cell size in each dimension can be different
-    2. `NonUnifromMesh<Scalar>`;
+    2. `NonUniformMesh<Scalar>`;
         - Non-uniform mesh can have different cell size in each dimension
         - For each dimension, user needs to provide an edge array to specify the cell sizes along this dimension
     * `Scalar` represents the data type stored on this grid, `float` and `double` are supported.
@@ -89,13 +89,13 @@ class GlobalMesh;
     ```c++
         Scalar cellSize( const int dim ) const
     ```
-    - Non-Unifrom Grid: get the edge size array in the given dimension
+    - Non-Uniform Grid: get the edge size array in the given dimension
     ```c++
         const std::vector<Scalar> &nonUniformEdge( const int dim ) const
     ```
 
 ### GlobalMesh Creation
-#### Unifrom Mesh
+#### Uniform Mesh
 - To create a uniform global mesh, one need to provide the following information:
     - The position of the global mesh represented by:
         - The lower corner of the global mesh
@@ -112,7 +112,7 @@ class GlobalMesh;
                             const std::array<Scalar, 3> &global_high_corner,
                             const Scalar cell_size)
 ```
-2. Establish a global mesh with the different cell size in each dimension, with a given 3D vector to represent the cell size.
+2. Establish a global mesh with a different cell size in each dimension, with a given 3D vector to represent the cell size.
 ```c++
     template <class Scalar>
     std::shared_ptr<GlobalMesh<UniformMesh<Scalar>>>
@@ -120,7 +120,7 @@ class GlobalMesh;
                             const std::array<Scalar, 3> &global_high_corner,
                             const std::array<Scalar, 3> &cell_size)
 ```
-3. Establish a global mesh with the different cell size in each dimension, with a given 3D vector to represent the cell number in each dimension.
+3. Establish a global mesh with a different cell size in each dimension, with a given 3D vector to represent the cell number in each dimension.
 ```c++
     template <class Scalar>
     std::shared_ptr<GlobalMesh<UniformMesh<Scalar>>>
@@ -129,7 +129,7 @@ class GlobalMesh;
                             const std::array<int, 3> &global_num_cell)
 ```
 
-#### Non-unifrom Mesh
+#### Non-uniform Mesh
 - To create a non-uniform global mesh, one need to provide the following information:
     - The cell structure in each dimension of the global mesh represented by:
         - The positions of the node points in each dimension
