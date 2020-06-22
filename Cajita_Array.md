@@ -1,18 +1,18 @@
 ## Overview
-An `Array` holds an array of a grid field with a specified `ArrayLayout` in a contiguous memory domain. One can use `CreateArray` to create a grid field array with the given array layout, and the array data is allocated by the `Kokkos::view` over the ghosted index space of the array layout. Also, there are interfaces for array related static type checkers implemented.
+An `Array` holds an array of a grid field with a specified `ArrayLayout` in a contiguous memory domain. One can use `CreateArray` to create a grid field array with the given array layout, and the array data is allocated by the `Kokkos::View` over the ghosted index space of the array layout. There are also interfaces for array related static type checkers implemented.
 
 - Header File: [Cajita_Array.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_Array.hpp)
 
 ## Code Example
-Before going into details, let's look at an example. For more details about the supported interfaces, please refer to the **Interface** section.
+Before going into details, let's look at an example. For more details about the supported interfaces, please refer to [Interfaces](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array/#Interfaces).
 
 Suppose you are going to allocate *two grid fields* on *a uniform grid mesh*. These two fields 
 are:
 
 1. A 3-dimensional velocity field on grid nodes.
-2. A density(scalar) field on grid centers.
+2. A density (scalar) field on grid centers.
 
-What you should do with *Cajita* are:
+What you should do with *Cajita* is:
 
 1. Create a local grid on which the grid-related quantities are located (more details about mesh and grids see [Mesh and Grid](https://github.com/ECP-copa/Cabana/wiki/Cajita_MeshGrid.md)).
 2. Generate array layout with required degree-of-freedom (i.e. in our case, 3 for the vector field, 1 for the scalar field).
