@@ -35,7 +35,7 @@ The Cajita library for computations on logically rectilinear grids has been adde
 
 * Particle-grid algorithms
 6. Interpolation
-7. FFT
+7. FFT (Experimental)
 
 * Grid MPI Communication
 8. Partitioners
