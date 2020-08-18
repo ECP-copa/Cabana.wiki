@@ -6,8 +6,6 @@ some specified cutoff distance from the particle, accelerated by a
 linked cell grid decomposition. Once created, the
 Verlet list data can be accessed with the neighbor list interface.
 
-## Implementation
-
 Header File: [Cabana_VerletList.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_VerletList.hpp)
 
 Usage: Creating a neighbor list via a Verlet List  
@@ -60,8 +58,6 @@ Given a list of particle positions, for every particle in the list an
 [ArborX](https://github.com/arborx/ArborX) tree list computes the other
 particles in the list that are within some specified cutoff distance
 from the particle, as with the Verlet list.
-
-## Implementation
 
 Header File: [Cabana_Experimental_NeighborList.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_Experimental_NeighborList.hpp)
 
