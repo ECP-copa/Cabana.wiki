@@ -74,6 +74,8 @@ See `kokkos/BUILD.md` for further options and optimization flags for your specif
 
 Cabana will be built with any of the parallel backends that Kokkos was built with (e.g. Serial, OpenMP, Pthread, and CUDA). The `REQUIRE` options ensure a given backend desired for Cabana was built for Kokkos.
 
+The core library and Cajita (particle-grid capabilities) are both enabled by default. Examples, unit tests, and performance tests are available, but not enabled by default. 
+
 ```cmake
    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
     cd ./Cabana
@@ -85,8 +87,10 @@ Cabana will be built with any of the parallel backends that Kokkos was built wit
       -D CMAKE_PREFIX_PATH=$KOKKOS_INSTALL_DIR \
       -D CMAKE_INSTALL_PREFIX=$CABANA_INSTALL_DIR \
       -D Cabana_REQUIRE_OpenMP=ON \
-      -D Cabana_ENABLE_TESTING=ON \
       -D Cabana_ENABLE_EXAMPLES=ON \
+      -D Cabana_ENABLE_TESTING=ON \
+      -D Cabana_ENABLE_PERFORMANCE_TESTING=OFF \
+      -D Cabana_ENABLE_CAJITA=ON \
       \
       .. ;
     make install
