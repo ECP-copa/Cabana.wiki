@@ -10,7 +10,8 @@ Cabana has a minimal number of dependencies:
 |CMake      | 3.9+    | Yes      | Build system
 |Kokkos     | 3.1.0   | Yes      | Provides portable on-node parallelism
 |CUDA       | 9+      | No       | Programming model for NVIDIA GPUs
-|MPI        | GPU Aware if CUDA Enabled | No     | Message Passing Interface
+|HIP        | 3.1+    | No       | Programming model for AMD GPUs
+|MPI        | GPU Aware if CUDA/HIP Enabled | No     | Message Passing Interface
 |ArborX     | master  | No       | (Experimental) Performance portable geometric search
 |heFFTe     | master  | No       | (Experimental) Performance fast Fourier transforms
 |hypre      | master  | No       | Preconditioners and solvers
