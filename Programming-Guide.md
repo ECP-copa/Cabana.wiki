@@ -33,13 +33,12 @@ The Cajita library for computations on logically rectilinear grids has been adde
 4. [Mesh and Grid](https://github.com/ECP-copa/Cabana/wiki/Cajita_MeshGrid)
 5. [Splines](https://github.com/ECP-copa/Cabana/wiki/Cajita_Spline)
 
+* Grid algorithms
+6. FFT (Experimental)
+
 * Grid MPI Communication
-6. Partitioners
-7. Halo
+7. Partitioners
+8. Halo
 
 * Particle-grid algorithms
-8. Interpolation
-9. FFT (Experimental)
-
-
-
+9. Interpolation
