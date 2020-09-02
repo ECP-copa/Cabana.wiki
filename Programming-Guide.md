@@ -16,7 +16,7 @@ The Cabana programming guide covers core concepts and directed examples of using
 8. [Linked Cell List](https://github.com/ECP-copa/Cabana/wiki/Linked-Cell-List)
 9. [Neighbor Lists](https://github.com/ECP-copa/Cabana/wiki/Neighbor-Lists)
 10. [Parallel For](https://github.com/ECP-copa/Cabana/wiki/Parallel-For-Loops)
-* [MPI Communication](https://github.com/ECP-copa/Cabana/wiki/MPI-Communication):
+* [Particle MPI Communication](https://github.com/ECP-copa/Cabana/wiki/MPI-Communication):
 12. [Migration](https://github.com/ECP-copa/Cabana/wiki/Migration)
 13. [Halo Exchange](https://github.com/ECP-copa/Cabana/wiki/Halo-Exchange)
 
@@ -26,20 +26,20 @@ Note: these are likely best understood in this order.
 
 The Cajita library for computations on logically rectilinear grids has been added to Cabana for particle-grid capabilities and will continue to be integrated.
 
-* Particle-grid data structures
+* Grid data structures
 1. [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita_Types)
 2. [Array and Array Layout](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array)
 3. Index Space
 4. [Mesh and Grid](https://github.com/ECP-copa/Cabana/wiki/Cajita_MeshGrid)
 5. [Splines](https://github.com/ECP-copa/Cabana/wiki/Cajita_Spline)
 
-* Particle-grid algorithms
-6. Interpolation
-7. FFT (Experimental)
-
 * Grid MPI Communication
-8. Partitioners
-9. Halo
+6. Partitioners
+7. Halo
+
+* Particle-grid algorithms
+8. Interpolation
+9. FFT (Experimental)
 
 
 
