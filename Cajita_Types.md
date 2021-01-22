@@ -7,7 +7,7 @@ Here lists the types and related type checkers supported by Cajita.
 ## Categories Overview
 
 - Logical dimension index: label the x/y/z dimension
-- Entity type: specify the logical place where gird-related quantities locate
+- Entity type: specify the logical place where grid-related quantities locate
 - Decomposition type: indicate whether the quantities are owned by grid or ghosted
 - Index type: indicate whether to use global or local index
 - Mesh type: indicate uniform/non-uniform mesh type
@@ -21,7 +21,7 @@ Here lists the types and related type checkers supported by Cajita.
     ```
 - Entity Type: 
     - Types
-        - `Cell`: gird quantities locate at the **cell centers**
+        - `Cell`: grid quantities locate at the **cell centers**
         - `Node`: grid quantities locate at the **grid nodes**
         - `Face<int D>`: grid quantities locate at the **grid faces**
             ```c++
@@ -29,7 +29,7 @@ Here lists the types and related type checkers supported by Cajita.
             Face<Dim::J>; //< Y-face tag
             Face<Dim::K>; //< Z-face tag
             ```
-        - `Edge<int D>`: grid quantities locate ate the **gird edges**
+        - `Edge<int D>`: grid quantities locate ate the **grid edges**
              ```c++
              Edge<Dim::I>; //< X-Edge tag
              Edge<Dim::J>; //< Y-Edge tag
