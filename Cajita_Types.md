@@ -4,7 +4,7 @@ Here lists the types and related type checkers supported by Cajita.
 - Header File: [Cajita_Types.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_Types.hpp)
 
 
-## Categories Overview
+## Categories
 
 - Logical dimension index: label the x/y/z dimension
 - Entity type: specify the logical place where grid-related quantities locate
