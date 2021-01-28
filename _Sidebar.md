@@ -18,7 +18,7 @@
 7. [Sorting and Binning](https://github.com/ECP-copa/Cabana/wiki/Sorting-and-Binning)
 8. [Linked Cell List](https://github.com/ECP-copa/Cabana/wiki/Linked-Cell-List)
 9. [Neighbor Lists](https://github.com/ECP-copa/Cabana/wiki/Neighbor-Lists)
-10. [Parallel For](https://github.com/ECP-copa/Cabana/wiki/Parallel-For-Loops)
+10. [Parallel Loops](https://github.com/ECP-copa/Cabana/wiki/Parallel-Loops)
 
 * [Particle MPI Communication](https://github.com/ECP-copa/Cabana/wiki/MPI-Communication):
 11. [Migration](https://github.com/ECP-copa/Cabana/wiki/Migration)
