@@ -115,7 +115,7 @@ In both cases, the kernel is called for each particle, neighbor, and (if applica
 
 To flexibly set and change the parallel threading, the tags are: `Cabana::SerialOpTag` (threaded central particles only), `Cabana::TeamOpTag` (threading for particles and first neighbors), and `Cabana::TeamVectorOpTag` (threading for particles and first and second neighbors, only valid with the `Cabana::SecondNeighborsTag`).
 
-### Reductions
+## Neighbor Parallel Reduce
 `Cabana::neighbor_parallel_reduce` offers a similar parallel capability as the parallel for, extending Kokkos for reductions. The only difference here is that the functor and function interfaces add a reduction variable - the same tags and syntax are used:
 ```cpp
 auto neighbor_reduce_kernel =
