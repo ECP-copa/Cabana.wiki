@@ -1,4 +1,9 @@
+## Overview
+
+Cabana offers multiple types of parallel execution extending Kokkos on-node parallelism.
 We highly recommend reviewing the [Kokkos documentation for parallel dispatch](https://github.com/kokkos/kokkos/wiki/ParallelDispatch) before using the Cabana parallel for operations if you are not already familiar.
+
+Cabana parallelism maps to the particle data layouts, SIMD parallel for, and to particle neighbor iteration, neighbor parallel for/reduce.
 
 ## SIMD Parallel For
 
