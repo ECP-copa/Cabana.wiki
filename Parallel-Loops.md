@@ -5,6 +5,12 @@ We highly recommend reviewing the [Kokkos documentation for parallel dispatch](h
 
 Cabana parallelism maps to the particle data layouts, SIMD parallel for, and to particle neighbor iteration, neighbor parallel for/reduce.
 
+## Implementation
+
+Header File: [Cabana_Parallel.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_Parallel.hpp)
+
+Usage: Parallel iteration over Cabana AoSoA or neighbor list objects.
+
 ## SIMD Parallel For
 
 The Cabana `Slice` is designed to represent single data members within an `AoSoA` as if they were a single multidimensional array. In most applications we will want to execute parallel kernels that operate on slices using the given hardware on a compute node (e.g. multicore CPUs, GPUs, or other accelerators). To realize the full benefit of using an `AoSoA` data structure in an application, different types of parallel loops will need to be deployed for different types of kernels. We identify two primary kernel types in an application:
@@ -84,6 +90,13 @@ Where now we have directly used a `Kokkos::RangePolicy` to perform the parallel 
 
 It should be noted that the Cabana `Slice` and `AoSoA` can also be directly used with the remaining Kokkos parallel concepts including `Kokkos::parallel_scan` and `Kokkos::reduce`. As well as the available hierarchical parallelism. 
 
+## Examples
+
+Example: [SIMD Parallel For Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/tutorial/10_simd_parallel_for/simd_parallel_for_example.cpp)
+
+Example: [SIMD Parallel For Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstParallel.hpp)
+
+
 ## Neighbor Parallel For
 
 In addition to parallelism mapping to the underlying data layouts, Cabana provides a particle specific extension for looping over both particles and their neighbors. The `Cabana::neighbor_parallel_for` takes a Kokkos range policy, Cabana neighbor list, a tag to specify both what the kernel will use (first or second neighbors), and a tag to specify the level of threaded parallelism (either serial or threaded for neighbors). The first tag determines the valid functor interface for the neighbor kernel:
@@ -131,13 +144,10 @@ Cabana::neighbor_parallel_reduce( policy, neighbor_reduce_kernel, verlet_list,
                                   Cabana::FirstNeighborsTag(),
                                   Cabana::TeamOpTag(), team_sum, "ex_1st_reduce_team" );
 ```
+
 ## Examples
 
-Example: [SIMD Parallel For Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/tutorial/10_simd_parallel_for/simd_parallel_for_example.cpp)
-
 Example: [Neighbor Parallel For Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/tutorial/10_neighbor_parallel_for/neighbor_parallel_for_example.cpp)
-
-Example: [SIMD Parallel For Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstParallel.hpp)
 
 Example: [Neighbor Parallel For Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstNeighborList.hpp)
 
