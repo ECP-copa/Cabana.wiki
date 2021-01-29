@@ -123,3 +123,4 @@ However, one can also compute the specified spline related data with the followi
     gradient(const Scalar x0, const Scalar rdx, Scalar gradients[num_knot])
 ```
 
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
