@@ -1,7 +1,11 @@
 ## Overview
 An `Array` holds an array of a grid field with a specified `ArrayLayout` in a contiguous memory domain. One can use `CreateArray` to create a grid field array with the given array layout, and the array data is allocated by the `Kokkos::View` over the ghosted index space of the array layout. There are also interfaces for array related static type checkers implemented.
 
-- Header File: [Cajita_Array.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_Array.hpp)
+## Implementation
+
+Header File: [Cajita_Array.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_Array.hpp)
+
+Usage: Access and use data on a logical grid.
 
 ## Code Example
 Before going into details, let's look at an example. For more details about the supported interfaces, please refer to [Interfaces](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array/#Interfaces).
@@ -219,3 +223,5 @@ class ArrayLayout
             - 1-norm: `norm1`
             - 2-norm: `norm2`
             - inf-norm: `normInf`
+
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
