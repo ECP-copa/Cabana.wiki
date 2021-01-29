@@ -29,16 +29,16 @@ The Cajita library for computations on logically rectilinear grids has been adde
 * Grid data structures
 1. [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita_Types)
 2. [Array and Array Layout](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array)
-3. Index Space
+3. [Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita-IndexSpace)
 4. [Mesh and Grid](https://github.com/ECP-copa/Cabana/wiki/Cajita_MeshGrid)
 5. [Splines](https://github.com/ECP-copa/Cabana/wiki/Cajita_Spline)
 
 * Grid algorithms
-6. FFT (Experimental)
+6. [FFT (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Cajita-FFT)
 
 * Grid MPI Communication
-7. Partitioners
-8. Halo
+7. [Partitioners](https://github.com/ECP-copa/Cabana/wiki/Cajita-Partitioners)
+8. [Halo](https://github.com/ECP-copa/Cabana/wiki/Cajita-Halo)
 
 * Particle-grid algorithms
-9. Interpolation
+9. [Interpolation](https://github.com/ECP-copa/Cabana/wiki/Cajita-Interpolation)
