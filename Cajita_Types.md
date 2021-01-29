@@ -1,8 +1,8 @@
 ## Overview
-Here lists the types and related type checkers supported by Cajita.
+Cajita holds types for the various features of a rectilinear mesh.
 
-- Header File: [Cajita_Types.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_Types.hpp)
-
+## Implementation
+Header File: [Cajita_Types.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_Types.hpp)
 
 ## Categories
 
