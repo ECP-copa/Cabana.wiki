@@ -5,8 +5,13 @@ Before creating grid fields for computation, one needs to specify the grid to wo
 
 In general, there is a unique logical grid which could be divided into several partitions in distributed memory. We use ***Global Mesh*** to specify the part of logical uniform rectilinear meshes one is going to work on. Once there is a logically identical mesh, one would like to decide how to divide and assign grids to different partitions. According to these decisions, we establish the ***Global Grid***. After that, one needs to know how to index each grid locally on each partition, i.e. to set up the ***Local Grid***. Finally, there are operations (e.g., reduce and broadcast) needed for the halo grids to ensure the data correctness.
 
-Here we list these grid-related concepts in a more detailed way.
-### Concepts
+## Implementation
+[Cajita_GlobalMesh.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_GlobalMesh.hpp)
+
+[Cajita_GlobalGrid.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_GlobalGrid.hpp)
+
+[Cajita_LocalGrid.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_LocalGrid.hpp)
+
 - Global Mesh: 
     - Global mesh is a partial specialization of the uniform mesh. 
     - Uniform meshes are rectilinear meshes where every cell in the mesh is identical.
@@ -15,13 +20,6 @@ Here we list these grid-related concepts in a more detailed way.
     - Global grid holds the information for both the logical uniform mesh and the global information of how the cells are going to be arranged across partitions.
 - Local Grid
     - Specify the grid index space and provide data access interfaces on a given partition.
-
-### Header Files
-[Cajita_GlobalMesh.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_GlobalMesh.hpp)
-
-[Cajita_GlobalGrid.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_GlobalGrid.hpp)
-
-[Cajita_LocalGrid.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_LocalGrid.hpp)
 
 ## Code Example
 The general ideas for creating a grid and the grid storage are:
