@@ -53,3 +53,5 @@ Header File: [Cajita_Types.hpp](https://github.com/ECP-copa/Cabana/blob/master/c
     - Type checkers
         - `template <class T> struct isUniformMesh { }`
         - `template <class T> struct isNonUniformMesh { }`
+
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
