@@ -13,7 +13,7 @@ Cabana has a minimal number of dependencies:
 |HIP        | 3.5+    | No       | Programming model for AMD GPUs
 |MPI        | GPU Aware if CUDA/HIP Enabled | No     | Message Passing Interface
 |ArborX     | master  | No       | (Experimental) Performance portable geometric search
-|heFFTe     | master  | No       | (Experimental) Performance portable fast Fourier transforms
+|heFFTe     | 2.0.0  | No       | (Experimental) Performance portable fast Fourier transforms
 |hypre      | master  | No       | Preconditioners and solvers
 
 * Please note that you should compile both Kokkos and Cabana with the same compiler (both family and version), as the Cabana build system inherits compile flags from Kokkos.
