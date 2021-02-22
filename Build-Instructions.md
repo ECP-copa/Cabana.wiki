@@ -18,7 +18,7 @@ Cabana has a minimal number of dependencies:
 
 * Please note that you should compile both Kokkos and Cabana with the same compiler (both family and version), as the Cabana build system inherits compile flags from Kokkos.
 
-#### Obtaining Kokkos
+### Obtaining Kokkos
 
 Many systems will already have Kokkos available. If your system has your desired configuration available you are able to skip this step.
 
@@ -214,9 +214,31 @@ Note that we also use the `nvcc_wrapper` to compile Cabana
 
 To build an optimized version of Cabana change `CMAKE_BUILD_TYPE` from `Debug` to `Release`.
 
-### Building Cabana with MPI
 
-If MPI is in your system paths, add `-D Cabana_ENABLE_MPI=ON` to your Cabana configuration to enable to MPI components of Cabana. This will automatically add and link the primary MPI in your system. CMake can be used to specify alternative MPI settings. If you have built Cabana with CUDA support, you must also have a GPU-aware MPI implementation as Cabana directly uses this capability for efficient communication. See your MPI implementation for details on how to enable this. If GPU support is not enabled in Cabana then a GPU-aware MPI implementation is not needed.
+### Building Cabana with optional libraries
+
+To build Cabana with any optional library, add the path to the installation to the `CMAKE_PREFIX_PATH`. If a given library is found, the Cabana interface to it is automatically built.
+
+#### MPI
+
+If MPI is already in the system paths it is not necessary to manually add it to the `CMAKE_PREFIX_PATH`). To require building Cabana with MPI add `-D Cabana_REQUIRE_MPI=ON`. 
+
+CMake can be used to specify alternative MPI settings. If you have built Cabana with CUDA support, you must also have a GPU-aware MPI implementation as Cabana directly uses this capability for efficient communication. See your MPI implementation for details on how to enable this. If GPU support is not enabled in Cabana then a GPU-aware MPI implementation is not needed.
+
+#### ArborX
+Instructions for building ArborX are available: https://github.com/arborx/ArborX
+
+To require building Cabana with ArborX, add `-D Cabana_REQUIRE_ARBORX=ON`. 
+
+#### heFFTe
+Instructions for building heFFTe are available: https://bitbucket.org/icl/heffte
+
+To require building Cabana with heFFTe, add `-D Cabana_REQUIRE_HEFFTE=ON`. 
+
+#### HYPRE
+Instructions for building HYPRE are available: https://github.com/hypre-space/hypre
+
+To require building Cabana with HYPRE, add `-D Cabana_REQUIRE_HYPRE=ON`. 
 
 ## Spack
 
