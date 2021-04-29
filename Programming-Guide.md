@@ -26,12 +26,16 @@ Note: these are likely best understood in this order.
 
 The Cajita library for computations on logically rectilinear grids has been added to Cabana for particle-grid capabilities and will continue to be integrated.
 
-* Grid data structures
+* Uniform Grid Data Structures
 1. [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita_Types)
 2. [Array and Array Layout](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array)
 3. [Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita-IndexSpace)
 4. [Mesh and Grid](https://github.com/ECP-copa/Cabana/wiki/Cajita_MeshGrid)
 5. [Splines](https://github.com/ECP-copa/Cabana/wiki/Cajita_Spline)
+
+* Sparse Grid Data Structures
+1. [Sparse Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita_Sparse_IndexSpace)
+2. [Sparse Partitioner](https://github.com/ECP-copa/Cabana/wiki/Cajita_Sparse_Partitioner)
 
 * Grid algorithms
 6. [FFT (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Cajita-FFT)
