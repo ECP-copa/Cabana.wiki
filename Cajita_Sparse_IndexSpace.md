@@ -10,6 +10,8 @@ Usage: Store information of valid/occupied grid tiles; insert and search for spe
 
 ## Examples
 ```C++
+    // some basic settings related to the domain size
+    int size_per_dim = 64;
     double cell_size = 0.1;
     int pre_alloc_size = size_per_dim * size_per_dim;
     std::array<double, 3> global_low_corner = { 1.2, 3.3, -2.8 };
@@ -17,10 +19,14 @@ Usage: Store information of valid/occupied grid tiles; insert and search for spe
         global_low_corner[0] + cell_size * global_cells_per_dim[0],
         global_low_corner[1] + cell_size * global_cells_per_dim[1],
         global_low_corner[2] + cell_size * global_cells_per_dim[2] };
+
+    // create a sparse global mesh
     auto global_mesh = createSparseGlobalMesh(
         global_low_corner, global_high_corner, global_cells_per_dim );
+
     // create a new sparseMap
     auto sis = createSparseMap<TEST_EXECSPACE>( global_mesh, pre_alloc_size );
+
     // register tiles to the sparseMap
     Kokkos::parallel_for(
         "insert_cell_to_sparse_map",
