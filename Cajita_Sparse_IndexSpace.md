@@ -9,6 +9,7 @@ Header File: [Cajita_SparseIndexSpace.hpp](https://github.com/ECP-copa/Cabana/bl
 Usage: Store information of valid/occupied grid tiles; insert and search for specific tiles/cells.
 
 ## Examples
+- Register all the uniform grid tiles into the `sparseMap`
 ```C++
     // some basic settings related to the domain size
     int size_per_dim = 64;
@@ -38,5 +39,47 @@ Usage: Store information of valid/occupied grid tiles; insert and search for spe
                 {
                     sis.insertCell( i, j, k );
                 }
+        } );
+```
+
+- Register chosen grid tiles into the `sparseMap`
+```C++
+    // randomly choose some grid tiles on host
+    typedef typename TEST_EXECSPACE::array_layout layout;
+    Kokkos::View<int* [3], layout, Kokkos::HostSpace> tiles_view_host(
+        "tiles_view_host", tiles_set.size() );
+    int i = 0;
+    for ( auto it = tiles_set.begin(); it != tiles_set.end(); ++it )
+    {
+        for ( int d = 0; d < 3; ++d )
+            tiles_view_host( i, d ) = ( *it )[d];
+        i++;
+    }
+    // copy the randomly chosen tiles to device
+    Kokkos::View<int* [3], TEST_MEMSPACE> tiles_view =
+        Kokkos::create_mirror_view_and_copy( TEST_MEMSPACE(), tiles_view_host );
+
+    // initialize sparseMap, register selected tiles on every MPI rank
+    // basic settings for sparseMap
+    double cell_size = 0.1;
+    int pre_alloc_size = size_per_dim * size_per_dim;
+    std::array<double, 3> global_low_corner = { 1.2, 3.3, -2.8 };
+    std::array<double, 3> global_high_corner = {
+        global_low_corner[0] + cell_size * global_cells_per_dim[0],
+        global_low_corner[1] + cell_size * global_cells_per_dim[1],
+        global_low_corner[2] + cell_size * global_cells_per_dim[2] };
+    auto global_mesh = createSparseGlobalMesh(
+        global_low_corner, global_high_corner, global_cells_per_dim );
+
+    // create a new sparseMap
+    auto sis = createSparseMap<TEST_EXECSPACE>( global_mesh, pre_alloc_size );
+
+    // register tiles to the sparseMap
+    Kokkos::parallel_for(
+        "insert_tile_to_sparse_map",
+        Kokkos::RangePolicy<TEST_EXECSPACE>( 0, tiles_set.size() ),
+        KOKKOS_LAMBDA( int id ) {
+            sis.insertTile( tiles_view( id, 0 ), tiles_view( id, 1 ),
+                            tiles_view( id, 2 ) );
         } );
 ```
