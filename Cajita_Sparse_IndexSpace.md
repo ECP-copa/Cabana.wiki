@@ -27,7 +27,8 @@ Usage: Store information of valid/occupied grid tiles; insert and search for spe
     // create a new sparseMap
     auto sis = createSparseMap<TEST_EXECSPACE>( global_mesh, pre_alloc_size );
 
-    // register tiles to the sparseMap
+    // register tiles to the sparseMap 
+    // all the tiles are registered in the sparseMap
     Kokkos::parallel_for(
         "insert_cell_to_sparse_map",
         Kokkos::RangePolicy<TEST_EXECSPACE>( 0, size_per_dim ),
