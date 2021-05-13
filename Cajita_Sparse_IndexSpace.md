@@ -44,7 +44,7 @@ Usage: Store information of valid/occupied grid tiles; insert and search for spe
 
 - Register chosen grid tiles into the `sparseMap`
 ```C++
-    // randomly choose some grid tiles on host
+    // randomly choose some grid tiles on HOST
     typedef typename TEST_EXECSPACE::array_layout layout;
     Kokkos::View<int* [3], layout, Kokkos::HostSpace> tiles_view_host(
         "tiles_view_host", tiles_set.size() );
@@ -55,12 +55,12 @@ Usage: Store information of valid/occupied grid tiles; insert and search for spe
             tiles_view_host( i, d ) = ( *it )[d];
         i++;
     }
-    // copy the randomly chosen tiles to device
+    // copy the randomly chosen tiles to the DEVICE
     Kokkos::View<int* [3], TEST_MEMSPACE> tiles_view =
         Kokkos::create_mirror_view_and_copy( TEST_MEMSPACE(), tiles_view_host );
 
     // initialize sparseMap, register selected tiles on every MPI rank
-    // basic settings for sparseMap
+    // settings related to the domain size
     double cell_size = 0.1;
     int pre_alloc_size = size_per_dim * size_per_dim;
     std::array<double, 3> global_low_corner = { 1.2, 3.3, -2.8 };
@@ -68,6 +68,8 @@ Usage: Store information of valid/occupied grid tiles; insert and search for spe
         global_low_corner[0] + cell_size * global_cells_per_dim[0],
         global_low_corner[1] + cell_size * global_cells_per_dim[1],
         global_low_corner[2] + cell_size * global_cells_per_dim[2] };
+
+    // create a sparse global mesh
     auto global_mesh = createSparseGlobalMesh(
         global_low_corner, global_high_corner, global_cells_per_dim );
 
