@@ -25,12 +25,16 @@
 12. [Halo Exchange](https://github.com/ECP-copa/Cabana/wiki/Halo-Exchange)
 
 ### [Particle-Grid (Cajita)](https://github.com/ECP-copa/Cabana/wiki/Particle-Grid-(Cajita))
-* Grid data structures
+* Uniform Grid data structures
 1. [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita_Types)
 2. [Array and Array Layout](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array)
 3. [Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita-IndexSpace)
 4. [Mesh and Grid](https://github.com/ECP-copa/Cabana/wiki/Cajita_MeshGrid)
 5. [Splines](https://github.com/ECP-copa/Cabana/wiki/Cajita_Spline)
+
+* Sparse Grid Data Structures
+1. [Sparse Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita_Sparse_IndexSpace)
+2. [Sparse Partitioner](https://github.com/ECP-copa/Cabana/wiki/Cajita_Sparse_Partitioner)
 
 * Grid algorithms
 6. [FFT (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Cajita-FFT)
