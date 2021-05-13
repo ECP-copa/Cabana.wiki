@@ -7,6 +7,7 @@ Header File: [Cajita_SparsePartitioner.hpp]
 Usage: Store the partition information for sparse grids; Optimize partition on multiple MPI ranks according to current tile distribution.
 
 ## Example
+- Initialize sparse partitioner
 ```C++
     // define the domain size
     constexpr int size_tile_per_dim = 32;
@@ -44,8 +45,17 @@ Usage: Store the partition information for sparse grids; Optimize partition on m
 
     partitioner.initializeRecPartition( rec_partitions[0], rec_partitions[1],
                                         rec_partitions[2] );
+```
 
+- Optimize partitioner
+```C++
+    auto sis = createSparseMap<TEST_EXECSPACE>( global_mesh, pre_alloc_size );
+    // do sth ... (register active tiles in the sparse map)
+    partitioner.optimizePartition( sis, MPI_COMM_WORLD );
+```
 
-
-
+- check the current partitioner and check the imbalance factor of the current MPI rank
+```C++
+    std::array<std::vector<int>, 3> part = partitioner.getCurrentPartition();
+    float imbalance_factor = partitioner.computeImbalanceFactor( cart_comm );
 ```
