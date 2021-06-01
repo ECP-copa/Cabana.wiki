@@ -76,7 +76,7 @@ See `kokkos/BUILD.md` for further options and optimization flags for your specif
 
 Cabana will be built with any of the parallel backends that Kokkos was built with (e.g. Serial, OpenMP, Pthread, and CUDA). The `REQUIRE` options ensure a given backend desired for Cabana was built for Kokkos.
 
-The core library and Cajita (particle-grid capabilities) are both enabled by default. Examples, unit tests, and performance tests are available, but not enabled by default. 
+The core library and Cajita (particle-grid capabilities) are both enabled by default. Examples, unit tests, and performance tests are available, but not enabled by default. Note that Cabana is now a header-only library.
 
 ```cmake
    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
