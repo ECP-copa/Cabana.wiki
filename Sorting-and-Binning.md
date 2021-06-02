@@ -21,7 +21,7 @@ using DeviceType = Kokkos::Device<Kokkos::Serial, Kokkos::HostSpace>;
 Cabana::AoSoA<DataTypes,DeviceType> aosoa( num_tuple );
 
 // Create keys
-auto keys = aosoa.slice<1>();
+auto keys = slice<1>( aosoa );
 
 // Sort
 auto sort_data = Cabana::sortByKey( keys );
