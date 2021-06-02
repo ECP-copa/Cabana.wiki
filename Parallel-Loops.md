@@ -31,8 +31,8 @@ using DeviceType = Kokkos::Device<Kokkos::Serial, Kokkos::HostSpace>;
 const int VectorLength = 8;
 const int num_tuple = 100;
 Cabana::AoSoA<DataTypes,DeviceType,VectorLength> aosoa( num_tuple );
-auto slice_0 = aosoa.slice<0>();
-auto slice_1 = aosoa.slice<1>();
+auto slice_0 = slice<0>( aosoa );
+auto slice_1 = slice<1>( aosoa );
 ```
 Next we will write a simple kernel known to vectorize:
 ```cpp
