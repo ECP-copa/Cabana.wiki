@@ -25,9 +25,9 @@ A member slice allows for member data to be accessed with a simpler syntax:
 
    Cabana::AoSoA<DataTypes,Kokkos::HostSpace> aosoa( 6 );
 
-   auto slice_A = aosoa.slice<A>();
-   auto slice_B = aosoa.slice<B>();
-   auto slice_C = aosoa.slice<C>();
+   auto slice_A = slice<A>( aosoa );
+   auto slice_B = slice<B>( aosoa );
+   auto slice_C = slice<C>( aosoa );
 
    for ( int i = 0; i < aosoa.size(); ++i )
    {
@@ -84,9 +84,9 @@ index and the array index are passed to this function. Also note that the slice 
     int num_tuple = 5;
     Cabana::AoSoA<DataTypes,MemorySpace,VectorLength> aosoa( num_tuple );
 
-    auto slice_0 = aosoa.slice<0>();
-    auto slice_1 = aosoa.slice<1>();
-    auto slice_2 = aosoa.slice<2>();
+    auto slice_0 = slice<0>( aosoa );
+    auto slice_1 = slice<1>( aosoa );
+    auto slice_2 = slice<2>( aosoa );
 
     for ( int s = 0; s < slice_0.numSoA(); ++s )
     {
@@ -317,7 +317,7 @@ Example: [Slice Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/u
   Cabana::AoSoA<member_types,memspace,vector_length> particle_list( num_particles );
 
    // Get slice to first parameter
-   auto slice_0 = particle_list.slice<0>();
+   auto slice_0 = slice<0>( particle_list );
 ```
 
 NOTE: This aims to document the user's view of `Slice` as returned by the AoSoA accessor `slice()`, rather then the implementation details of it under the covers.
