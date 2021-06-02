@@ -39,7 +39,7 @@ Example: [Verlet List Unit Test](https://github.com/ECP-copa/Cabana/blob/master/
 using DataTypes = Cabana::MemberTypes<double[3],int>;
 using DeviceType = Kokkos::Device<Kokkos::Serial, Kokkos::HostSpace>;
 Cabana::AoSoA<DataTypes,DeviceType> aosoa( num_tuple );
-auto positions = aosoa.slice<0>();
+auto positions = slice<0>( aosoa );
 
 // Define the bounding box of the grid
 double grid_min[3] = {0.0,0.0,0.0};
@@ -94,7 +94,7 @@ Example: [ArborX List Unit Test](https://github.com/ECP-copa/Cabana/blob/master/
 using DataTypes = Cabana::MemberTypes<double[3],int>;
 using DeviceType = Kokkos::Device<Kokkos::Serial, Kokkos::HostSpace>;
 Cabana::AoSoA<DataTypes,DeviceType> aosoa( num_tuple );
-auto positions = aosoa.slice<0>();
+auto positions = slice<0>( aosoa );
 
 // Create the neighbor list for particles within a given radius.
 double neighborhood_radius = 0.25;
