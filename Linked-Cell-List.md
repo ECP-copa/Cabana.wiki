@@ -29,7 +29,7 @@ Example: [Linked Cell List Unit Test](https://github.com/ECP-copa/Cabana/blob/ma
 using DataTypes = Cabana::MemberTypes<double[3],int>;
 using DeviceType = Kokkos::Device<Kokkos::Serial, Kokkos::HostSpace>;
 Cabana::AoSoA<DataTypes,DeviceType> aosoa( num_tuple );
-auto positions = aosoa.slice<0>();
+auto positions = slice<0>( aosoa );
 
 double grid_min[3] = {0.0,0.0,0.0};
 double grid_max[3] = {3.0,3.0,3.0};
