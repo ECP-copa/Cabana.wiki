@@ -8,14 +8,14 @@ Cabana has a minimal number of dependencies:
 |Dependency | Version | Required | Details|
 |---------- | ------- |--------  |------- |
 |CMake      | 3.9+    | Yes      | Build system
-|Kokkos     | 3.2.0   | Yes      | Portable on-node parallelism
+|Kokkos     | 3.2+    | Yes      | Portable on-node parallelism
 |CUDA       | 9+      | No       | Programming model for NVIDIA GPUs
 |HIP        | 3.5+    | No       | Programming model for AMD GPUs
 |SYCL       | nightly | No       | Programming model for Intel GPUs
-|MPI        | GPU Aware if CUDA/HIP Enabled | No     | Message Passing Interface
+|MPI        | GPU Aware if CUDA/HIP/SYCL Enabled | No     | Message Passing Interface
 |ArborX     | master  | No       | (Experimental) Performance portable geometric search
-|heFFTe     | 2.0.0  | No       | (Experimental) Performance portable fast Fourier transforms
-|hypre      | master  | No       | Preconditioners and solvers
+|heFFTe     | 2.0.0   | No       | (Experimental) Performance portable fast Fourier transforms
+|hypre      | 2.22.0  | No       | Preconditioners and solvers
 
 * Please note that you should compile both Kokkos and Cabana with the same compiler (both family and version), as the Cabana build system inherits compile flags from Kokkos.
 
@@ -108,13 +108,13 @@ If you want to set additional compiler options (such as asking the compiler to d
    -D CMAKE_CXX_FLAGS="-march=native" 
 ```
 
-### GPU Build
+### CUDA Build
 
-The following shows how to build a simple working version of Cabana that operates on *GPU*. This is more complex, and you may choose to initially work with CPU only. 
+The following shows how to build a simple working version of Cabana that operates on NVIDIA *GPU*. This is more complex, and you may choose to initially work with CPU only.
 
-#### Building Kokkos (GPU)
+#### Building Kokkos (CUDA)
 
-If you prefer to use an existing install of Kokkos, please do so but ensure it has GPU support enabled.
+If you prefer to use an existing install of Kokkos, please do so but ensure it has CUDA support enabled.
 
 Please note, you can also obtain Kokkos from spack if desired (using `+cuda`). 
 
@@ -160,6 +160,7 @@ To build Kokkos manually:
     # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED SETTINGS
     export KOKKOS_SRC_DIR=`pwd`/kokkos
     export KOKKOS_INSTALL_DIR=$KOKKOS_SRC_DIR/build/install
+
     cd ./kokkos
     mkdir build
     cd build
@@ -181,8 +182,7 @@ To build Kokkos manually:
 There are a few key features to this configuration:
 
 * Because we are doing a CUDA-enabled build we are using ``nvcc_wrapper`` to
-  compile Kokkos. If you are not using CUDA you can simply use your host C++
-  compiler in this case.
+  compile Kokkos. If you are not using CUDA, or using a new enough version of Kokkos, you can simply use your host C++ compiler.
 * We have specified the NVIDIA GPU compute capability as an extra compiler
   flag.
 * We use lambda functions with Kokkos within Cabana for CUDA builds so we enable that option as well.
@@ -191,7 +191,7 @@ Extra Kokkos options may always be added or options removed from this
 configuration depending on the architecture for which Kokkos and Cabana are
 being configured.
 
-#### Building Cabana (GPU)
+#### Building Cabana (CUDA)
 
 Note that we also use the `nvcc_wrapper` to compile Cabana
 
@@ -214,6 +214,86 @@ Note that we also use the `nvcc_wrapper` to compile Cabana
 ```
 
 To build an optimized version of Cabana change `CMAKE_BUILD_TYPE` from `Debug` to `Release`.
+
+#### Building Kokkos (HIP)
+To build Kokkos for AMD GPU, analogous settings to the NVIDIA build above are needed. This includes enabling the Kokkos HIP backend, using `hipcc` compiler, and setting the architecture of the GPU being used:
+```cmake
+    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
+    export KOKKOS_INSTALL_DIR=`pwd`/kokkos/build/install
+
+    cd ./kokkos
+    mkdir build
+    cd build
+    cmake \
+      -D CMAKE_BUILD_TYPE="Release" \
+      -D CMAKE_CXX_COMPILER=hipcc \
+      -D CMAKE_INSTALL_PREFIX=$KOKKOS_INSTALL_DIR \
+      -D Kokkos_ENABLE_HIP=ON \
+      -D Kokkos_ARCH_VEGA908=ON \
+      .. ;
+    make install
+```
+
+#### Building Cabana (HIP)
+```cmake
+   # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED PATHS
+    cd ./Cabana
+    export CABANA_INSTALL_DIR=`pwd`/build/install
+
+    mkdir build
+    cd build
+    cmake \
+     -D CMAKE_BUILD_TYPE="Release" \
+     -D CMAKE_CXX_COMPILER=hipcc \
+     -D CMAKE_PREFIX_PATH=$KOKKOS_INSTALL_DIR \
+     -D CMAKE_INSTALL_PREFIX=$CABANA_INSTALL_DIR \
+     -D Cabana_ENABLE_TESTING=ON \
+     -D Cabana_ENABLE_EXAMPLES=ON \
+     .. ;
+    make install
+```
+Note the only necessary change here is the `hipcc` compiler; the `Cabana_REQUIRE_HIP` can also be used if desired.
+
+#### Building Kokkos (SYCL)
+To build Kokkos for Intel GPU, similar settings to the above GPU builds are needed. This includes enabling the Kokkos SYCL backend, using an appropriate compiler, and setting the architecture of the GPU being used. Kokkos SYCL also requires C++17.
+```cmake
+    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED SETTING
+    export KOKKOS_INSTALL_DIR=`pwd`/kokkos/build/install
+
+    cd ./kokkos
+    mkdir build
+    cd build
+    cmake \
+      -D CMAKE_BUILD_TYPE="Release" \
+      -D CMAKE_CXX_STANDARD=17 \
+      -D CMAKE_CXX_COMPILER=icpx \
+      -D CMAKE_INSTALL_PREFIX=$KOKKOS_INSTALL_DIR \
+      -D Kokkos_ENABLE_SYCL=ON \
+      -D Kokkos_ARCH_=ON \
+      .. ;
+    make install
+```
+
+#### Building Cabana (SYCL)
+```cmake
+   # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED PATHS
+    cd ./Cabana
+    export CABANA_INSTALL_DIR=`pwd`/build/install
+
+    mkdir build
+    cd build
+    cmake \
+     -D CMAKE_BUILD_TYPE="Release" \
+     -D CMAKE_CXX_STANDARD=17 \
+     -D CMAKE_CXX_COMPILER=icpx \
+     -D CMAKE_PREFIX_PATH=$KOKKOS_INSTALL_DIR \
+     -D CMAKE_INSTALL_PREFIX=$CABANA_INSTALL_DIR \
+     -D Cabana_ENABLE_TESTING=ON \
+     -D Cabana_ENABLE_EXAMPLES=ON \
+     .. ;
+    make install
+```
+Again, the only necessary change here is for the compiler to match the one used to build Kokkos (the `Cabana_REQUIRE_SYCL` flag is optional).
 
 
 ### Building Cabana with optional libraries
