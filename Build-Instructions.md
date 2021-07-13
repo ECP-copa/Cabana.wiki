@@ -269,7 +269,7 @@ To build Kokkos for Intel GPU, similar settings to the above GPU builds are need
       -D CMAKE_CXX_COMPILER=icpx \
       -D CMAKE_INSTALL_PREFIX=$KOKKOS_INSTALL_DIR \
       -D Kokkos_ENABLE_SYCL=ON \
-      -D Kokkos_ARCH_=ON \
+      -D Kokkos_ARCH_INTEL_GEN=ON \
       .. ;
     make install
 ```
