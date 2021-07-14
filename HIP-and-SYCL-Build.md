@@ -22,7 +22,8 @@ To build Kokkos for AMD GPU, analogous settings to the NVIDIA build above are ne
 
 ### Building Cabana
 ```cmake
-   # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED PATHS
+    # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED PATHS
+    export KOKKOS_INSTALL_DIR=`pwd`/kokkos/build/install
     export CABANA_INSTALL_DIR=`pwd`/Cabana/build/install
 
     cd ./Cabana
@@ -44,7 +45,7 @@ Note the only necessary change here is the `hipcc` compiler; the `Cabana_REQUIRE
 ### Building Kokkos
 To build Kokkos for Intel GPU, similar settings to the above GPU builds are needed. This includes enabling the Kokkos SYCL backend, using an appropriate compiler, and setting the architecture of the GPU being used. Kokkos SYCL also requires C++17.
 ```cmake
-    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED SETTING
+    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
     export KOKKOS_INSTALL_DIR=`pwd`/kokkos/build/install
 
     cd ./kokkos
@@ -63,7 +64,8 @@ To build Kokkos for Intel GPU, similar settings to the above GPU builds are need
 
 ### Building Cabana
 ```cmake
-   # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED PATHS
+    # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED PATHS
+    export KOKKOS_INSTALL_DIR=`pwd`/kokkos/build/install
     export CABANA_INSTALL_DIR=`pwd`/Cabana/build/install
 
     cd ./Cabana
