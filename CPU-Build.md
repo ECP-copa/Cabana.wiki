@@ -19,7 +19,6 @@ To build Kokkos manually:
       -D CMAKE_INSTALL_PREFIX=$KOKKOS_INSTALL_DIR \
       -D Kokkos_ENABLE_OPENMP=ON \
       -D Kokkos_ENABLE_SERIAL=ON \
-      \
       .. ;
     make install
     cd ../.. # Go back to top level dir 
@@ -48,7 +47,6 @@ The core library and Cajita (particle-grid capabilities) are both enabled by def
       -D Cabana_ENABLE_TESTING=ON \
       -D Cabana_ENABLE_PERFORMANCE_TESTING=OFF \
       -D Cabana_ENABLE_CAJITA=ON \
-      \
       .. ;
     make install
 ```
