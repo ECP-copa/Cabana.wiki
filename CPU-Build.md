@@ -9,9 +9,10 @@ Please note, you can also obtain Kokkos from spack if desired.
 To build Kokkos manually: 
 
 ```cmake
-    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED ABSOLUTE PATH
+    # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
+    export KOKKOS_INSTALL_DIR=$KOKKOS_SRC_DIR/build/install
+
     cd ./kokkos
-    export KOKKOS_INSTALL_DIR=`pwd`/build/install
     mkdir build
     cd build
     cmake \
@@ -33,9 +34,11 @@ Cabana will be built with any of the parallel backends that Kokkos was built wit
 The core library and Cajita (particle-grid capabilities) are both enabled by default. Examples, unit tests, and performance tests are available, but not enabled by default. Note that Cabana is now a header-only library.
 
 ```cmake
-   # TODO: YOU, THE USER, SHOULD CHANGE THIS TO YOUR DESIRED PATH
+    # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED PATHS
+    export KOKKOS_INSTALL_DIR=`pwd`/kokkos/build/install
+    export CABANA_INSTALL_DIR=`pwd`/Cabana/build/install
+
     cd ./Cabana
-    export CABANA_INSTALL_DIR=`pwd`/build/install
     mkdir build
     cd build
     cmake \
