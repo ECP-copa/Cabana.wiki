@@ -90,12 +90,13 @@ being configured.
 Note that we also use the `nvcc_wrapper` to compile Cabana
 
 ```cmake
-   # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED PATHS
+    # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED PATHS
+    export KOKKOS_INSTALL_DIR=`pwd`/kokkos/build/install
+    export CABANA_INSTALL_DIR=`pwd`/Cabana/build/install
+
     cd ./Cabana
-    export CABANA_INSTALL_DIR=`pwd`/build/install
     mkdir build
     cd build
-
     cmake \
      -D CMAKE_BUILD_TYPE="Debug" \
      -D CMAKE_PREFIX_PATH=$KOKKOS_INSTALL_DIR \
