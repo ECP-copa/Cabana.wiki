@@ -3,9 +3,9 @@
 ## [Build Instructions](https://github.com/ECP-copa/Cabana/wiki/Build-Instructions)
 1. [Dependencies](https://github.com/ECP-copa/Cabana/wiki/Dependencies)
 2. [CPU Build](https://github.com/ECP-copa/Cabana/wiki/CPU-Build)
-3. [CUDA Build](https://github.com/ECP-copa/Cabana/wiki/GPU-Build#CUDA)
-4. [HIP Build](https://github.com/ECP-copa/Cabana/wiki/GPU-Build#HIP)
-5. [SYCL Build](https://github.com/ECP-copa/Cabana/wiki/GPU-Build#SYCL)
+3. [CUDA Build](https://github.com/ECP-copa/Cabana/wiki/CUDA-Build)
+4. [HIP Build](https://github.com/ECP-copa/Cabana/wiki/HIP-SYCL-Build#HIP-Build)
+5. [SYCL Build](https://github.com/ECP-copa/Cabana/wiki/HIP-SYCL-Build#SYCL-Build)
 6. [Optional Dependency Build](https://github.com/ECP-copa/Cabana/wiki/Optional-Build)
 7. [Unit Tests](https://github.com/ECP-copa/Cabana/wiki/Unit-Tests)
 
