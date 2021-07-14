@@ -1,18 +1,21 @@
-The following shows how to build a simple working version of Cabana that operates on NVIDIA *GPU*. This is more complex, and you may choose to initially work with a [CPU-only build]().
+The following shows how to build a simple working version of Cabana that operates on NVIDIA *GPU*. This is more complex, and you may choose to initially work with a [CPU-only build](https://github.com/ECP-copa/Cabana/wiki/CPU-Build).
 
 ## Building Kokkos
 
+### Existing Kokkos installation
 If you prefer to use an existing install of Kokkos, please do so but ensure it has CUDA support enabled.
 
 Please note, you can also obtain Kokkos from spack if desired (using `+cuda`). 
 
-*You will also need an install of CUDA, which can normally be loaded from a module*
+With any existing Kokkos CUDA installation, you can skip to the [Cabana build](https://github.com/ECP-copa/Cabana/wiki/CUDA-Build#Building-Cabana). 
+
+### Background information
+
+*You will need an install of CUDA, which can normally be loaded from a module*
 
 ```
    module load cuda
 ```
-With any existing Kokkos CUDA installation, you can skip to the [Cabana build](https://github.com/ECP-copa/Cabana/wiki/CUDA-Build#Cabana-Build). 
-
 
 Cabana and Kokkos build with CUDA support using the Kokkos-provided `nvcc_wrapper` which behaves as a compiler wrapper in a similar manner to MPI compilers. The `nvcc_wrapper` is located in `kokkos/bin/nvcc_wrapper`. To indicate which host C++ compiler you would like it to wrap you need to set an environment variable, `NVCC_WRAPPER_DEFAULT_COMPILER`, to point to your desired compiler (e.g. `/usr/bin/g++`).
 
@@ -44,6 +47,7 @@ check this by using NVIDIA device query:
 The output we are looking for is ``CUDA Capability Major/Minor version number``
 which for this card is version `3.0`. We have used the `Kepler30` option in the example Kokkos configuration below to reflect this.
 
+### Building from source
 To build Kokkos manually: 
 
 ```cmake
