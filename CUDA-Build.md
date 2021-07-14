@@ -91,6 +91,7 @@ Note that we also use the `nvcc_wrapper` to compile Cabana
 
 ```cmake
     # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED PATHS
+    export KOKKOS_SRC_DIR=`pwd`/kokkos
     export KOKKOS_INSTALL_DIR=`pwd`/kokkos/build/install
     export CABANA_INSTALL_DIR=`pwd`/Cabana/build/install
 
