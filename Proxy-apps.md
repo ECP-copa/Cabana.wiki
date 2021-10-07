@@ -12,3 +12,6 @@ Multiple proxy applications have been created to exhibit, test, and explore with
     - Represents the ExaAM production code
     - Kernel fusion for performance improvement
     - Integration of Cabana particle-grid and particle specific motifs
+* [HACCabana](https://github.com/ECP-copa/HACCabana) - N-body cosmology
+    - Represents the HACC production code
+    - Exploration of short and long-range interaction kernels
