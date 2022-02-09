@@ -15,7 +15,7 @@ The Cabana programming guide covers core concepts and directed examples of using
 7. [Sorting and Binning](https://github.com/ECP-copa/Cabana/wiki/Sorting-and-Binning)
 8. [Linked Cell List](https://github.com/ECP-copa/Cabana/wiki/Linked-Cell-List)
 9. [Verlet neighbor lists](https://github.com/ECP-copa/Cabana/wiki/Neighbor-Lists#verletlist)
-9. [Tree-based neighbor lists through ArborX (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Neighbor-Lists#arborx-tree-list-experimental)
+9. [Tree-based neighbor lists (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Neighbor-Lists#arborx-tree-list-experimental) through optional [ArborX](https://github.com/ECP-copa/Cabana/wiki/Optional-Build#arborx) library
 10. [Parallel Loops](https://github.com/ECP-copa/Cabana/wiki/Parallel-Loops)
 * [Particle MPI Communication](https://github.com/ECP-copa/Cabana/wiki/MPI-Communication):
 11. [Migration](https://github.com/ECP-copa/Cabana/wiki/Migration)
@@ -35,16 +35,16 @@ The Cajita library for computations on logically rectilinear grids has been adde
 5. [Splines](https://github.com/ECP-copa/Cabana/wiki/Cajita_Spline)
 
 * Grid algorithms
-6. [FFT through heFFTe (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Cajita-FFT)
-Solvers through HYPRE
+6. [FFT (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Cajita-FFT) through optional [heFFTe](https://github.com/ECP-copa/Cabana/wiki/Optional-Build#heffte) library
+7. Solvers through optional [HYPRE](https://github.com/ECP-copa/Cabana/wiki/Optional-Build#hypre) library
 
 * Grid MPI communication
-7. [Partitioners](https://github.com/ECP-copa/Cabana/wiki/Cajita-Partitioners)
-8. [Halo](https://github.com/ECP-copa/Cabana/wiki/Cajita-Halo)
-Load balancing through ALL
+8. [Partitioners](https://github.com/ECP-copa/Cabana/wiki/Cajita-Partitioners)
+9. [Halo](https://github.com/ECP-copa/Cabana/wiki/Cajita-Halo)
+10. Load balancing through optional ALL library
 
 * Particle-grid algorithms
-9. [Interpolation](https://github.com/ECP-copa/Cabana/wiki/Cajita-Interpolation)
+11. [Interpolation](https://github.com/ECP-copa/Cabana/wiki/Cajita-Interpolation)
 
 * Sparse Grid (in progress)
 1. [Sparse Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita_Sparse_IndexSpace)
