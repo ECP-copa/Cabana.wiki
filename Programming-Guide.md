@@ -14,11 +14,12 @@ The Cabana programming guide covers core concepts and directed examples of using
 6. [Deep Copy](https://github.com/ECP-copa/Cabana/wiki/Deep-Copy)
 7. [Sorting and Binning](https://github.com/ECP-copa/Cabana/wiki/Sorting-and-Binning)
 8. [Linked Cell List](https://github.com/ECP-copa/Cabana/wiki/Linked-Cell-List)
-9. [Neighbor Lists](https://github.com/ECP-copa/Cabana/wiki/Neighbor-Lists)
+9. [Verlet neighbor lists](https://github.com/ECP-copa/Cabana/wiki/Neighbor-Lists#verletlist)
+9. [Tree-based neighbor lists through ArborX (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Neighbor-Lists#arborx-tree-list-experimental)
 10. [Parallel Loops](https://github.com/ECP-copa/Cabana/wiki/Parallel-Loops)
 * [Particle MPI Communication](https://github.com/ECP-copa/Cabana/wiki/MPI-Communication):
-12. [Migration](https://github.com/ECP-copa/Cabana/wiki/Migration)
-13. [Halo Exchange](https://github.com/ECP-copa/Cabana/wiki/Halo-Exchange)
+11. [Migration](https://github.com/ECP-copa/Cabana/wiki/Migration)
+12. [Halo Exchange](https://github.com/ECP-copa/Cabana/wiki/Halo-Exchange)
 
 Note: these are likely best understood in this order.
 
@@ -26,23 +27,25 @@ Note: these are likely best understood in this order.
 
 The Cajita library for computations on logically rectilinear grids has been added to Cabana for particle-grid capabilities and will continue to be integrated.
 
-* Uniform Grid Data Structures
+* Uniform grid data structures
 1. [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita_Types)
 2. [Array and Array Layout](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array)
 3. [Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita-IndexSpace)
 4. [Mesh and Grid](https://github.com/ECP-copa/Cabana/wiki/Cajita_MeshGrid)
 5. [Splines](https://github.com/ECP-copa/Cabana/wiki/Cajita_Spline)
 
-* Sparse Grid Data Structures
-1. [Sparse Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita_Sparse_IndexSpace)
-2. [Sparse Partitioner](https://github.com/ECP-copa/Cabana/wiki/Cajita_Sparse_Partitioner)
-
 * Grid algorithms
-6. [FFT (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Cajita-FFT)
+6. [FFT through heFFTe (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Cajita-FFT)
+Solvers through HYPRE
 
-* Grid MPI Communication
+* Grid MPI communication
 7. [Partitioners](https://github.com/ECP-copa/Cabana/wiki/Cajita-Partitioners)
 8. [Halo](https://github.com/ECP-copa/Cabana/wiki/Cajita-Halo)
+Load balancing through ALL
 
 * Particle-grid algorithms
 9. [Interpolation](https://github.com/ECP-copa/Cabana/wiki/Cajita-Interpolation)
+
+* Sparse Grid (in progress)
+1. [Sparse Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita_Sparse_IndexSpace)
+2. [Sparse Partitioner](https://github.com/ECP-copa/Cabana/wiki/Cajita_Sparse_Partitioner)
