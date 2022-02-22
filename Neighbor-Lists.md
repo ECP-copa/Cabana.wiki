@@ -30,7 +30,7 @@ class VerletList
 
 ### Examples
 
-Example: [Verlet List Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/core_tutorial/09_verlet_list/verlet_list_example.cpp)
+Example: [Verlet List Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/core_tutorial/09_neighbor_list/verlet_list_example.cpp)
 
 Example: [Verlet List Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstNeighborList.hpp)
 
@@ -86,6 +86,7 @@ and `Dense` for the full 2D storage layout (`make2DNeighborList`).
 - `Tag`: Algorithm type indicator. Valid parameters are `FullNeighborTag` for building full neighbor lists and `HalfNeighborTag` for building half neighbor lists.
 
 ### Examples
+Example: [Neighbor List with ArborX Example](https://github.com/ECP-copa/Cabana/blob/master/example/core_tutorial/09_neighbor_list_arborx/arborx_neighborlist_example.cpp)
 
 Example: [ArborX List Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstNeighborListArborX.hpp)
 
