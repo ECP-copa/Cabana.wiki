@@ -303,7 +303,7 @@ NOTE: Arguments should be automatically generated/implied by the internal Cabana
 
 ### Examples
 
-Example: [Slice Tutorial](https://github.com/ECP-copa/Cabana/tree/master/example/tutorial/05_slice/slice_example.cpp)
+Example: [Slice Tutorial](https://github.com/ECP-copa/Cabana/tree/master/example/core_tutorial/05_slice/slice_example.cpp)
 
 Example: [Slice Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstSlice.hpp)
 
