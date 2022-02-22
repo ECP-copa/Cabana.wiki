@@ -20,7 +20,7 @@ class LinkedCellList
 
 ### Examples
 
-Example: [Linked Cell List Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/tutorial/08_linked_cell_list/linked_cell_list_example.cpp)
+Example: [Linked Cell List Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/core_tutorial/08_linked_cell_list/linked_cell_list_example.cpp)
 
 Example: [Linked Cell List Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstLinkedCellList.hpp)
 
