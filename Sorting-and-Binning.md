@@ -10,7 +10,7 @@ Usage: To bin, sort, and permute AoSoA data.
 
 ### Examples
 
-Example: [Sorting/Binning Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/tutorial/07_sorting/sorting_example.cpp)
+Example: [Sorting/Binning Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/core_tutorial/07_sorting/sorting_example.cpp)
 
 Example: [Sorting/Binning Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstSort.hpp)
 
