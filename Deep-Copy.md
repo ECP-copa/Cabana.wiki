@@ -24,7 +24,7 @@ class deep_copy(
 
 ### Examples
 
-Example: [Deep Copy Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/tutorial/06_deep_copy/deep_copy_example.cpp)
+Example: [Deep Copy Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/core_tutorial/06_deep_copy/deep_copy_example.cpp)
 
 Example: [Deep Copy Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstDeepCopy.hpp)
 
