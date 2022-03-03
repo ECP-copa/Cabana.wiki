@@ -22,16 +22,17 @@ Cajita::evaluateSpline(local_mesh, x, sd_n); //< given x, local_mesh, evaluate t
 ### SplineData
 `SplineData` serves as a container for spline related data at a given point
 ```c++
-template <typename Scalar, int Order, class EntityType>
+template <typename Scalar, int Order, std::size_t NumSpaceDim, class EntityType>
 struct SplineData
 ```
 - spline related data at a given point
-    - `Scalar dx[3]`: Physical cell size
-    - `Scalar x[3]` : Logical position
-    - `int s[3][num_knot]` : Local interpolation stencil, `num_knot` is defined according to the spline order. 
-    - `Scalar d[3][num_knot]` : Physical distance
-    - `Scalar w[3][num_knot]` : Weight values
-    - `Scalar g[3][num_knot]` : Weight gradients
+    - `Scalar dx[NumSpaceDim]`: Physical cell size
+    - 'Scalar rdx[NumSpaceDim]`: Inverse physical cell size
+    - `Scalar x[NumSpaceDim]` : Logical position
+    - `int s[NumSpaceDim][num_knot]` : Local interpolation stencil, `num_knot` is defined according to the spline order. 
+    - `Scalar d[NumSpaceDim][num_knot]` : Physical distance
+    - `Scalar w[NumSpaceDim][num_knot]` : Weight values
+    - `Scalar g[NumSpaceDim][num_knot]` : Weight gradients
     
 - Related Info
     - Scalar type.
@@ -40,11 +41,12 @@ struct SplineData
     - Spline order.
     - The number of the knot.
 ```c++
-using SD = Cajita::SplineData<value_type, order, Cajita::Node>;
+using SD = Cajita::SplineData<value_type, order, num_space_dim, Cajita::Node>;
 using scalar_type = SD::scalar_type;
 using entity_type = SD::entity_type;
 using spline_type = SD::spline_type;
 static constexpr int order = SD::order;
+static constexpr std::size_t num_space_dim = SD::num_space_dim;
 static constexpr int num_knot = SD::num_knot;
 ```
 ### Evaluate Spline Data
