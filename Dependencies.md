@@ -13,5 +13,6 @@ Cabana has a minimal number of dependencies:
 |ArborX     | master  | No       | (Experimental) Performance portable geometric search
 |heFFTe     | 2.0.0   | No       | (Experimental) Performance portable fast Fourier transforms
 |hypre      | 2.22.0  | No       | Preconditioners and solvers
+|ALL        | master  | No       | Load balancing
 
 * Please note that you should compile both Kokkos and Cabana with the same compiler (both family and version), as the Cabana build system inherits compile flags from Kokkos.
