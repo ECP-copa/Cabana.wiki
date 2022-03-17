@@ -2,6 +2,8 @@ NOTE: The data on these pages is provisional and but attempts to stay up to date
 
 The Cabana programming guide covers core concepts and directed examples of using the library API.
 
+[Kokkos similarities and differences](https://github.com/ECP-copa/Cabana/wiki/Kokkos-Comparison)
+
 ## Core Package
 
 1. [Introduction](https://github.com/ECP-copa/Cabana/wiki/Introduction)
