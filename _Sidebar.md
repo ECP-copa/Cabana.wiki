@@ -49,9 +49,10 @@
 * Grid MPI Communication
 7. [Partitioners](https://github.com/ECP-copa/Cabana/wiki/Cajita-Partitioners)
 8. [Halo](https://github.com/ECP-copa/Cabana/wiki/Cajita-Halo)
+9. [Load balancing](https://github.com/ECP-copa/Cabana/wiki/Cajita-Loadbalancer)
 
 * Particle-grid algorithms
-9. [Interpolation](https://github.com/ECP-copa/Cabana/wiki/Cajita-Interpolation)
+10. [Interpolation](https://github.com/ECP-copa/Cabana/wiki/Cajita-Interpolation)
 
 ## [Doxygen](https://ecp-copa.github.io/Cabana/doxygen/index.html)
 

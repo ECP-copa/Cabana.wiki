@@ -41,7 +41,7 @@ The Cajita library for computations on logically rectilinear grids has been adde
 * Grid MPI communication
 8. [Partitioners](https://github.com/ECP-copa/Cabana/wiki/Cajita-Partitioners)
 9. [Halo](https://github.com/ECP-copa/Cabana/wiki/Cajita-Halo)
-10. Load balancing through optional ALL library
+10. [Load balancing through optional ALL library](https://github.com/ECP-copa/Cabana/wiki/Cajita-Loadbalancer)
 
 * Particle-grid algorithms
 11. [Interpolation](https://github.com/ECP-copa/Cabana/wiki/Cajita-Interpolation)
