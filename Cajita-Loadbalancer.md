@@ -1,7 +1,7 @@
 ## Overview
 The `Cajita::Experimental::LoadBalancer` class generates a new `GlobalGrid` with better balanced domain boundaries.
 This is done using the [ALL](https://slms.pages.jsc.fz-juelich.de/websites/all-website/) library, which must be available via CMake to use these features.
-The class is only available if the CMake flag `` is set, which can be required by setting ``.
+The class is only available if the CMake flag `Cabana_ENABLE_ALL` is set, which can be required by setting `Cabana_REQUIRE_ALL`.
 
 The class is in use for the [ExaMPM]() and [CabanaMD]() mini apps.
 A more hands on example is present there.
