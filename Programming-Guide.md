@@ -42,7 +42,8 @@ The Cajita library for computations on logically rectilinear grids has been adde
 * Grid algorithms
 9. Grid Parallel
 10. [FFT (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Cajita-FFT) through optional [heFFTe](https://github.com/ECP-copa/Cabana/wiki/Optional-Build#heffte) library
-11. Solvers through optional [HYPRE](https://github.com/ECP-copa/Cabana/wiki/Optional-Build#hypre) library
+11. Structured solvers
+11. Structured solvers through optional [HYPRE](https://github.com/ECP-copa/Cabana/wiki/Optional-Build#hypre) library
 
 * Grid MPI communication
 12. [Halo](https://github.com/ECP-copa/Cabana/wiki/Cajita-Halo)
