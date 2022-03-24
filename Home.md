@@ -12,7 +12,7 @@ Information on how to configure, build, and test Cabana on a variety of differen
 
 The Cabana programming guide covers core library concepts and directed examples of using the library API.
 
-## [Doxygen](https://ecp-copa.github.io/Cabana/doxygen/index.html)
+## [Doxygen](https://ecp-copa.github.io/Cabana/doxygen/index.html) API
 
 Up-to-date builds of Doxygen for the Cabana master branch.
 
