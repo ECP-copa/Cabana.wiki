@@ -33,14 +33,14 @@ The Cajita library for computations on logically rectilinear grids has been adde
 1. [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita_Types)
 2. [Global Mesh](https://github.com/ECP-copa/Cabana/wiki/Cajita_MeshGrid)
 3. [Partitioners](https://github.com/ECP-copa/Cabana/wiki/Cajita-Partitioners)
-4. [Global Grid]()
+4. Global Grid
 5. [Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita-IndexSpace)
-6. [Local Grid]()
-7. [Local Mesh]()
+6. Local Grid
+7. Local Mesh
 8. [Array and Array Layout](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array)
 
 * Grid algorithms
-9. [Grid Parallel]()
+9. Grid Parallel
 10. [FFT (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Cajita-FFT) through optional [heFFTe](https://github.com/ECP-copa/Cabana/wiki/Optional-Build#heffte) library
 11. Solvers through optional [HYPRE](https://github.com/ECP-copa/Cabana/wiki/Optional-Build#hypre) library
 
