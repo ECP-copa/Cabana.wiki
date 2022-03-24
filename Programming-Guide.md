@@ -31,22 +31,26 @@ The Cajita library for computations on logically rectilinear grids has been adde
 
 * Uniform grid data structures
 1. [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita_Types)
-2. [Array and Array Layout](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array)
-3. [Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita-IndexSpace)
-4. [Mesh and Grid](https://github.com/ECP-copa/Cabana/wiki/Cajita_MeshGrid)
-5. [Splines](https://github.com/ECP-copa/Cabana/wiki/Cajita_Spline)
+2. [Global Mesh](https://github.com/ECP-copa/Cabana/wiki/Cajita_MeshGrid)
+3. [Partitioners](https://github.com/ECP-copa/Cabana/wiki/Cajita-Partitioners)
+4. [Global Grid]()
+5. [Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita-IndexSpace)
+6. [Local Grid]()
+7. [Local Mesh]()
+8. [Array and Array Layout](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array)
 
 * Grid algorithms
-6. [FFT (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Cajita-FFT) through optional [heFFTe](https://github.com/ECP-copa/Cabana/wiki/Optional-Build#heffte) library
-7. Solvers through optional [HYPRE](https://github.com/ECP-copa/Cabana/wiki/Optional-Build#hypre) library
+9. [Grid Parallel]()
+10. [FFT (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Cajita-FFT) through optional [heFFTe](https://github.com/ECP-copa/Cabana/wiki/Optional-Build#heffte) library
+11. Solvers through optional [HYPRE](https://github.com/ECP-copa/Cabana/wiki/Optional-Build#hypre) library
 
 * Grid MPI communication
-8. [Partitioners](https://github.com/ECP-copa/Cabana/wiki/Cajita-Partitioners)
-9. [Halo](https://github.com/ECP-copa/Cabana/wiki/Cajita-Halo)
-10. [Load balancing through optional ALL library](https://github.com/ECP-copa/Cabana/wiki/Cajita-Loadbalancer)
+12. [Halo](https://github.com/ECP-copa/Cabana/wiki/Cajita-Halo)
+13. [Load balancing through optional ALL library](https://github.com/ECP-copa/Cabana/wiki/Cajita-Loadbalancer)
 
 * Particle-grid algorithms
-11. [Interpolation](https://github.com/ECP-copa/Cabana/wiki/Cajita-Interpolation)
+14. [Splines](https://github.com/ECP-copa/Cabana/wiki/Cajita_Spline)
+15. [Interpolation](https://github.com/ECP-copa/Cabana/wiki/Cajita-Interpolation)
 
 * Sparse Grid (in progress)
 1. [Sparse Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita_Sparse_IndexSpace)
