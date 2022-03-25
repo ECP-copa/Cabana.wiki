@@ -3,8 +3,7 @@
 An `SoA` holds a subset of particle fields together in a logical collection that has the ability to be contiguous in memory.
 
 ## Implementation
-
-Header File: [Cabana_SoA.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_SoA.hpp)
+[Cabana_SoA.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_SoA.hpp)
 
 Usage: To store a vectorization-friendly collections of contiguous elements that exhibit good alignment. 
 
