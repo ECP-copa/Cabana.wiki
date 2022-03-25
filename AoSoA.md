@@ -267,13 +267,9 @@ storage of the container never decreased - it will either stay the same or
 increase.
 
 ## Implementation
-
-Header File: [Cabana_AoSoA.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_AoSoA.hpp)
-
-Usage: To store a vectorization-friendly collections of contiguous elements that exhibit good alignment. 
+[Cabana_AoSoA.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_AoSoA.hpp)
 
 ### Interface
-
 ```C++
 template<class DataTypes,
          class MemorySpace,
@@ -281,17 +277,11 @@ template<class DataTypes,
 class AoSoA
 ```
 
-### Parameters
-- `Data Types`: The data type stored in collections of underyling `SoA`s 
-- `Memory Space`: The Kokkos memory space on which to allocate the data
-- `Vector Length`: The internal size of the `SoA` which specifies the block size of contiguous element data. If this is not specified, a sensible default will be chosen based on default execution space/platform 
+## Examples
+- [AoSoA Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/core_tutorial/04_aosoa/aosoa_example.cpp)
+- [AoSoA Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstAoSoA.hpp)
 
-### Examples
-
-Example: [AoSoA Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/core_tutorial/04_aosoa/aosoa_example.cpp)
-
-Example: [AoSoA Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstAoSoA.hpp)
-
+## Usage
 ```C++
   using T0 = float[3];
   using T1 = double;
