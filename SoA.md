@@ -9,22 +9,16 @@ Header File: [Cabana_SoA.hpp](https://github.com/ECP-copa/Cabana/blob/master/cor
 Usage: To store a vectorization-friendly collections of contiguous elements that exhibit good alignment. 
 
 ### Interface
-
 ```C++
 template<int VectorLength, typename... Types>
 struct SoA<MemberTypes<Types...>,VectorLength>;
 ```
 
-### Parameters
-- `Vector Length`: Size of `SoA` vector length -- the number of each element contiguous in memory
-- `Types`: The data type stored in the `SoA` 
-
 ### Examples
+- [SoA Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/core_tutorial/03_struct_of_arrays/soa_example.cpp)
+- [SoA Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstSoA.hpp)
 
-Example: [SoA Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/core_tutorial/03_struct_of_arrays/soa_example.cpp)
-
-Example: [SoA Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstSoA.hpp)
-
+## Usage
 ```C++
   using T0 = float[3];
   using T1 = double;
