@@ -9,7 +9,6 @@ Header File: [Cabana_Sort.hpp](https://github.com/ECP-copa/Cabana/blob/master/co
 ## Examples
 
 - [Sorting/Binning Example](https://github.com/ECP-copa/Cabana/blob/master/example/core_tutorial/07_sorting/sorting_example.cpp)
-
 - [Sorting/Binning Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstSort.hpp)
 
 
