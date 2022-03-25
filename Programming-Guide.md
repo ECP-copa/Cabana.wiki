@@ -34,9 +34,9 @@ The Cajita library for computations on logically rectilinear grids has been adde
 
 * Uniform grid data structures
   * [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita-Types)
-  * [Global Mesh](https://github.com/ECP-copa/Cabana/wiki/Cajita-MeshGrid)
+  * [Global Mesh](https://github.com/ECP-copa/Cabana/wiki/Cajita-Global-Mesh)
   * [Partitioners](https://github.com/ECP-copa/Cabana/wiki/Cajita-Partitioners)
-  * Global Grid
+  * [Global Grid](https://github.com/ECP-copa/Cabana/wiki/Cajita-Global-Grid)
   * [Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita-IndexSpace)
   * Local Grid
   * Local Mesh
