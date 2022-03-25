@@ -6,13 +6,11 @@ Cabana AoSoA objects can be sorted, binned, and permuted based on a variety of u
 
 Header File: [Cabana_Sort.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_Sort.hpp)
 
-Usage: To bin, sort, and permute AoSoA data.
+## Examples
 
-### Examples
+- [Sorting/Binning Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/core_tutorial/07_sorting/sorting_example.cpp)
 
-Example: [Sorting/Binning Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/core_tutorial/07_sorting/sorting_example.cpp)
-
-Example: [Sorting/Binning Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstSort.hpp)
+- [Sorting/Binning Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstSort.hpp)
 
 
 ```C++
