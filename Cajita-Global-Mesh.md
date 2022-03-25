@@ -8,6 +8,7 @@ All meshes in Cajita are logically rectilinear: each mesh cell is either cubic o
 - [Global Mesh Example](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/02_global_mesh/global_mesh_example.cpp)
 - [Global Mesh Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstGlobalMesh.hpp)
 
+## Usage
 ```C++
     std::array<int, 3> global_num_cell = { 22, 19, 21 };
 
