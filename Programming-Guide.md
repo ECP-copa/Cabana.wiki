@@ -33,14 +33,14 @@ Note: these are likely best understood in this order.
 The Cajita library for computations on logically rectilinear grids has been added to Cabana for particle-grid capabilities and will continue to be integrated.
 
 * Uniform grid data structures
-  * [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita_Types)
-  * [Global Mesh](https://github.com/ECP-copa/Cabana/wiki/Cajita_MeshGrid)
+  * [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita-Types)
+  * [Global Mesh](https://github.com/ECP-copa/Cabana/wiki/Cajita-MeshGrid)
   * [Partitioners](https://github.com/ECP-copa/Cabana/wiki/Cajita-Partitioners)
   * Global Grid
   * [Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita-IndexSpace)
   * Local Grid
   * Local Mesh
-  * [Array and Array Layout](https://github.com/ECP-copa/Cabana/wiki/Cajita_Array)
+  * [Array and Array Layout](https://github.com/ECP-copa/Cabana/wiki/Cajita-Array)
 
 * Grid algorithms
   * Grid Parallel
