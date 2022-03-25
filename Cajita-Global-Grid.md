@@ -8,6 +8,7 @@ The global grid defines the indexing across the global mesh in order to later se
 - [Global Grid Example](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/04_global_grid/global_grid_example.cpp)
 - [Global Grid Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstGlobalGrid.hpp)
 
+## Usage
 ```C++
     auto global_mesh = Cajita::createUniformGlobalMesh(
         global_low_corner, global_high_corner, global_num_cell );
