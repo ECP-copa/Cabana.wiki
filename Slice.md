@@ -275,13 +275,9 @@ member `A` to the first element of member `A` in the current struct
 first element of member `A` in the current struct the first array value for element `n` in the SoA. The last piece, `i`, indicates stride-1 access to the array dimension (i.e. `slice_A.stride(1) == 1`).
 
 ## Implementation
-
-Header File: [Cabana_Slice.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_Slice.hpp)
-
-Usage: To access the particle data stored in an AoSoA. Most notably the class `Slice` is returned by the accessor in [Cabana_AoSoA.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_AoSoA.hpp)
+[Cabana_Slice.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_Slice.hpp)
 
 ### Interface
-
 ```C++
 template<typename DataType,
          typename MemorySpace,
@@ -290,22 +286,13 @@ template<typename DataType,
          int Stride>
 class Slice
 ```
-
-### Template Parameters
-
 NOTE: Arguments should be automatically generated/implied by the internal Cabana accessors which generate slices for you. It's unlikely you want to spend a lot of effort making your own slices without `auto` type detection
 
-- `Data Type`: The data type of the underlying element
-- `Memory Space`: The Kokkos memory space in which the data is allocated
-- `MemoryAccessType`: The type of memory access (default, random, atomic) into the data (as described by [member access tags](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_Types.hpp#L57))
-- `Vector Length`: The internal size of the `SoA` which specifies the block size of contiguous element data. Needed for striding between blocks
-- `Stride`: The number of elements in the Slice's value type between the first element of two adjacent `SoA`s.
-
-### Examples
-
-Example: [Slice Tutorial](https://github.com/ECP-copa/Cabana/tree/master/example/core_tutorial/05_slice/slice_example.cpp)
-
-Example: [Slice Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstSlice.hpp)
+## Examples
+- [Slice Tutorial](https://github.com/ECP-copa/Cabana/tree/master/example/core_tutorial/05_slice/slice_example.cpp)
+- [Slice Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstSlice.hpp)
+- [Slice Advanced Tutorial - OpenMP atomic](https://github.com/ECP-copa/Cabana/tree/master/example/tutorial/05_slice_advanced_openmp/advanced_slice_openmp.cpp)
+- [Slice Advanced Tutorial - Cuda atomic](https://github.com/ECP-copa/Cabana/tree/master/example/tutorial/05_slice_advanced_cuda/advanced_slice_cuda.cpp)
 
 ```C++
   using T0 = float[3];
@@ -319,11 +306,8 @@ Example: [Slice Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/u
    // Get slice to first parameter
    auto slice_0 = slice<0>( particle_list );
 ```
+Usage: To access the particle data stored in an AoSoA. Most notably the class `Slice` is returned by the accessor in [Cabana_AoSoA.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_AoSoA.hpp)
 
 NOTE: This aims to document the user's view of `Slice` as returned by the AoSoA accessor `slice()`, rather then the implementation details of it under the covers.
-
-Example: [Slice Advanced Tutorial - OpenMP atomic](https://github.com/ECP-copa/Cabana/tree/master/example/tutorial/05_slice_advanced_openmp/advanced_slice_openmp.cpp)
-
-Example: [Slice Advanced Tutorial - Cuda atomic](https://github.com/ECP-copa/Cabana/tree/master/example/tutorial/05_slice_advanced_cuda/advanced_slice_cuda.cpp)
 
 This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
