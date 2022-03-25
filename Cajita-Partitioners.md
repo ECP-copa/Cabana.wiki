@@ -9,6 +9,7 @@ The partitioner defines how the global mesh is decomposed into separate domains 
 ## Examples
 - [Partitioner Example](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/03_partitioner/partitioner_example.cpp)
 
+## Usage
 ```C++
     Cajita::DimBlockPartitioner<3> dim_block_partitioner;
 
