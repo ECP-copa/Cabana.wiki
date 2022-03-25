@@ -5,8 +5,6 @@ An `SoA` holds a subset of particle fields together in a logical collection that
 ## Implementation
 [Cabana_SoA.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_SoA.hpp)
 
-Usage: To store a vectorization-friendly collections of contiguous elements that exhibit good alignment. 
-
 ### Interface
 ```C++
 template<int VectorLength, typename... Types>
