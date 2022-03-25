@@ -4,8 +4,7 @@ Cajita holds types for the various features of rectilinear meshes.
 ## Implementation
 Header File: [Cajita_Types.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_Types.hpp)
 
-## Interfaces
-
+## Types
 - Spatial dimension index: `Dim`
 - Geometric entity types: `Cell`, `Node`, `Face`, `Edge`
 - Decomposition type: `Own` or `Ghost`
@@ -13,7 +12,6 @@ Header File: [Cajita_Types.hpp](https://github.com/ECP-copa/Cabana/blob/master/c
 - Mesh type: `UniformMesh`, `NonUniformMesh`, `SparseMesh`
 
 ## Examples
-
-- [Types Tutorial](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/01_types/types_example.cpp)
+- [Types Example](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/01_types/types_example.cpp)
 
 This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
