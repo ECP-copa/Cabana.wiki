@@ -1,6 +1,6 @@
 ## Core particle benchmarks
 * [AoSoA data layout performance](https://github.com/ECP-copa/Cabana/wiki/AoSoA-data-layout-performance)
-* Neighbor list performance
+* [Neighbor list performance](https://github.com/ECP-copa/Cabana/wiki/Neighbor-performance)
 * Sorting/binning performance
 * Particle communication performance
 
