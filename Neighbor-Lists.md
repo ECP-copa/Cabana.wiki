@@ -2,6 +2,9 @@
 
 Two different methods of neighbor list generation are available within Cabana. Verlet lists use a grid to speed up the search for nearby particles, while the (experimental) ArborX based lists use tree structures.
 
+In the figure below all neighbors are shown in yellow for the example central particle (red) within a specified cutoff radius.
+![Neighbor list](./images/neighbor.png)
+
 ## VerletList
 
 Given a list of particle positions, for every particle in the list a 

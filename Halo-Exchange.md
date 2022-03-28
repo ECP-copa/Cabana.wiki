@@ -2,6 +2,9 @@
 
 Halo exchange allows data uniquely owned by one rank to be shared with other ranks as ghost data. In Cabana, the communication plan for halo exchange is encapsulated in the Halo class and is updated with the `gather` and `scatter` functions.
 
+In the figure below all ghosted neighbors (red) from the left MPI rank are copied to the right MPI rank (yellow):
+![Halo exchange](./images/halo.png)
+
 ## Implementation
 
 Header File: [Cabana_Halo.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_Halo.hpp)

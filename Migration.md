@@ -2,6 +2,9 @@
 
 Migration is the movement of data using MPI from one uniquely owned decomposition to another uniquely owned decomposition. In Cabana, the communication plan for migration is encapsulated in the `Distributor` class and is moved with the `migrate` function.
 
+In the figure below different spatial domains are represented by the dashed lines and the owning MPI rank by different colors:
+![Migration](./images/migrate.png)
+
 ## Implementation
 
 Header File: [Cabana_Distributor.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_Distributor.hpp)
