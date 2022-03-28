@@ -1,6 +1,9 @@
 ## Overview
 The global grid defines the indexing across the global mesh in order to later set up domain decomposition.
 
+The figure below highlights that the global grid defines indexing information (red) and associated partitioning (grey) across the entire system:
+![Global grid](./images/global_grid.png)
+
 ## Implementation
 [Cajita_GlobalGrid.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_GlobalGrid.hpp)
 

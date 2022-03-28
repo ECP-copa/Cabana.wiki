@@ -1,6 +1,9 @@
 ## Overview
 All meshes in Cajita are logically rectilinear: each mesh cell is either cubic or rectangular. The global mesh defines the geometry of entire system prior to domain decomposition.
 
+The figure below highlights that the global mesh holds information for the total system domain:
+![Global mesh](./images/global_mesh.png)
+
 ## Implementation
 [Cajita_GlobalMesh.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_GlobalMesh.hpp)
 

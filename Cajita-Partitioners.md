@@ -1,6 +1,9 @@
 ## Overview
 The partitioner defines how the global mesh is decomposed into separate domains per MPI process. They can be computed as uniformly as possible or manually with user-chosen ranks per spatial dimension.
 
+The figure below shows an example partion into 8 MPI ranks:
+![Partitioner](./images/partitioner.png)
+
 ## Implementation
 - [Cajita_Partitioner.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_Partitioner.hpp)
 - [Cajita_ManualPartitioner.cpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_ManualPartitioner.cpp)
