@@ -1,7 +1,7 @@
 NOTE: The data on these pages is provisional and but attempts to stay up to date with latest release of the library. Please open an issue if something is misleading or could be better clarified.
 
-The Cabana programming guide covers core concepts and directed examples of using the library API. Cabana is built on Kokkos - understanding of Kokkos concepts and syntax is a necessary prerequisite ([Kokkos wiki](https://github.com/kokkos/kokkos/wiki)).
-
+The Cabana programming guide covers core concepts and directed examples of using the library API. Cabana is built on Kokkos - understanding of Kokkos concepts and syntax is a necessary prerequisite ([Kokkos wiki](https://github.com/kokkos/kokkos/wiki)). Other optional libraries are used for specific purposes within Cabana as shown in the figure below, each with a separate tutorial example.
+![Cabana software stack](./images/stack.png)
 
 Some relevant similarities and differences between Cabana and Kokkos are noted [here](https://github.com/ECP-copa/Cabana/wiki/Kokkos-Comparison).
 
