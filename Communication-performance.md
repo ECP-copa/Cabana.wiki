@@ -8,4 +8,4 @@ Creation refers to construction of the `Distributor` and `Halo` object (building
 ## Implementation
 Default parameters with the commandline "large" setting were used for these results.
 
- - (https://github.com/ECP-copa/Cabana/tree/master/benchmark/Cabana_CommPerformance.cpp)
+ - [Communication benchmark](https://github.com/ECP-copa/Cabana/tree/master/benchmark/Cabana_CommPerformance.cpp)
