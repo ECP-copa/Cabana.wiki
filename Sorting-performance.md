@@ -7,4 +7,4 @@ Creation building the permutation vector, while permuting refers to actually sor
 ## Implementation
 Default parameters with the commandline "large" setting were used for these results.
 
- - [Sorting benchmark](https://github.com/ECP-copa/Cabana/tree/master/benchmark/Cabana_BinSortPerformance.cpp)
+ - [Sorting benchmark](https://github.com/ECP-copa/Cabana/tree/master/benchmark/core/Cabana_BinSortPerformance.cpp)

@@ -7,4 +7,4 @@ Creation refers to construction of the `VerletList` object, searching for neighb
 ## Implementation
 Default parameters with the commandline "large" setting were used for these results.
 
- - [Neighbor benchmark](https://github.com/ECP-copa/Cabana/tree/master/benchmark/Cabana_NeighborVerletPerformance.cpp)
+ - [Neighbor benchmark](https://github.com/ECP-copa/Cabana/tree/master/benchmark/core/Cabana_NeighborVerletPerformance.cpp)
