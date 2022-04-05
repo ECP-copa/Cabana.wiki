@@ -1,7 +1,7 @@
 ## Overview
 The local grid defines the indexing for a single part of the domain decomposition.
 
-The figure below highlights one local domain of a total system, where indexing information is again shown in red:
+The figure below highlights one local domain of a total system, where indexing information is again shown in red. The ghosted information from neighboring ranks can be optionally used (right):
 ![Local grid](./images/local_grid.png)
 
 ## Implementation

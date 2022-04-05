@@ -20,6 +20,8 @@ The figure below again shows one local domain, where the field data is now highl
     int dofs_per_node = 4;
     auto node_layout = Cajita::createArrayLayout(
         global_grid, halo_width, dofs_per_node, Cajita::Node() );
+
+    auto array = Cajita::createArray<double, device_type>( "label", node_layout );
 ```
 
 This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
