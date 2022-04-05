@@ -54,7 +54,7 @@ The Cajita library for computations on logically rectilinear grids has been adde
   * [Load balancing](https://github.com/ECP-copa/Cabana/wiki/Cajita-Loadbalancer) through optional [ALL](https://github.com/ECP-copa/Cabana/wiki/Optional-Build#all) library
 
 * Particle-grid algorithms
-  * [Splines](https://github.com/ECP-copa/Cabana/wiki/Cajita_Spline)
+  * [Splines](https://github.com/ECP-copa/Cabana/wiki/Cajita-Spline)
   * [Interpolation](https://github.com/ECP-copa/Cabana/wiki/Cajita-Interpolation)
 
 * Sparse Grid (in progress)
