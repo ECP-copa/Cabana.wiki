@@ -18,7 +18,9 @@ heFFTe provides performance portable 3D fast Fourier transforms in Cabana.
 
 Instructions for building heFFTe are available: https://bitbucket.org/icl/heffte
 
-To require building Cabana with heFFTe, add `-D Cabana_REQUIRE_HEFFTE=ON`. 
+To require building Cabana with heFFTe, add `-D Cabana_REQUIRE_HEFFTE=ON`.
+
+Note that for each enabled Kokkos backend, there must be at least one compatible heFFTe backend enabled. These options are sometimes named differently across Kokkos/heFFTe (e.g. HIP vs ROCM).
 
 ## HYPRE
 HYPRE provides preconditioners and solvers in Cabana.
