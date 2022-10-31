@@ -1,20 +1,21 @@
 ## Dependencies
 
-Cabana has a minimal number of dependencies:
+Cabana has a minimal number of required dependencies:
 
 |Dependency | Version | Required | Details|
 |---------- | ------- |--------  |------- |
-|CMake      | 3.16+    | Yes     | Build system
-|Kokkos     | 3.4+    | Yes      | Portable on-node parallelism
-|GoogleTest | 1.10+   | No       | Unit test framework
+|[CMake](https://cmake.org/download/)      | 3.16+    | Yes     | Build system
+|[Kokkos](https://github.com/kokkos/kokkos)     | 3.4+    | Yes      | Portable on-node parallelism
+|[GoogleTest](https://github.com/google/googletest) | 1.10+   | No       | Unit test framework
 |CUDA       | 9+      | No       | Programming model for NVIDIA GPUs
 |HIP        | 3.5+    | No       | Programming model for AMD GPUs
 |SYCL       | nightly | No       | Programming model for Intel GPUs
 |MPI        | GPU Aware if CUDA/HIP/SYCL Enabled | No     | Message Passing Interface
-|ArborX     | master  | No       | (Experimental) Performance portable geometric search
-|heFFTe     | 2.0.0   | No       | (Experimental) Performance portable fast Fourier transforms
-|hypre      | 2.22.1  | No       | Preconditioners and solvers
-|ALL        | master  | No       | (Experimental) Load balancing
+|[ArborX](https://github.com/arborx/arborx)     | master  | No       | (Experimental) Performance portable geometric search
+|[heFFTe](https://bitbucket.org/icl/heffte/)     | 2.0.0   | No       | (Experimental) Performance portable fast Fourier transforms
+|[hypre](https://github.com/hypre-space/hypre)      | 2.22.1  | No       | Preconditioners and solvers
+|[Silo](https://github.com/LLNL/Silo)       | main    | No       | Particle I/O library
+|[ALL](https://gitlab.jsc.fz-juelich.de/SLMS/loadbalancing)        | master  | No       | (Experimental) Load balancing
 
 * Please note that you should compile both Kokkos and Cabana with the same compiler (both family and version), as the Cabana build system inherits compile flags from Kokkos.
 
