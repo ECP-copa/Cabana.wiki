@@ -1,4 +1,4 @@
-## Dependencies
+## Required dependencies
 
 Cabana has a minimal number of required dependencies:
 
@@ -6,21 +6,12 @@ Cabana has a minimal number of required dependencies:
 |---------- | ------- |--------  |------- |
 |[CMake](https://cmake.org/download/)      | 3.16+    | Yes     | Build system
 |[Kokkos](https://github.com/kokkos/kokkos)     | 3.4+    | Yes      | Portable on-node parallelism
-|[GoogleTest](https://github.com/google/googletest) | 1.10+   | No       | Unit test framework
-|CUDA       | 9+      | No       | Programming model for NVIDIA GPUs
-|HIP        | 3.5+    | No       | Programming model for AMD GPUs
-|SYCL       | nightly | No       | Programming model for Intel GPUs
-|MPI        | GPU Aware if CUDA/HIP/SYCL Enabled | No     | Message Passing Interface
-|[ArborX](https://github.com/arborx/arborx)     | master  | No       | (Experimental) Performance portable geometric search
-|[heFFTe](https://bitbucket.org/icl/heffte/)     | 2.0.0   | No       | (Experimental) Performance portable fast Fourier transforms
-|[hypre](https://github.com/hypre-space/hypre)      | 2.22.1  | No       | Preconditioners and solvers
-|[Silo](https://github.com/LLNL/Silo)       | main    | No       | Particle I/O library
-|[ALL](https://gitlab.jsc.fz-juelich.de/SLMS/loadbalancing)        | master  | No       | (Experimental) Load balancing
 
-* Please note that you should compile both Kokkos and Cabana with the same compiler (both family and version), as the Cabana build system inherits compile flags from Kokkos.
+Please note that you should compile both Kokkos and Cabana with the same compiler (both family and version), as the Cabana build system inherits compile flags from Kokkos.
 
+Cabana uses `Cabana_ENABLE_*` CMake variables for sub-packages and general options (e.g. `Cabana_ENABLE_TESTS`). Using `Cabana_REQUIRE_*` CMake variables will cause the configuration to fail if a given Kokkos backend was not enabled (e.g. `Cabana_REQUIRE_SERIAL`). Cabana builds with all enabled Kokkos backends.
 
-## Kokkos supported versions
+### Kokkos supported versions
 
 |Cabana Version | Kokkos Versions |
 |-------------- | --------------- |
@@ -33,3 +24,20 @@ Cabana has a minimal number of required dependencies:
 Other version combinations may work. 
 
 Moving forward, support is planned for 2 Kokkos releases per version
+
+## Optional dependencies
+
+|Dependency | Version | Required | Details|
+|---------- | ------- |--------  |------- |
+|MPI        | GPU Aware if CUDA/HIP/SYCL Enabled | No     | Message Passing Interface
+|[ArborX](https://github.com/arborx/arborx)     | master  | No       | (Experimental) Performance portable geometric search
+|[heFFTe](https://bitbucket.org/icl/heffte/)     | 2.0.0   | No       | (Experimental) Performance portable fast Fourier transforms
+|[hypre](https://github.com/hypre-space/hypre)      | 2.22.1  | No       | Preconditioners and solvers
+|[Silo](https://github.com/LLNL/Silo)       | main    | No       | Particle I/O library
+|[ALL](https://gitlab.jsc.fz-juelich.de/SLMS/loadbalancing)        | master  | No       | (Experimental) Load balancing
+|CUDA       | 9+      | No       | Programming model for NVIDIA GPUs
+|HIP        | 3.5+    | No       | Programming model for AMD GPUs
+|SYCL       | nightly | No       | Programming model for Intel GPUs
+|[GoogleTest](https://github.com/google/googletest) | 1.10+   | No       | Unit test framework
+
+Cabana automatically builds with optional third-party libraries if found. Using `Cabana_REQUIRE_*` CMake variables will cause the configuration to fail if the library is not found (e.g. `Cabana_REQUIRE_MPI`). Note these options always use upper case.
