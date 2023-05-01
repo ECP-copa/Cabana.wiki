@@ -5,7 +5,7 @@ Cabana has a minimal number of required dependencies:
 |Dependency | Version | Required | Details|
 |---------- | ------- |--------  |------- |
 |[CMake](https://cmake.org/download/)      | 3.16+    | Yes     | Build system
-|[Kokkos](https://github.com/kokkos/kokkos)     | 3.4+    | Yes      | Portable on-node parallelism
+|[Kokkos](https://github.com/kokkos/kokkos)     | 3.6+    | Yes      | Portable on-node parallelism
 
 Please note that you should compile both Kokkos and Cabana with the same compiler (both family and version), as the Cabana build system inherits compile flags from Kokkos.
 
