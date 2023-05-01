@@ -34,7 +34,8 @@ Moving forward, support is planned for 2 Kokkos releases per version
 |[ArborX](https://github.com/arborx/arborx)     | master  | No       | (Experimental) Performance portable geometric search
 |[heFFTe](https://bitbucket.org/icl/heffte/)     | 2.0.0   | No       | (Experimental) Performance portable fast Fourier transforms
 |[hypre](https://github.com/hypre-space/hypre)      | 2.22.1  | No       | Preconditioners and solvers
-|[Silo](https://github.com/LLNL/Silo)       | main    | No       | Particle I/O library
+|[HDF5](https://github.com/HDFGroup/hdf5)   | develop | No       | Particle I/O
+|[Silo](https://github.com/LLNL/Silo)       | main    | No       | (Experimental) Particle I/O
 |[ALL](https://gitlab.jsc.fz-juelich.de/SLMS/loadbalancing)        | master  | No       | (Experimental) Load balancing
 |CUDA       | 9+      | No       | Programming model for NVIDIA GPUs
 |HIP        | 3.5+    | No       | Programming model for AMD GPUs
@@ -42,3 +43,5 @@ Moving forward, support is planned for 2 Kokkos releases per version
 |[GoogleTest](https://github.com/google/googletest) | 1.10+   | No       | Unit test framework
 
 Cabana automatically builds with optional third-party libraries if found. Using `Cabana_REQUIRE_*` CMake variables will cause the configuration to fail if the library is not found (e.g. `Cabana_REQUIRE_MPI`). Note these options always use upper case.
+
+The HDF5 library is an exception because of the `C` interface requirements. `Cabana_REQUIRE_HDF5=ON` is necessary to use HDF5 output with Cabana; this will be changed in a future release to build automatically if found to match all other optional dependencies.
