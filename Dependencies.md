@@ -15,6 +15,7 @@ Cabana uses `Cabana_ENABLE_*` CMake variables for sub-packages and general optio
 
 |Cabana Version | Kokkos Versions |
 |-------------- | --------------- |
+|master         | 3.6+            |
 |0.5            | 3.4+            |
 |0.4            | 3.2+            |
 |0.3            | 3.1+            |
