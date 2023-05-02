@@ -32,7 +32,7 @@ Moving forward, support is planned for 2 Kokkos releases per version
 |---------- | ------- |--------  |------- | ------- |
 |MPI        | GPU Aware if CUDA/HIP/SYCL Enabled | No     | Message Passing Interface | 0.1
 |[ArborX](https://github.com/arborx/arborx)     | master  | No       | (Experimental) Performance portable geometric search | 0.3
-|[heFFTe](https://bitbucket.org/icl/heffte/)     | 2.0.0   | No       | (Experimental) Performance portable fast Fourier transforms | 0.4
+|[heFFTe](https://bitbucket.org/icl/heffte/)     | 2.1.0   | No       | (Experimental) Performance portable fast Fourier transforms | 0.4
 |[hypre](https://github.com/hypre-space/hypre)      | 2.22.1  | No       | Preconditioners and solvers | 0.4
 |[HDF5](https://github.com/HDFGroup/hdf5)   | develop | No       | Particle I/O | master
 |[Silo](https://github.com/LLNL/Silo)       | main    | No       | (Experimental) Particle I/O | 0.5
