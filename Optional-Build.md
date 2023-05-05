@@ -37,8 +37,15 @@ Instructions for building ALL are available: https://gitlab.jsc.fz-juelich.de/SL
 To require building Cabana with ALL, add `-D Cabana_REQUIRE_ALL=ON`. 
 
 ## SILO
-SILO provides on option for particle output in Cabana.
+SILO provides particle output in Cabana.
 
 Instructions for building SILO are available: https://github.com/LLNL/Silo/blob/main/INSTALL
 
 To require building Cabana with SILO, add `-D Cabana_REQUIRE_SILO=ON`. 
+
+## HDF5
+HDF5 provides particle output in Cabana.
+
+HDF5 is available on many systems. If needed, instructions for building HDF5 are available: https://github.com/HDFGroup/hdf5/blob/develop/release_docs/INSTALL
+
+In order to build Cabana with HDF5 `-D Cabana_REQUIRE_HDF5=ON` must be added to the CMake configuration. 
