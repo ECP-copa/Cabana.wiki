@@ -1,5 +1,7 @@
 To build Cabana with optional libraries, add the path to the installation to the `CMAKE_PREFIX_PATH`. If a given library is found, the Cabana interface to it is automatically built.
 
+To disable this behavior (e.g. if a system includes an optional library which is NOT desired within Cabana), `-DCMAKE_DISABLE_FIND_PACKAGE_*=ON` can be added to the configuration for any of the optional libraries. Note that `-DCabana_REQUIRE_*=OFF` does NOT turn remove the optional library from the build; a requirement turned off is simply not required.
+
 ## MPI
 
 To require building Cabana with MPI add `-D Cabana_REQUIRE_MPI=ON`. If MPI is already in the system paths it is not necessary to manually add it to the `CMAKE_PREFIX_PATH`. Note that the Cajita subpackage requires MPI.
