@@ -31,7 +31,9 @@ Note: these are likely best understood in this order.
 
 ## Particle-grid (Cajita)
 
-The Cajita library for computations on logically rectilinear grids has been added to Cabana for particle-grid capabilities and will continue to be integrated.
+Optional grid and particle-grid infrastructure is included in Cabana through the Cajita subpackage (formerly a separate library).
+
+Cajita provides logically rectilinear grids, algorithms and parallel iteration over those grids, and particle-grid algorithms.
 
 * Uniform grid data structures
   * [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita-Types)
