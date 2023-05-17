@@ -1,4 +1,4 @@
-Multiple proxy applications have been created to exhibit, test, and explore with Cabana. These proxies integrate the features of Cabana shown in the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) into full simulations and include the following. Notable features of each are noted:
+Multiple proxy applications have been created to exhibit, test, and explore with Cabana. These proxies integrate the features of Cabana shown in the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) into full simulations and include the following. Notable features of each are noted:
 
 * [CabanaMD](https://github.com/ECP-copa/CabanaMD) - Classical molecular dynamics
     - Represents the LAMMPS production code

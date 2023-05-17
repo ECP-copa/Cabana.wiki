@@ -4,11 +4,11 @@ Cabana is a performance portable library for particle-based simulations. Applica
 
 Cabana is developed as part of the Co-Design Center for Particle Applications (CoPA) within the Exascale Computing Project (ECP) under the U.S. Department of Energy. CoPA is a multi-institutional project with developers from ORNL, LANL, SNL, LLNL, PPNL, and ANL.
 
-## [Configure, Build, and Test](https://github.com/ECP-copa/Cabana/wiki/Build-Instructions)
+## [Configure, Build, and Test](https://github.com/ECP-copa/Cabana/wiki/1-Build-Instructions)
 
 Information on how to configure, build, and test Cabana on a variety of different computing platforms.
 
-## [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide)
+## [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide)
 
 The Cabana programming guide covers core library concepts and directed examples of using the library API.
 
@@ -16,10 +16,10 @@ The Cabana programming guide covers core library concepts and directed examples 
 
 Up-to-date builds of Doxygen for the Cabana master branch.
 
-## [Benchmarks](https://github.com/ECP-copa/Cabana/wiki/Benchmarks)
+## [Benchmarks](https://github.com/ECP-copa/Cabana/wiki/3-Benchmarks)
 
 The goal of benchmarks is to ensure high performance of the library infrastructure.
 
-## [Proxy apps](https://github.com/ECP-copa/Cabana/wiki/Proxy-Apps)
+## [Proxy apps](https://github.com/ECP-copa/Cabana/wiki/4-Proxy-Apps)
 
 Links and descriptions of the proxy applications using Cabana.
