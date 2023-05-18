@@ -28,6 +28,8 @@ Some relevant similarities and differences between Cabana and Kokkos are noted [
   * [Migration](https://github.com/ECP-copa/Cabana/wiki/Core-Migration)
   * [Halo Exchange](https://github.com/ECP-copa/Cabana/wiki/Core-Halo-Exchange)
 
+* [Particle I/O](https://github.com/ECP-copa/Cabana/wiki/Core-IO)
+
 Note: these are likely best understood in this order.
 
 ## Particle-grid (Cajita)
@@ -59,6 +61,8 @@ Cajita provides logically rectilinear grids, algorithms and parallel iteration o
 * Particle-grid algorithms
   * [Splines](https://github.com/ECP-copa/Cabana/wiki/Cajita-Spline)
   * [Interpolation](https://github.com/ECP-copa/Cabana/wiki/Cajita-Interpolation)
+
+* [Grid I/O](https://github.com/ECP-copa/Cabana/wiki/Cajita-IO)
 
 * Sparse Grid (in progress)
   * [Sparse Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita-SparseIndexSpace)
