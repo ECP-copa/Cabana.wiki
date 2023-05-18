@@ -1,6 +1,6 @@
 ## Overview 
 
-Particle data can be output from multiple [optional libraries](Build-Optional.md) in Cabana.
+Particle data can be output from multiple [optional libraries](Build-Optional) in Cabana.
 
 ## HDF5
 
@@ -76,4 +76,4 @@ Cajita::Experimental::SiloParticleOutput::writeTimeStep()
         "particles", *global_grid, step, time, positions, ids, matrix, vec );
 ```
 
-This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series
+This is part of the [Programming Guide](2-Programming-Guide) series
