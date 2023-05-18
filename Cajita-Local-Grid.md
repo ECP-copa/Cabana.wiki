@@ -20,4 +20,4 @@ The figure below highlights one local domain of a total system, where indexing i
     auto local_grid = Cajita::createLocalGrid( global_grid, halo_width );
 ```
 
-This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

@@ -23,4 +23,4 @@ The figure below highlights that the global grid defines indexing information (r
                                                  is_dim_periodic, partitioner );
 ```
 
-This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

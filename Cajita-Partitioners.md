@@ -22,4 +22,4 @@ The figure below shows an example partion into 8 MPI ranks:
     Cajita::ManualBlockPartitioner<3> manual_partitioner( input_ranks_per_dim );
 ```
 
-This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

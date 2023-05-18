@@ -30,4 +30,4 @@ Cajita provides an interface to the HYPRE library for structured solvers and pre
     solver->solve( *rhs, *lhs );
 ```
 
-This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

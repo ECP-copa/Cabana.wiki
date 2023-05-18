@@ -15,4 +15,4 @@ The Cajita Halo enables grid data uniquely owned by one rank to be shared with n
     auto scalar_halo = Cajita::createHalo( *scalar_grid_field, Cajita::FullHaloPattern() );
 ```
 
-This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

@@ -292,4 +292,4 @@ class AoSoA
   Cabana::AoSoA<member_types,memspace,vector_length> particle_list( num_particles );
 ```
 
-This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

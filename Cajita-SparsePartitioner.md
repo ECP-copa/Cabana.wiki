@@ -59,3 +59,5 @@ Usage: Store the partition information for sparse grids; Optimize partition on m
     std::array<std::vector<int>, 3> part = partitioner.getCurrentPartition();
     float imbalance_factor = partitioner.computeImbalanceFactor( cart_comm );
 ```
+
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

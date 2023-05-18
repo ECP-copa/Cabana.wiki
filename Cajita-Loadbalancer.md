@@ -69,3 +69,5 @@ Look for `CabanaMD_ENABLE_LB` to find the optional load balancer calls.
 The main changes in the mini apps from the framework shown above, are logistical or for clarity.
 In ExaMPM the update of the dependents of the global grid is done in the `ProblemManager` class via `updateMesh`, since it contains most of those.
 Hence, the main loop is still clear to read and not cluttered with a lot of detailed reallocations or recreations of classes.
+
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

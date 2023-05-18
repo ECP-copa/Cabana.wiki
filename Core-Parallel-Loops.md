@@ -149,4 +149,4 @@ Cabana::neighbor_parallel_reduce( policy, neighbor_reduce_kernel, verlet_list,
 
 Example: [Neighbor Parallel Reduce Unit Test](https://github.com/ECP-copa/Cabana/blob/master/core/unit_test/tstNeighborList.hpp)
 
-This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

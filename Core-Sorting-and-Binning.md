@@ -30,4 +30,4 @@ auto bin_data = Cabana::binByKey( keys, num_bin );
 Cabana::permute( bin_data, aosoa );
 ```
 
-This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

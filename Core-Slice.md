@@ -310,4 +310,4 @@ Usage: To access the particle data stored in an AoSoA. Most notably the class `S
 
 NOTE: This aims to document the user's view of `Slice` as returned by the AoSoA accessor `slice()`, rather then the implementation details of it under the covers.
 
-This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

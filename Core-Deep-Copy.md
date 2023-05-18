@@ -43,4 +43,4 @@ Example: [Deep Copy Unit Test](https://github.com/ECP-copa/Cabana/blob/master/co
   Cabana::deep_copy( dst_aosoa, src_aosoa );
 ```
 
-This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

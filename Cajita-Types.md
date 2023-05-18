@@ -17,4 +17,4 @@ Header File: [Cajita_Types.hpp](https://github.com/ECP-copa/Cabana/blob/master/c
 ## Examples
 - [Types Example](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/01_types/types_example.cpp)
 
-This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

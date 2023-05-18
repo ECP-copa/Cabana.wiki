@@ -25,4 +25,4 @@ The figure below highlights that the global mesh holds information for the total
         global_low_corner, global_high_corner, global_num_cell );
 ```
 
-This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

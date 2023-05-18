@@ -15,4 +15,4 @@ Cajita::IndexSpace<2> is2( { 4, 3 }, { 8, 9 } );
 Cajita::IndexSpace<3> is3( { 5, 4, 8 } );
 ```
 
-This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/Programming-Guide) series
+This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series
