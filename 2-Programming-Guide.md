@@ -14,6 +14,7 @@ Some relevant similarities and differences between Cabana and Kokkos are noted [
   * [SoA](https://github.com/ECP-copa/Cabana/wiki/Core-SoA)
   * [AoSoA](https://github.com/ECP-copa/Cabana/wiki/Core-AoSoA)
   * [Slice](https://github.com/ECP-copa/Cabana/wiki/Core-Slice)
+  * [ParticleList](https://github.com/ECP-copa/Cabana/wiki/Core-ParticleList)
 
 * Particle algorithms:
   * [Deep Copy](https://github.com/ECP-copa/Cabana/wiki/Core-Deep-Copy)
