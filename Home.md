@@ -16,6 +16,10 @@ The Cabana programming guide covers core library concepts and directed examples 
 
 Up-to-date builds of Doxygen for the Cabana master branch.
 
+## [Video tutorial](https://www.youtube.com/watch?v=VAS7JdprQqE&list=PLF590mYJUDzLEalO05fJHX99cbbUOd-1e)
+
+Cabana tutorial from the 2021 ECP Annual Meeting.
+
 ## [Benchmarks](https://github.com/ECP-copa/Cabana/wiki/3-Benchmarks)
 
 The goal of benchmarks is to ensure high performance of the library infrastructure.

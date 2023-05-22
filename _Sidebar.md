@@ -6,6 +6,8 @@
 
 ## [Doxygen](https://ecp-copa.github.io/Cabana/doxygen/index.html)
 
+## [Video tutorial](https://www.youtube.com/watch?v=VAS7JdprQqE&list=PLF590mYJUDzLEalO05fJHX99cbbUOd-1e)
+
 ## [Benchmarks](https://github.com/ECP-copa/Cabana/wiki/3-Benchmarks)
 
 ## [Proxy apps](https://github.com/ECP-copa/Cabana/wiki/4-Proxy-Apps)
