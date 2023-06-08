@@ -44,7 +44,7 @@ The core library and Cajita (particle-grid capabilities) are both enabled by def
     cmake \
       -D CMAKE_BUILD_TYPE="Debug" \
       -D CMAKE_PREFIX_PATH=$KOKKOS_INSTALL_DIR \
-      -D CMAKE_INSTALL_PREFIX=$CABANA_INSTALL_DIR \
+      -D CMAKE_INSTALL_PREFIX="$CABANA_INSTALL_DIR" \
       -D Cabana_REQUIRE_OPENMP=ON \
       -D Cabana_ENABLE_EXAMPLES=ON \
       -D Cabana_ENABLE_TESTING=ON \
@@ -56,7 +56,7 @@ The core library and Cajita (particle-grid capabilities) are both enabled by def
 
 To build an optimized version of Cabana change `CMAKE_BUILD_TYPE` from `Debug` to `Release`.
 
-#### Specifying Additional Compiler Options
+### Specifying Additional Compiler Options
 
 If you want to set additional compiler options (such as asking the compiler to do platform specific optimizations, or have it return optimization reports), as with normal `cmake` applications, you can use the variable `CMAKE_CXX_FLAGS`. An example of this may looks like adding:
 
