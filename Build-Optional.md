@@ -51,3 +51,8 @@ HDF5 provides particle output in Cabana.
 HDF5 is available on many systems. If needed, instructions for building HDF5 are available: https://github.com/HDFGroup/hdf5/blob/develop/release_docs/INSTALL
 
 In order to build Cabana with HDF5 `-D Cabana_REQUIRE_HDF5=ON` must be added to the CMake configuration. 
+
+## GTest
+GoogleTest provides unit test infrastructure in Cabana.
+
+GoogleTest is available on many systems. If needed, instructions for building GoogleTest are available: https://github.com/google/googletest
