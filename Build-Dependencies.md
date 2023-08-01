@@ -9,7 +9,7 @@ Cabana has a minimal number of required dependencies:
 
 Please note that you should compile both Kokkos and Cabana with the same compiler (both family and version), as the Cabana build system inherits compile flags from Kokkos.
 
-Cabana uses `Cabana_ENABLE_*` CMake variables for sub-packages and general options (e.g. `Cabana_ENABLE_TESTS`). Using `Cabana_REQUIRE_*` CMake variables will cause the configuration to fail if a given Kokkos backend was not enabled (e.g. `Cabana_REQUIRE_SERIAL`). Cabana builds with all enabled Kokkos backends.
+Using `Cabana_REQUIRE_*` CMake variables will cause the configuration to fail if a given Kokkos backend was not enabled (e.g. `Cabana_REQUIRE_SERIAL`). Cabana builds with all enabled Kokkos backends.
 
 ### Kokkos supported versions
 
@@ -28,20 +28,21 @@ Moving forward, support is planned for 2 Kokkos releases per version
 
 ## Optional dependencies
 
-|Dependency | Version | Required | Details| Available since |
-|---------- | ------- |--------  |------- | ------- |
-|MPI        | GPU Aware if CUDA/HIP/SYCL Enabled | No     | Message Passing Interface | 0.1
-|[ArborX](https://github.com/arborx/arborx)     | master  | No       | (Experimental) Performance portable geometric search | 0.3
-|[heFFTe](https://bitbucket.org/icl/heffte/)     | 2.1.0   | No       | (Experimental) Performance portable fast Fourier transforms | 0.4
-|[hypre](https://github.com/hypre-space/hypre)      | 2.22.1  | No       | Preconditioners and solvers | 0.4
-|[HDF5](https://github.com/HDFGroup/hdf5)   | develop | No       | Particle I/O | master
-|[Silo](https://github.com/LLNL/Silo)       | main    | No       | (Experimental) Particle I/O | 0.5
-|[ALL](https://gitlab.jsc.fz-juelich.de/SLMS/loadbalancing)        | master  | No       | (Experimental) Load balancing | 0.5
-|CUDA       | 9+      | No       | Programming model for NVIDIA GPUs | 0.1
-|HIP        | 3.5+    | No       | Programming model for AMD GPUs | 0.4
-|SYCL       | nightly | No       | Programming model for Intel GPUs | 0.4
-|[GoogleTest](https://github.com/google/googletest) | 1.10+   | No       | Unit test framework | 0.1
-
+Cabana uses `Cabana_ENABLE_*` CMake variables to enable/disable general options (e.g. `Cabana_ENABLE_EXAMPLES` and `Cabana_ENABLE_PERFORMANCE_TESTING`). 
 Cabana automatically builds with optional third-party libraries if found. Using `Cabana_REQUIRE_*` CMake variables will cause the configuration to fail if the library is not found (e.g. `Cabana_REQUIRE_MPI`). Note these options always use upper case.
 
 The HDF5 library is an exception because of the `C` interface requirements. `Cabana_REQUIRE_HDF5=ON` is necessary to use HDF5 output with Cabana; this will be changed in a future release to build automatically if found to match all other optional dependencies.
+
+|Dependency | Version | Required | CMake Variable | Details| Available since |
+|---------- | ------- |--------  |------- | ------- | ------- |
+|MPI        | GPU Aware if CUDA/HIP/SYCL Enabled | No     | Cabana_REQUIRE_MPI | Message Passing Interface | 0.1
+|[ArborX](https://github.com/arborx/arborx)     | master  | No       | Cabana_REQUIRE_ARBORX | (Experimental) Performance portable geometric search | 0.3
+|[heFFTe](https://bitbucket.org/icl/heffte/)     | 2.1.0   | No       | Cabana_REQUIRE_HEFFTE | (Experimental) Performance portable fast Fourier transforms | 0.4
+|[hypre](https://github.com/hypre-space/hypre)      | 2.22.1  | No       | Cabana_REQUIRE_HYPRE  | Preconditioners and solvers | 0.4
+|[HDF5](https://github.com/HDFGroup/hdf5)   | develop | No       | Cabana_REQUIRE_HDF5 | Particle I/O | master
+|[Silo](https://github.com/LLNL/Silo)       | main    | No       | Cabana_REQUIRE_SILO | (Experimental) Particle I/O | 0.5
+|[ALL](https://gitlab.jsc.fz-juelich.de/SLMS/loadbalancing)        | master  | No       | Cabana_REQUIRE_ALL | (Experimental) Load balancing | 0.5
+|CUDA       | 9+      | No       | Cabana_REQUIRE_CUDA | Programming model for NVIDIA GPUs | 0.1
+|HIP        | 3.5+    | No       | Cabana_REQUIRE_HIP | Programming model for AMD GPUs | 0.4
+|SYCL       | nightly | No       | Cabana_REQUIRE_SYCL | Programming model for Intel GPUs | 0.4
+|[GoogleTest](https://github.com/google/googletest) | 1.10+   | No       | Cabana_ENABLE_TESTING | Unit test framework | 0.1
