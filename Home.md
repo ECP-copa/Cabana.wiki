@@ -24,6 +24,6 @@ Cabana tutorial from the 2021 ECP Annual Meeting.
 
 Performance measurements across Cabana functionality.
 
-## [Proxy apps](https://github.com/ECP-copa/Cabana/wiki/4-Proxy-Apps)
+## [Applications and proxy apps](https://github.com/ECP-copa/Cabana/wiki/4-Apps)
 
 Links and descriptions of the proxy applications using Cabana.

@@ -10,4 +10,4 @@
 
 ## [Benchmarks](https://github.com/ECP-copa/Cabana/wiki/3-Benchmarks)
 
-## [Proxy apps](https://github.com/ECP-copa/Cabana/wiki/4-Proxy-Apps)
+## [Applications and proxy apps](https://github.com/ECP-copa/Cabana/wiki/4-Apps)

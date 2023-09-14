@@ -1,4 +1,19 @@
-Multiple proxy applications have been created to exhibit, test, and explore with Cabana. These proxies integrate the features of Cabana shown in the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) into full simulations and include the following. Notable features of each are noted:
+# Applications using Cabana
+
+* [XGC](https://xgc.pppl.gov) (PPPL, CoPA)
+    - Plasma particle-in-cell
+* PicassoMPM (ORNL, CoPA)
+    - Material point method for additive manufacturing
+* [CabanaPD](https://github.com/ORNL/CabanaPD) (ORNL)
+    - Peridynamics for fracture mechanics
+* CabanaMPCD (Julich Supercomputing Center)
+    - Multi-Particle Collision Dynamics
+* [CabanaPF](https://github.com/ORNL/CabanaPF) (ORNL)
+    - Pseudospectral phase field
+
+# Cabana proxy applications
+
+Multiple proxy applications have also been created to exhibit, test, and explore with Cabana. These minimal apps integrate the features of Cabana shown in the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) into full simulations and include the following. Notable features of each are included:
 
 * [CabanaMD](https://github.com/ECP-copa/CabanaMD) - Classical molecular dynamics
     - Represents the LAMMPS production code
