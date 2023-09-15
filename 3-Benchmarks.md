@@ -4,6 +4,6 @@
 * [Sorting/binning performance](https://github.com/ECP-copa/Cabana/wiki/Benchmark-Sorting-performance)
 * [Particle communication performance](https://github.com/ECP-copa/Cabana/wiki/Benchmark-Communication-performance)
 
-## Particle-grid (Cajita) benchmarks
+## Grid benchmarks
 * Interpolation performance
 * Grid communication performance

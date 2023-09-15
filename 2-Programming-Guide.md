@@ -32,38 +32,38 @@ Some relevant similarities and differences between Cabana and Kokkos are noted [
 
 Note: these are likely best understood in this order.
 
-## Particle-grid (Cajita)
+## Grid
 
-Optional grid and particle-grid infrastructure is included in Cabana through the Cajita subpackage (formerly a separate library).
+Optional grid and particle-grid infrastructure is also included in Cabana. 
 
-Cajita provides logically rectilinear grids, algorithms and parallel iteration over those grids, and particle-grid algorithms.
+Originally a separate library called Cajita, the Cabana::Grid subpackage provides logically rectilinear grids, algorithms and parallel iteration over those grids, and particle-grid algorithms.
 
 * Uniform grid data structures
-  * [Types](https://github.com/ECP-copa/Cabana/wiki/Cajita-Types)
-  * [Global Mesh](https://github.com/ECP-copa/Cabana/wiki/Cajita-Global-Mesh)
-  * [Partitioners](https://github.com/ECP-copa/Cabana/wiki/Cajita-Partitioners)
-  * [Global Grid](https://github.com/ECP-copa/Cabana/wiki/Cajita-Global-Grid)
-  * [Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita-IndexSpace)
-  * [Local Grid](https://github.com/ECP-copa/Cabana/wiki/Cajita-Local-Grid)
-  * [Local Mesh](https://github.com/ECP-copa/Cabana/wiki/Cajita-Local-Mesh)
-  * [Array](https://github.com/ECP-copa/Cabana/wiki/Cajita-Array)
+  * [Types](https://github.com/ECP-copa/Cabana/wiki/Grid-Types)
+  * [Global Mesh](https://github.com/ECP-copa/Cabana/wiki/Grid-Global-Mesh)
+  * [Partitioners](https://github.com/ECP-copa/Cabana/wiki/Grid-Partitioners)
+  * [Global Grid](https://github.com/ECP-copa/Cabana/wiki/Grid-Global-Grid)
+  * [Index Space](https://github.com/ECP-copa/Cabana/wiki/Grid-IndexSpace)
+  * [Local Grid](https://github.com/ECP-copa/Cabana/wiki/Grid-Local-Grid)
+  * [Local Mesh](https://github.com/ECP-copa/Cabana/wiki/Grid-Local-Mesh)
+  * [Array](https://github.com/ECP-copa/Cabana/wiki/Grid-Array)
 
 * Grid algorithms
-  * [Grid Parallel](https://github.com/ECP-copa/Cabana/wiki/Cajita-Grid-Parallel)
-  * [FFT (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Cajita-FFT) through optional [heFFTe](https://github.com/ECP-copa/Cabana/wiki/Build-Optional#heffte) library
-  * [Structured solvers](https://github.com/ECP-copa/Cabana/wiki/Cajita-Structured-Solvers)
-  * [Structured solvers](https://github.com/ECP-copa/Cabana/wiki/Cajita-HYPRE) through optional [HYPRE](https://github.com/ECP-copa/Cabana/wiki/Build-Optional#hypre) library
+  * [Grid Parallel](https://github.com/ECP-copa/Cabana/wiki/Grid-Grid-Parallel)
+  * [FFT (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Grid-FFT) through optional [heFFTe](https://github.com/ECP-copa/Cabana/wiki/Build-Optional#heffte) library
+  * [Structured solvers](https://github.com/ECP-copa/Cabana/wiki/Grid-Structured-Solvers)
+  * [Structured solvers](https://github.com/ECP-copa/Cabana/wiki/Grid-HYPRE) through optional [HYPRE](https://github.com/ECP-copa/Cabana/wiki/Build-Optional#hypre) library
 
 * Grid MPI communication
-  * [Halo](https://github.com/ECP-copa/Cabana/wiki/Cajita-Halo)
-  * [Load balancing (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Cajita-Loadbalancer) through optional [ALL](https://github.com/ECP-copa/Cabana/wiki/Build-Optional#all) library
+  * [Halo](https://github.com/ECP-copa/Cabana/wiki/Grid-Halo)
+  * [Load balancing (Experimental)](https://github.com/ECP-copa/Cabana/wiki/Grid-Loadbalancer) through optional [ALL](https://github.com/ECP-copa/Cabana/wiki/Build-Optional#all) library
 
 * Particle-grid algorithms
-  * [Splines](https://github.com/ECP-copa/Cabana/wiki/Cajita-Spline)
-  * [Interpolation](https://github.com/ECP-copa/Cabana/wiki/Cajita-Interpolation)
+  * [Splines](https://github.com/ECP-copa/Cabana/wiki/Grid-Spline)
+  * [Interpolation](https://github.com/ECP-copa/Cabana/wiki/Grid-Interpolation)
 
-* [Grid I/O](https://github.com/ECP-copa/Cabana/wiki/Cajita-IO)
+* [Grid I/O](https://github.com/ECP-copa/Cabana/wiki/Grid-IO)
 
 * Sparse Grid (in progress)
-  * [Sparse Index Space](https://github.com/ECP-copa/Cabana/wiki/Cajita-SparseIndexSpace)
-  * [Sparse Partitioner](https://github.com/ECP-copa/Cabana/wiki/Cajita-SparsePartitioner)
+  * [Sparse Index Space](https://github.com/ECP-copa/Cabana/wiki/Grid-SparseIndexSpace)
+  * [Sparse Partitioner](https://github.com/ECP-copa/Cabana/wiki/Grid-SparsePartitioner)

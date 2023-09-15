@@ -1,13 +1,13 @@
 ## Overview 
 
-Grid data can be output from the BOV writer in Cajita.
+Grid data can be output from the BOV writer in Cabana_Grid.
 
 ### Implementation
-[Cajita_BovWriter.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_BovWriter.hpp)
+[Cabana_Grid_BovWriter.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_BovWriter.hpp)
 
 #### Interface
 ```C++
-    Cajita::Experimental::BovWriter::writeTimeStep()
+    Cabana::Grid::Experimental::BovWriter::writeTimeStep()
 ```
 
 #### Examples
@@ -15,9 +15,9 @@ Grid data can be output from the BOV writer in Cajita.
 
 ### Usage
 ```C++
-    auto array = Cajita::createArray<double, device_type>( "label", node_layout );
+    auto array = Cabana::Grid::createArray<double, device_type>( "label", node_layout );
 
-    Cajita::Experimental::BovWriter::writeTimeStep( step, time, *array );
+    Cabana::Grid::Experimental::BovWriter::writeTimeStep( step, time, *array );
 ```
 
 This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

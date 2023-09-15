@@ -1,11 +1,11 @@
 ## Overview
-All meshes in Cajita are logically rectilinear: each mesh cell is either cubic or rectangular. The global mesh defines the geometry of entire system prior to domain decomposition.
+All meshes in Cabana::Grid are logically rectilinear: each mesh cell is either cubic or rectangular. The global mesh defines the geometry of entire system prior to domain decomposition.
 
 The figure below highlights that the global mesh holds information for the total system domain:
 ![Global mesh](./images/global_mesh.png)
 
 ## Implementation
-[Cajita_GlobalMesh.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_GlobalMesh.hpp)
+[Cabana_Grid_GlobalMesh.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_GlobalMesh.hpp)
 
 ## Examples
 - [Global Mesh Example](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/02_global_mesh/global_mesh_example.cpp)
@@ -21,7 +21,7 @@ The figure below highlights that the global mesh holds information for the total
         global_low_corner[1] + cell_size * global_num_cell[1],
         global_low_corner[2] + cell_size * global_num_cell[2] };
 
-    auto global_mesh_num_cell = Cajita::createUniformGlobalMesh(
+    auto global_mesh_num_cell = Cabana::Grid::createUniformGlobalMesh(
         global_low_corner, global_high_corner, global_num_cell );
 ```
 

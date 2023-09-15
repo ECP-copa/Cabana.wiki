@@ -1,20 +1,19 @@
 ## Overview
-Cajita provides a conjugate gradient structured solver for use with grid field data.
+Cabana::Grid provides a conjugate gradient structured solver for use with grid field data.
 
 ## Implementation
-[Cajita_ReferenceStructuredSolver.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_ReferenceStructuredSolver.hpp)
+[Cabana_Grid_ReferenceStructuredSolver.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_ReferenceStructuredSolver.hpp)
 
 ## Examples
 - [Structured Solver Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstHypreStructuredSolver3d.hpp) (used to verify HYPRE solutions)
 
 ## Usage
 ```C++
-    auto vector_layout = createArrayLayout( local_mesh, 1, Cell() );
-    auto lhs = createArray<double, MemorySpace>( "lhs", vector_layout );
-    auto rhs = createArray<double, MemorySpace>( "rhs", vector_layout );
+    auto vector_layout = Cabana::Grid::createArrayLayout( local_mesh, 1, Cell() );
+    auto lhs = Cabana::Grid::createArray<double, MemorySpace>( "lhs", vector_layout );
+    auto rhs = Cabana::Grid::createArray<double, MemorySpace>( "rhs", vector_layout );
 
-    auto solver =
-        createReferenceConjugateGradient<double, memory_space>( *vector_layout );
+    auto solver = Cabana::Grid::createReferenceConjugateGradient<double, memory_space>( *vector_layout );
     solver->setMatrixStencil( stencil );
     solver->setMatrixValues( *matrix_entries );
     solver->setPreconditionerStencil( diag_stencil );

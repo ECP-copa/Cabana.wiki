@@ -1,11 +1,11 @@
 ## Overview
-Cajita holds types for the various features of rectilinear meshes.
+Cabana::Grid holds types for the various features of rectilinear meshes.
 
 Geometric entity types are shown in the figure below:
 ![Entity types](./images/mesh_types.png)
 
 ## Implementation
-Header File: [Cajita_Types.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_Types.hpp)
+Header File: [Cabana_Grid_Types.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_Types.hpp)
 
 ## Types
 - Spatial dimension index: `Dim`

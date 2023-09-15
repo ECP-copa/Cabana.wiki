@@ -2,7 +2,7 @@
 
 A `ParticleList` wraps the particle `AoSoA`, enables easier particle property management through type tagging, and facilitates a thread-level particle interface. Rather than extracting a single property for all particles as a `slice` does, the `get()` interface for a `ParticleList` returns all properties for a single particle.
 
-Note that a thin `Cajita` wrapper exists for the `ParticleList` to interact with the grid.
+Note that a thin wrapper exists in the grid subpackage for the `ParticleList` to interact with the grid.
 
 ## Implementation
 [Cabana_ParticleList.hpp](https://github.com/ECP-copa/Cabana/blob/master/core/src/Cabana_ParticleList.hpp)

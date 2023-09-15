@@ -1,14 +1,16 @@
 ## Overview
-`SparsePartitioner` is used to partition sparse grids during the simulation steps. One can optimize the grid partition (unit: tile) on multiple MPI ranks, to makes the workload distributed on multiple MPI ranks in a relatively balanced manner.
+The Cabana::Grid SparsePartitioner is used to partition sparse grids during the simulation steps. One can optimize the grid partition (unit: tile) on multiple MPI ranks, to makes the workload distributed on multiple MPI ranks in a relatively balanced manner.
 
 ## Implementation
 
-Header File: [Cajita_SparsePartitioner.hpp]
+Header File: [Cabana_Grid_SparsePartitioner.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_SparsePartitioner.hpp)
 Usage: Store the partition information for sparse grids; Optimize partition on multiple MPI ranks according to current tile distribution.
 
 ## Example
 - Initialize sparse partitioner
 ```C++
+    using namespace Cabana::Grid;
+
     // define the domain size
     constexpr int size_tile_per_dim = 32;
     constexpr int cell_per_tile_dim = 4;

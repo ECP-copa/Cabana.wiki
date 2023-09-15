@@ -1,20 +1,20 @@
 ## Overview
-Cajita provides an interface to the HYPRE library for structured solvers and preconditioners.
+Cabana::Grid provides an interface to the HYPRE library for structured solvers and preconditioners.
 
 ## Implementation
-[Cajita_HypreStructuredSolver.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_HypreStructuredSolver.hpp)
+[Cabana_Grid_HypreStructuredSolver.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_HypreStructuredSolver.hpp)
 
 ## Examples
 - [Structured Solver Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstHypreStructuredSolver3d.hpp)
 
 ## Usage
 ```C++
-    auto vector_layout = createArrayLayout( local_mesh, 1, Cell() );
-    auto lhs = createArray<double, MemorySpace>( "lhs", vector_layout );
-    auto rhs = createArray<double, MemorySpace>( "rhs", vector_layout );
+    auto vector_layout = Cabana::Grid::createArrayLayout( local_mesh, 1, Cell() );
+    auto lhs = Cabana::Grid::createArray<double, MemorySpace>( "lhs", vector_layout );
+    auto rhs = Cabana::Grid::createArray<double, MemorySpace>( "rhs", vector_layout );
 
     std::string solver_type = "GMRES";
-    auto solver = createHypreStructuredSolver<double, memory_space>(
+    auto solver = Cabana::Grid::createHypreStructuredSolver<double, memory_space>(
         solver_type, *vector_layout );
     solver->setMatrixStencil( stencil );
     solver->setMatrixValues( *matrix_entries );
@@ -22,7 +22,7 @@ Cajita provides an interface to the HYPRE library for structured solvers and pre
     solver->setPrintLevel( 1 );
 
     std::string precond_type = "Diagonal";
-    auto preconditioner = createHypreStructuredSolver<double, memory_space>(
+    auto preconditioner = Cabana::Grid::createHypreStructuredSolver<double, memory_space>(
         precond_type, *vector_layout, true );
     solver->setPreconditioner( preconditioner );
 

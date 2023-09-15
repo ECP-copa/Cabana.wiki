@@ -5,7 +5,7 @@ The figure below highlights that the global grid defines indexing information (r
 ![Global grid](./images/global_grid.png)
 
 ## Implementation
-[Cajita_GlobalGrid.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_GlobalGrid.hpp)
+[Cabana_Grid_GlobalGrid.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_GlobalGrid.hpp)
 
 ## Examples
 - [Global Grid Example](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/04_global_grid/global_grid_example.cpp)
@@ -13,14 +13,14 @@ The figure below highlights that the global grid defines indexing information (r
 
 ## Usage
 ```C++
-    auto global_mesh = Cajita::createUniformGlobalMesh(
+    auto global_mesh = Cabana::Grid::createUniformGlobalMesh(
         global_low_corner, global_high_corner, global_num_cell );
 
     std::array<bool, 2> is_dim_periodic = { true, true };
-    Cajita::DimBlockPartitioner<2> partitioner;
+    Cabana::Grid::DimBlockPartitioner<2> partitioner;
 
-    auto global_grid = Cajita::createGlobalGrid( MPI_COMM_WORLD, global_mesh,
-                                                 is_dim_periodic, partitioner );
+    auto global_grid = Cabana::Grid::createGlobalGrid( MPI_COMM_WORLD, global_mesh,
+                                                       is_dim_periodic, partitioner );
 ```
 
 This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

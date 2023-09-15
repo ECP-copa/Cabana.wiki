@@ -16,7 +16,7 @@ These shared or boundary index spaces can similarly be created with `Ghost` inde
 ![Ghost shared/boundary index space](./images/local_grid_index_space_shared_ghost.png)
 
 ## Implementation
-[Cajita_LocalGrid.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cajita_LocalGrid.hpp)
+[Cabana_Grid_LocalGrid.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_LocalGrid.hpp)
 
 ## Examples
 - [Local Grid Example](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/06_local_grid/local_grid_example.cpp)
@@ -24,11 +24,11 @@ These shared or boundary index spaces can similarly be created with `Ghost` inde
 
 ## Usage
 ```C++
-    auto global_grid = Cajita::createGlobalGrid( MPI_COMM_WORLD, global_mesh,
-                                                 is_dim_periodic, partitioner );
+    auto global_grid = Cabana::Grid::createGlobalGrid( MPI_COMM_WORLD, global_mesh,
+                                                       is_dim_periodic, partitioner );
 
     int halo_width = 2;
-    auto local_grid = Cajita::createLocalGrid( global_grid, halo_width );
+    auto local_grid = Cabana::Grid::createLocalGrid( global_grid, halo_width );
 ```
 
 This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

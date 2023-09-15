@@ -4,7 +4,7 @@ To disable this behavior (e.g. if a system includes an optional library which is
 
 ## MPI
 
-To require building Cabana with MPI add `-D Cabana_REQUIRE_MPI=ON`. If MPI is already in the system paths it is not necessary to manually add it to the `CMAKE_PREFIX_PATH`. Note that the Cajita subpackage requires MPI.
+To require building Cabana with MPI add `-D Cabana_REQUIRE_MPI=ON`. If MPI is already in the system paths it is not necessary to manually add it to the `CMAKE_PREFIX_PATH`. Note that the Grid subpackage requires MPI.
 
 CMake can be used to specify alternative MPI settings. If you have built Cabana with CUDA support, you must also have a GPU-aware MPI implementation as Cabana directly uses this capability for efficient communication. See your MPI implementation for details on how to enable this. If GPU support is not enabled in Cabana then a GPU-aware MPI implementation is not needed.
 

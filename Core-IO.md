@@ -48,7 +48,6 @@ Particle data can be output from multiple [optional libraries](Build-Optional) i
 #### Interface
 ```C++
 Cabana::Experimental::SiloParticleOutput::writeTimeStep()
-Cajita::Experimental::SiloParticleOutput::writeTimeStep()
 ```
 
 #### Examples
@@ -71,9 +70,6 @@ Cajita::Experimental::SiloParticleOutput::writeTimeStep()
     Cabana::Experimental::SiloParticleOutput::writeTimeStep( 
         "particles", MPI_COMM_WORLD, num_group, time_step_index, time, 
         positions, ids, matrix, vec );
-
-    Cajita::Experimental::SiloParticleOutput::writeTimeStep(
-        "particles", *global_grid, step, time, positions, ids, matrix, vec );
 ```
 
 This is part of the [Programming Guide](2-Programming-Guide) series
