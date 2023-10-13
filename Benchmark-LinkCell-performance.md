@@ -1,4 +1,6 @@
-The plot below shows performance of the `LinkedCell` on ORNL's Frontier supercomputer. Both CPU and GPU performance are compared as a function of total particle count (with a single MPI rank).
+The plot below shows performance of the `LinkedCellList` on the ORNL Frontier supercomputer. Both CPU and GPU performance are compared as a function of total particle count (with a single MPI rank).
+
+`Create` refers to creation of the permutation vector for spatially binning the particles (construction of the `LinkedCellList`). `Sort` refers to spatially binning the particles. Each line represents a binning a single property or all particle properties.
 
 ## Frontier
 <img src="./images/LinkedCellPerformance_frontier.png" width="1400">
