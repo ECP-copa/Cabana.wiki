@@ -1,8 +1,11 @@
-The plot below shows performance of sorting and binning of particle `AoSoA` data on the ORNL Summit supercomputer. Both CPU and GPU performance are compared as a function of total particle count (with a single MPI rank).
+The plots below show performance of sorting (top) and binning (bottom) of particle `AoSoA` data on the ORNL Frontier supercomputer. Both CPU and GPU performance are compared as a function of total particle count (with a single MPI rank).
 
-Creation building the permutation vector, while permuting refers to actually sorting (or binning) the particles. Each line represents a single hardware and binning density (if binning).
+## Frontier
+### Sorting
+<img src="./images/BinSortPerformance_output_n_1_sort.png" width="1400">
 
-![Sorting/binning performance](./images/benchmark_sort.png)
+### Binning
+<img src="./images/BinSortPerformance_output_n_1_bin.png" width="1400">
 
 ## Implementation
 Default parameters with the commandline "large" setting were used for these results.
