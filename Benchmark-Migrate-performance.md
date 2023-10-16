@@ -5,13 +5,13 @@ The plots below show performance of particle communication on the ORNL Frontier 
 
 ## Frontier
 ### Device-Device
-<img src="./images/CommPerformance_device_device_create_migrate.png" width="1400">
+<img src="./images/CommPerformance_device_device_create_migrate.png" width="800">
 
 ### Device-Host
-<img src="./images/CommPerformance_device_host_create_migrate.png" width="1400">
+<img src="./images/CommPerformance_device_host_create_migrate.png" width="800">
 
 ### Host-Host
-<img src="./images/CommPerformance_host_host_create_migrate.png" width="1400">
+<img src="./images/CommPerformance_host_host_create_migrate.png" width="800">
 
 ## Implementation
 Default parameters with the commandline "large" setting were used for these results.

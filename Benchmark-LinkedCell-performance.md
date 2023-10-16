@@ -3,7 +3,7 @@ The plot below shows performance of the `LinkedCellList` on the ORNL Frontier su
 `Create` refers to creation of the permutation vector for spatially binning the particles (construction of the `LinkedCellList`). `Sort` refers to spatially binning the particles. Each line represents a binning a single property or all particle properties.
 
 ## Frontier
-<img src="./images/LinkedCellPerformance_frontier.png" width="1400">
+<img src="./images/LinkedCellPerformance_frontier.png" width="800">
 
 ## Implementation
 Default parameters with the commandline "large" setting were used for these results.

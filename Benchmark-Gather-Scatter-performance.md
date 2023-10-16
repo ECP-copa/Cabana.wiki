@@ -5,16 +5,16 @@ The plots below show performance of particle (gather and scatter) communication 
 
 ## Frontier 
 ### Device-Device
-<img src="./images/CommPerformance_device_device_create_gather.png" width="1400">
-<img src="./images/CommPerformance_device_device_create_scatter.png" width="1400">
+<img src="./images/CommPerformance_device_device_create_gather.png" width="800">
+<img src="./images/CommPerformance_device_device_create_scatter.png" width="800">
 
 ### Device-Host
-<img src="./images/CommPerformance_device_host_create_gather.png" width="1400">
-<img src="./images/CommPerformance_device_host_create_scatter.png" width="1400">
+<img src="./images/CommPerformance_device_host_create_gather.png" width="800">
+<img src="./images/CommPerformance_device_host_create_scatter.png" width="800">
 
 ### Host-Host
-<img src="./images/CommPerformance_host_host_create_gather.png" width="1400">
-<img src="./images/CommPerformance_host_host_create_scatter.png" width="1400">
+<img src="./images/CommPerformance_host_host_create_gather.png" width="800">
+<img src="./images/CommPerformance_host_host_create_scatter.png" width="800">
 
 ## Implementation
 Default parameters with the commandline "large" setting were used for these results.

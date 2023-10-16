@@ -4,10 +4,10 @@ The plots below show performance of sorting (top) and binning (bottom) of partic
 
 ## Frontier
 ### Sorting
-<img src="./images/BinSortPerformance_output_n_1_sort.png" width="1400">
+<img src="./images/BinSortPerformance_output_n_1_sort.png" width="800">
 
 ### Binning
-<img src="./images/BinSortPerformance_output_n_1_bin.png" width="1400">
+<img src="./images/BinSortPerformance_output_n_1_bin.png" width="800">
 
 ## Implementation
 Default parameters with the commandline "large" setting were used for these results.
