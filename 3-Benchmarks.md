@@ -3,7 +3,8 @@
 * [Neighbor list performance](https://github.com/ECP-copa/Cabana/wiki/Benchmark-Neighbor-performance)
 * [Sorting/binning performance](https://github.com/ECP-copa/Cabana/wiki/Benchmark-Sorting-performance)
 * [LinkCellList performance](https://github.com/ECP-copa/Cabana/wiki/Benchmark-LinkCell-performance)
-* [Particle communication performance](https://github.com/ECP-copa/Cabana/wiki/Benchmark-Communication-performance)
+* [Particle migration performance](https://github.com/ECP-copa/Cabana/wiki/Benchmark-Communication-performance-migration)
+* [Particle gather/scatter performance](https://github.com/ECP-copa/Cabana/wiki/Benchmark-Communication-performance-gather-scatter)
 
 ## Grid benchmarks
 * Interpolation performance
