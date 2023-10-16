@@ -1,16 +1,16 @@
-The plots below show performance of particle (migrate) communication on the ORNL Frontier supercomputer. Both CPU and GPU performance are compared as a function of total particle count (with 8 MPI ranks). These are the only core library benchmarks intended to run with multiple MPI ranks.
+The plots below show performance of particle communication on the ORNL Frontier supercomputer. Both CPU and GPU performance are compared as a function of total particle count per rank (with 8 MPI ranks). These are the only core library benchmarks intended to run with multiple MPI ranks.
 
-“create” refers to construction of the “Distributor” object (building the communication steering vectors) and “migrate” refers to executing the communication (sending particles to new ranks). Each point represents a single hardware and fraction of particles communicated.
+`Create` refers to building the communication steering vectors (construction of the `Distributor`) and `migrate` refers to executing the communication (sending particles to new ranks). Each point represents a single fraction of particles communicated.
 
 
 ## Frontier
-### Device-Device (migrate)
+### Device-Device
 <img src="./images/CommPerformance_device_device_create_migrate.png" width="1400">
 
-### Device-Host (migrate)
+### Device-Host
 <img src="./images/CommPerformance_device_host_create_migrate.png" width="1400">
 
-### Host-Host (migrate)
+### Host-Host
 <img src="./images/CommPerformance_host_host_create_migrate.png" width="1400">
 
 ## Implementation
