@@ -6,10 +6,14 @@
     - Material point method for additive manufacturing
 * [CabanaPD](https://github.com/ORNL/CabanaPD) (ORNL)
     - Peridynamics for fracture mechanics
-* CabanaMPCD (Julich Supercomputing Center)
-    - Multi-Particle Collision Dynamics
+* CabanaMPCD (Jülich Supercomputing Center)
+    - Multi-particle collision dynamics
 * [CabanaPF](https://github.com/ORNL/CabanaPF) (ORNL)
     - Pseudospectral phase field
+* [Beatnik](https://github.com/CUP-ECS/beatnik) (University of New Mexico)
+    - Z-model interface solver
+* [PUMIPic](https://github.com/SCOREC/pumi-pic) (Rensselaer Polytechnic Institute)
+    - Particle-in-cell library
 
 # Cabana proxy applications
 
