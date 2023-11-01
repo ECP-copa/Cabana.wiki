@@ -7,5 +7,6 @@
 * [Particle gather/scatter performance](https://github.com/ECP-copa/Cabana/wiki/Benchmark-Gather-Scatter-performance)
 
 ## Grid benchmarks
-* Interpolation performance
-* Grid communication performance
+* [Grid gather/scatter performance](https://github.com/ECP-copa/Cabana/wiki/Benchmark-Grid-Gather-Scatter-performance)
+* [Particle-grid interpolation performance](https://github.com/ECP-copa/Cabana/wiki/Benchmark-Particle-Grid-Interpolation-performance)
+
