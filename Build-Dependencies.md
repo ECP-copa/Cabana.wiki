@@ -15,7 +15,8 @@ Using `Cabana_REQUIRE_*` CMake variables will cause the configuration to fail if
 
 |Cabana Version | Kokkos Versions |
 |-------------- | --------------- |
-|master         | 3.6+            |
+|master         | 3.7+            |
+|0.6            | 3.7+            |
 |0.5            | 3.4+            |
 |0.4            | 3.2+            |
 |0.3            | 3.1+            |
@@ -37,12 +38,12 @@ The HDF5 library is an exception because of the `C` interface requirements. `Cab
 |---------- | ------- |--------  |------- | ------- | ------- |
 |MPI        | GPU Aware if CUDA/HIP/SYCL Enabled | No     | Cabana_REQUIRE_MPI | Message Passing Interface | 0.1
 |[ArborX](https://github.com/arborx/arborx)     | master  | No       | Cabana_REQUIRE_ARBORX | (Experimental) Performance portable geometric search | 0.3
-|[heFFTe](https://bitbucket.org/icl/heffte/)     | 2.1.0   | No       | Cabana_REQUIRE_HEFFTE | (Experimental) Performance portable fast Fourier transforms | 0.4
+|[heFFTe](https://bitbucket.org/icl/heffte/)     | 2.3.0   | No       | Cabana_REQUIRE_HEFFTE | (Experimental) Performance portable fast Fourier transforms | 0.4
 |[hypre](https://github.com/hypre-space/hypre)      | 2.22.1  | No       | Cabana_REQUIRE_HYPRE  | Preconditioners and solvers | 0.4
-|[HDF5](https://github.com/HDFGroup/hdf5)   | develop | No       | Cabana_REQUIRE_HDF5 | Particle I/O | master
+|[HDF5](https://github.com/HDFGroup/hdf5)   | develop | No       | Cabana_REQUIRE_HDF5 | Particle I/O | 0.6
 |[Silo](https://github.com/LLNL/Silo)       | main    | No       | Cabana_REQUIRE_SILO | (Experimental) Particle I/O | 0.5
 |[ALL](https://gitlab.jsc.fz-juelich.de/SLMS/loadbalancing)        | master  | No       | Cabana_REQUIRE_ALL | (Experimental) Load balancing | 0.5
-|CUDA       | 9+      | No       | Cabana_REQUIRE_CUDA | Programming model for NVIDIA GPUs | 0.1
-|HIP        | 3.5+    | No       | Cabana_REQUIRE_HIP | Programming model for AMD GPUs | 0.4
-|SYCL       | nightly | No       | Cabana_REQUIRE_SYCL | Programming model for Intel GPUs | 0.4
+|CUDA       | [Kokkos min versions](https://kokkos.github.io/kokkos-core-wiki/requirements.html) | No       | Cabana_REQUIRE_CUDA | Programming model for NVIDIA GPUs | 0.1
+|HIP        | [Kokkos min versions](https://kokkos.github.io/kokkos-core-wiki/requirements.html)    | No       | Cabana_REQUIRE_HIP | Programming model for AMD GPUs | 0.3
+|SYCL       | [Kokkos min versions](https://kokkos.github.io/kokkos-core-wiki/requirements.html) | No       | Cabana_REQUIRE_SYCL | Programming model for Intel GPUs | 0.4
 |[GoogleTest](https://github.com/google/googletest) | 1.10+   | No       | Cabana_ENABLE_TESTING | Unit test framework | 0.1
