@@ -38,7 +38,7 @@ The HDF5 library is an exception because of the `C` interface requirements. `Cab
 |---------- | ------- |--------  |------- | ------- | ------- |
 |MPI        | GPU Aware if CUDA/HIP/SYCL Enabled | No     | Cabana_REQUIRE_MPI | Message Passing Interface | 0.1
 |[ArborX](https://github.com/arborx/arborx)     | master  | No       | Cabana_REQUIRE_ARBORX | (Experimental) Performance portable geometric search | 0.3
-|[heFFTe](https://bitbucket.org/icl/heffte/)     | 2.3.0   | No       | Cabana_REQUIRE_HEFFTE | (Experimental) Performance portable fast Fourier transforms | 0.4
+|[heFFTe](https://github.com/icl-utk-edu/heffte)     | 2.3.0   | No       | Cabana_REQUIRE_HEFFTE | (Experimental) Performance portable fast Fourier transforms | 0.4
 |[hypre](https://github.com/hypre-space/hypre)      | 2.22.1  | No       | Cabana_REQUIRE_HYPRE  | Preconditioners and solvers | 0.4
 |[HDF5](https://github.com/HDFGroup/hdf5)   | develop | No       | Cabana_REQUIRE_HDF5 | Particle I/O | 0.6
 |[Silo](https://github.com/LLNL/Silo)       | main    | No       | Cabana_REQUIRE_SILO | (Experimental) Particle I/O | 0.5
