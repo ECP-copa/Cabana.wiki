@@ -15,7 +15,7 @@ Using `Cabana_REQUIRE_*` CMake variables will cause the configuration to fail if
 
 |Cabana Version | Kokkos Versions |
 |-------------- | --------------- |
-|master         | 3.7+            |
+|master         | 4.1+            |
 |0.6            | 3.7+            |
 |0.5            | 3.4+            |
 |0.4            | 3.2+            |
