@@ -9,7 +9,7 @@ Cabana has a minimal number of required dependencies:
 
 Please note that you should compile both Kokkos and Cabana with the same compiler (both family and version), as the Cabana build system inherits compile flags from Kokkos.
 
-Using `Cabana_REQUIRE_*` CMake variables will cause the configuration to fail if a given Kokkos backend was not enabled (e.g. `Cabana_REQUIRE_SERIAL`). Cabana builds with all enabled Kokkos backends.
+Using `Cabana_REQUIRE_*` CMake variables will cause the configuration to fail if a given Kokkos backend was not enabled (e.g. `Cabana_REQUIRE_SERIAL`), but notably does not disable a backend if turned off. Cabana builds with all enabled Kokkos backends.
 
 ### Kokkos supported versions
 
@@ -30,7 +30,7 @@ Moving forward, support is planned for 2 Kokkos releases per version
 ## Optional dependencies
 
 Cabana uses `Cabana_ENABLE_*` CMake variables to enable/disable general options (e.g. `Cabana_ENABLE_EXAMPLES` and `Cabana_ENABLE_PERFORMANCE_TESTING`). 
-Cabana automatically builds with optional third-party libraries if found. Using `Cabana_REQUIRE_*` CMake variables will cause the configuration to fail if the library is not found (e.g. `Cabana_REQUIRE_MPI`). Note these options always use upper case.
+Cabana automatically builds with optional third-party libraries if found. Using `Cabana_REQUIRE_*` CMake variables will cause the configuration to fail if the library is not found (e.g. `Cabana_REQUIRE_MPI`), but notably does not disable the dependency if turned off. Instead `CMAKE_DISABLE_FIND_PACKAGE_*=ON` can be used to ignore available options. Note these options always use upper case.
 
 The HDF5 library is an exception because of the `C` interface requirements. `Cabana_REQUIRE_HDF5=ON` is necessary to use HDF5 output with Cabana; this will be changed in a future release to build automatically if found to match all other optional dependencies.
 
