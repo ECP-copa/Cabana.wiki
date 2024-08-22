@@ -49,7 +49,7 @@ The core library is always enabled, while the grid subpackage is enabled by defa
       -D Cabana_ENABLE_EXAMPLES=ON \
       -D Cabana_ENABLE_TESTING=ON \
       -D Cabana_ENABLE_PERFORMANCE_TESTING=OFF \
-      -D Cabana_ENABLE_CAJITA=ON \
+      -D Cabana_ENABLE_GRID=ON \
       .. ;
     make install
 ```
@@ -58,8 +58,8 @@ To build an optimized version of Cabana change `CMAKE_BUILD_TYPE` from `Debug` t
 
 ### Specifying Additional Compiler Options
 
-If you want to set additional compiler options (such as asking the compiler to do platform specific optimizations, or have it return optimization reports), as with normal `cmake` applications, you can use the variable `CMAKE_CXX_FLAGS`. An example of this may looks like adding:
+If you want to set additional compiler options (such as asking the compiler to do platform specific optimizations or generate detailed warnings), as with any `cmake` application, you can use the variable `CMAKE_CXX_FLAGS`. An example of this looks like:
 
 ```
-   -D CMAKE_CXX_FLAGS="-march=native" 
+   -D CMAKE_CXX_FLAGS="-Wall -Wextra -pedantic"
 ```
