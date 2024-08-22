@@ -40,6 +40,12 @@ Particle data can be output from multiple [optional libraries](Build-Optional) i
         ids.label(), time_read, ids_read );
 ```
 
+### Visualization
+Many programs can be used to directly read in the HDF5 or Silo output from Cabana, including Paraview and Visit. Many online tutorials show how to manipulate the input particle data.
+
+### Python postprocessing
+For details on how to visualize or postprocess this data with Python, see [h5py postprocessing](Core-IO-H5py)
+
 ## SILO
 
 ### Implementation
