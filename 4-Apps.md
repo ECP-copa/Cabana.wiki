@@ -8,6 +8,8 @@
     - Peridynamics for fracture mechanics
 * CabanaMPCD (Jülich Supercomputing Center)
     - Multi-particle collision dynamics
+* Finch (ORNL)
+    - Finite difference for additive manufacturing heat transfer
 * [CabanaPF](https://github.com/ORNL/CabanaPF) (ORNL)
     - Pseudospectral phase field
 * [Beatnik](https://github.com/CUP-ECS/beatnik) (University of New Mexico)
