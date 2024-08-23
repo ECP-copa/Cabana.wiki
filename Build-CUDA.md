@@ -17,8 +17,6 @@ With any existing Kokkos CUDA installation, you can skip to the [Cabana build](h
    module load cuda
 ```
 
-Cabana and Kokkos build with CUDA support using the Kokkos-provided `nvcc_wrapper` which behaves as a compiler wrapper in a similar manner to MPI compilers. The `nvcc_wrapper` is located in `kokkos/bin/nvcc_wrapper`. To indicate which host C++ compiler you would like it to wrap you need to set an environment variable, `NVCC_WRAPPER_DEFAULT_COMPILER`, to point to your desired compiler (e.g. `/usr/bin/g++`).
-
 Please ensure you replace the correct architecture flags below for your target platform. For NVIDIA GPU configuration to use the Kokkos CUDA backend, we need to know the architecture capability of the GPU. We can
 check this by using NVIDIA device query:
 
@@ -60,7 +58,6 @@ To build Kokkos manually:
     cd build
     cmake \
       -D CMAKE_BUILD_TYPE="Release" \
-      -D CMAKE_CXX_COMPILER=$KOKKOS_SRC_DIR/bin/nvcc_wrapper \
       -D CMAKE_INSTALL_PREFIX=$KOKKOS_INSTALL_DIR \
       -D Kokkos_ENABLE_SERIAL=ON \
       -D Kokkos_ENABLE_OPENMP=ON \
@@ -75,8 +72,8 @@ To build Kokkos manually:
 
 There are a few key features to this configuration:
 
-* Because we are doing a CUDA-enabled build we are using ``nvcc_wrapper`` to
-  compile Kokkos. If you are not using CUDA, or using a new enough version of Kokkos, you can simply use your host C++ compiler.
+* CUDA-enabled builds previously required explicitly using ``nvcc_wrapper`` to
+  compile Kokkos. You can now simply change the host C++ compiler if needed.
 * We have specified the NVIDIA GPU compute capability as an extra compiler
   flag.
 * We use lambda functions with Kokkos within Cabana for CUDA builds so we enable that option as well.
@@ -86,8 +83,6 @@ configuration depending on the architecture for which Kokkos and Cabana are
 being configured.
 
 ## Building Cabana
-
-Note that we also use the `nvcc_wrapper` to compile Cabana
 
 ```cmake
     # TODO: YOU, THE USER, SHOULD CHANGE THESE TO YOUR DESIRED PATHS
@@ -102,7 +97,6 @@ Note that we also use the `nvcc_wrapper` to compile Cabana
      -D CMAKE_BUILD_TYPE="Debug" \
      -D CMAKE_PREFIX_PATH=$KOKKOS_INSTALL_DIR \
      -D CMAKE_INSTALL_PREFIX=$CABANA_INSTALL_DIR \
-     -D CMAKE_CXX_COMPILER=$KOKKOS_SRC_DIR/bin/nvcc_wrapper \
      -D Cabana_REQUIRE_CUDA=ON \
      -D Cabana_ENABLE_TESTING=ON \
      -D Cabana_ENABLE_EXAMPLES=ON \
