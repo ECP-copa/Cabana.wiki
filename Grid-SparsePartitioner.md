@@ -3,7 +3,7 @@ The Cabana::Grid SparsePartitioner is used to partition sparse grids during the 
 
 ## Implementation
 
-Header File: [Cabana_Grid_SparsePartitioner.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_SparsePartitioner.hpp)
+Header File: [Cabana_Grid_SparsePartitioner.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_SparsePartitioner.hpp)
 Usage: Store the partition information for sparse grids; Optimize partition on multiple MPI ranks according to current tile distribution.
 
 ## Example

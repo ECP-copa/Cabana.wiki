@@ -2,10 +2,10 @@
 Cabana::Grid provides an interface to the HYPRE library for structured solvers and preconditioners.
 
 ## Implementation
-[Cabana_Grid_HypreStructuredSolver.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_HypreStructuredSolver.hpp)
+[Cabana_Grid_HypreStructuredSolver.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_HypreStructuredSolver.hpp)
 
 ## Examples
-- [Structured Solver Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstHypreStructuredSolver3d.hpp)
+- [Structured Solver Unit Test](https://github.com/ECP-copa/Cabana/blob/master/grid/unit_test/tstHypreStructuredSolver3d.hpp)
 
 ## Usage
 ```C++

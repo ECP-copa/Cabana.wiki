@@ -5,10 +5,10 @@ The figure below shows an example partion into 8 MPI ranks:
 ![Partitioner](./images/partitioner.png)
 
 ## Implementation
-- [Cabana_Grid_Partitioner.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_Partitioner.hpp)
+- [Cabana_Grid_Partitioner.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_Partitioner.hpp)
 
 ## Examples
-- [Partitioner Example](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/03_partitioner/partitioner_example.cpp)
+- [Partitioner Example](https://github.com/ECP-copa/Cabana/blob/master/example/grid_tutorial/03_partitioner/partitioner_example.cpp)
 
 ## Usage
 ```C++

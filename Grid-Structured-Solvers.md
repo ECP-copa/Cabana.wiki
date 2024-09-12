@@ -2,10 +2,10 @@
 Cabana::Grid provides a conjugate gradient structured solver for use with grid field data.
 
 ## Implementation
-[Cabana_Grid_ReferenceStructuredSolver.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_ReferenceStructuredSolver.hpp)
+[Cabana_Grid_ReferenceStructuredSolver.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_ReferenceStructuredSolver.hpp)
 
 ## Examples
-- [Structured Solver Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstHypreStructuredSolver3d.hpp) (used to verify HYPRE solutions)
+- [Structured Solver Unit Test](https://github.com/ECP-copa/Cabana/blob/master/grid/unit_test/tstHypreStructuredSolver3d.hpp) (used to verify HYPRE solutions)
 
 ## Usage
 ```C++

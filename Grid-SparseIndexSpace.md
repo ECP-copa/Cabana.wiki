@@ -4,7 +4,7 @@ The Cabana::Grid SparseIndexSpace creates an index space for a sparse grid durin
 
 ## Implementation
 
-Header File: [Cabana_Grid_SparseIndexSpace.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_SparseIndexSpace.hpp)
+Header File: [Cabana_Grid_SparseIndexSpace.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_SparseIndexSpace.hpp)
 
 Usage: Store information of valid/occupied grid tiles; insert and search for specific tiles/cells.
 

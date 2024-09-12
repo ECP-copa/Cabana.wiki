@@ -5,11 +5,11 @@ The figure below shows one local domain, where geometric information is highligh
 ![Local mesh](./images/local_mesh.png)
 
 ## Implementation
-[Cabana_Grid_LocalMesh.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_LocalMesh.hpp)
+[Cabana_Grid_LocalMesh.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_LocalMesh.hpp)
 
 ## Examples
-- [Local Mesh Example](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/07_local_mesh/local_mesh_example.cpp)
-- [Local Mesh Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstLocalMesh.hpp)
+- [Local Mesh Example](https://github.com/ECP-copa/Cabana/blob/master/example/grid_tutorial/07_local_mesh/local_mesh_example.cpp)
+- [Local Mesh Unit Test](https://github.com/ECP-copa/Cabana/blob/master/grid/unit_test/tstLocalMesh.hpp)
 
 ## Usage
 ```C++

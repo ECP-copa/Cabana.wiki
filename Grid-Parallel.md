@@ -2,10 +2,10 @@
 Cabana::Grid provides capabilities for parallel iteration over structured grids which directly use linear and multi-dimensional `Kokkos::parallel_for` for `Cabana::Grid::grid_parallel_for`.
 
 ## Implementation
-[Cabana_Grid_Parallel.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_Parallel.hpp)
+[Cabana_Grid_Parallel.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_Parallel.hpp)
 
 ## Examples
-- [Grid Parallel Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstParallel.hpp)
+- [Grid Parallel Unit Test](https://github.com/ECP-copa/Cabana/blob/master/grid/unit_test/tstParallel.hpp)
 
 ## Usage
 ```C++

@@ -5,11 +5,11 @@ The figure below highlights that the global mesh holds information for the total
 ![Global mesh](./images/global_mesh.png)
 
 ## Implementation
-[Cabana_Grid_GlobalMesh.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_GlobalMesh.hpp)
+[Cabana_Grid_GlobalMesh.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_GlobalMesh.hpp)
 
 ## Examples
-- [Global Mesh Example](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/02_global_mesh/global_mesh_example.cpp)
-- [Global Mesh Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstGlobalMesh.hpp)
+- [Global Mesh Example](https://github.com/ECP-copa/Cabana/blob/master/example/grid_tutorial/02_global_mesh/global_mesh_example.cpp)
+- [Global Mesh Unit Test](https://github.com/ECP-copa/Cabana/blob/master/grid/unit_test/tstGlobalMesh.hpp)
 
 ## Usage
 ```C++

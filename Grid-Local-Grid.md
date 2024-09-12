@@ -16,11 +16,11 @@ These shared or boundary index spaces can similarly be created with `Ghost` inde
 ![Ghost shared/boundary index space](./images/local_grid_index_space_shared_ghost.png)
 
 ## Implementation
-[Cabana_Grid_LocalGrid.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_LocalGrid.hpp)
+[Cabana_Grid_LocalGrid.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_LocalGrid.hpp)
 
 ## Examples
-- [Local Grid Example](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/06_local_grid/local_grid_example.cpp)
-- [Local Grid Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstLocalGrid.hpp)
+- [Local Grid Example](https://github.com/ECP-copa/Cabana/blob/master/example/grid_tutorial/06_local_grid/local_grid_example.cpp)
+- [Local Grid Unit Test](https://github.com/ECP-copa/Cabana/blob/master/grid/unit_test/tstLocalGrid.hpp)
 
 ## Usage
 ```C++

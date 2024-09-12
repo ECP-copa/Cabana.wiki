@@ -5,11 +5,11 @@ The figure below again shows one local domain, where the field data is now highl
 ![Array](./images/array.png)
 
 ## Implementation
-[Cabana_Grid_Array.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_Array.hpp)
+[Cabana_Grid_Array.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_Array.hpp)
 
 ## Examples
-- [Array Example](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/08_array/array_example.cpp)
-- [Array Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstArray3d.hpp)
+- [Array Example](https://github.com/ECP-copa/Cabana/blob/master/example/grid_tutorial/08_array/array_example.cpp)
+- [Array Unit Test](https://github.com/ECP-copa/Cabana/blob/master/grid/unit_test/tstArray3d.hpp)
 
 ## Usage
 ```C++

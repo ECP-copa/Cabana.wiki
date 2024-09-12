@@ -2,10 +2,10 @@
 The Cabana::Grid Halo enables grid data uniquely owned by one rank to be shared with neighboring ranks as ghost data. The grid `Halo` class stores the communication plan and the `gather` and `scatter` functions perform the communication.
 
 ## Implementation
-[Cabana_Grid_Halo.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_Halo.hpp)
+[Cabana_Grid_Halo.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_Halo.hpp)
 
 ## Examples
-- [Grid Halo Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstHalo3d.hpp)
+- [Grid Halo Unit Test](https://github.com/ECP-copa/Cabana/blob/master/grid/unit_test/tstHalo3d.hpp)
 
 ## Usage
 ```C++

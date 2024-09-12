@@ -3,7 +3,7 @@
 Grid data can be output from the BOV writer in Cabana_Grid.
 
 ### Implementation
-[Cabana_Grid_BovWriter.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_BovWriter.hpp)
+[Cabana_Grid_BovWriter.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_BovWriter.hpp)
 
 #### Interface
 ```C++
@@ -11,7 +11,7 @@ Grid data can be output from the BOV writer in Cabana_Grid.
 ```
 
 #### Examples
-- [BOV Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstBovWriter.hpp)
+- [BOV Unit Test](https://github.com/ECP-copa/Cabana/blob/master/grid/unit_test/tstBovWriter.hpp)
 
 ### Usage
 ```C++

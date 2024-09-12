@@ -6,11 +6,11 @@ Cabana::Grid provides the B-Spline related interfaces for interpolation with uni
 - 3 — Cubic
 
 ## Implementation
-[Cabana_Grid_Splines.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_Splines.hpp)
+[Cabana_Grid_Splines.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_Splines.hpp)
 
 ## Examples
-- [Spline Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstSplines.hpp)
-- [Spline Evaluation Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstSplineEvaluation3d.hpp)
+- [Spline Unit Test](https://github.com/ECP-copa/Cabana/blob/master/grid/unit_test/tstSplines.hpp)
+- [Spline Evaluation Unit Test](https://github.com/ECP-copa/Cabana/blob/master/grid/unit_test/tstSplineEvaluation3d.hpp)
 
 ## Usage
 ```C++

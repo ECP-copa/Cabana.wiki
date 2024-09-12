@@ -3,10 +3,10 @@ Cabana::Grid provides methods for interpolating data back and forth between part
 ![Interpolation](./images/interpolation.png)
 
 ## Implementation
-[Cabana_Grid_Interpolation.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_Interpolation.hpp)
+[Cabana_Grid_Interpolation.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_Interpolation.hpp)
 
 ## Examples
-- [Interpolation Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstInterpolation3d.hpp)
+- [Interpolation Unit Test](https://github.com/ECP-copa/Cabana/blob/master/grid/unit_test/tstInterpolation3d.hpp)
 
 ## Usage
 ```C++

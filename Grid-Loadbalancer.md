@@ -6,7 +6,7 @@ The class is only available if the CMake flag `Cabana_ENABLE_ALL` is set, which 
 
 The class is in use for the [ExaMPM]() and [CabanaMD]() mini apps.
 A more hands on example is present there.
-More details, albeit less close to the actual (complex) use case, [is available](https://github.com/ECP-copa/Cabana/tree/master/example/cajita_tutorial/15_all_loadbalancer) in this repository under the grid tutorial section.
+More details, albeit less close to the actual (complex) use case, [is available](https://github.com/ECP-copa/Cabana/tree/master/example/grid_tutorial/15_all_loadbalancer) in this repository under the grid tutorial section.
 
 In general, the library and class require a scalar work from each rank that is used as the metric for balancing.
 
@@ -38,7 +38,7 @@ Note, this method causes all to all communication.
 ## Implementation
 
 Header Files:
-[Cabana_Grid_LoadBalancer.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_LoadBalancer.hpp)
+[Cabana_Grid_LoadBalancer.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_LoadBalancer.hpp)
 
 ## Interface
 
@@ -59,7 +59,7 @@ A very basic framework is:
         /* Update everything depending on the global grid */
     }
 
-A more in depth example is available in the grid tutorial section [here](https://github.com/ECP-copa/Cabana/tree/master/example/cajita_tutorial/15_all_loadbalancer).
+A more in depth example is available in the grid tutorial section [here](https://github.com/ECP-copa/Cabana/tree/master/example/grid_tutorial/15_all_loadbalancer).
 
 In the ExaMPM mini app the load balancer is called from the [`Solver` class](https://github.com/ECP-copa/ExaMPM/blob/master/src/ExaMPM_Solver.hpp). (TODO PR #29)
 The optional load balancer calls are in `ExaMPM_ENABLE_LB` preprocessor guards.

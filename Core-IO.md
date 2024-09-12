@@ -57,7 +57,7 @@ Cabana::Experimental::SiloParticleOutput::writeTimeStep()
 ```
 
 #### Examples
-- [ParticleList Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstSiloParticleOutput.hpp)
+- [Silo Unit Test](https://github.com/ECP-copa/Cabana/blob/master/grid/unit_test/tstSiloParticleOutput.hpp)
 
 ### Usage
 ```C++

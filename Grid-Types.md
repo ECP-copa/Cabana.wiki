@@ -5,7 +5,7 @@ Geometric entity types are shown in the figure below:
 ![Entity types](./images/mesh_types.png)
 
 ## Implementation
-Header File: [Cabana_Grid_Types.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_Types.hpp)
+Header File: [Cabana_Grid_Types.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_Types.hpp)
 
 ## Types
 - Spatial dimension index: `Dim`
@@ -15,6 +15,6 @@ Header File: [Cabana_Grid_Types.hpp](https://github.com/ECP-copa/Cabana/blob/mas
 - Mesh type: `UniformMesh`, `NonUniformMesh`, `SparseMesh`
 
 ## Examples
-- [Types Example](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/01_types/types_example.cpp)
+- [Types Example](https://github.com/ECP-copa/Cabana/blob/master/example/grid_tutorial/01_types/types_example.cpp)
 
 This is part of the [Programming Guide](https://github.com/ECP-copa/Cabana/wiki/2-Programming-Guide) series

@@ -5,11 +5,11 @@ The figure below highlights that the global grid defines indexing information (r
 ![Global grid](./images/global_grid.png)
 
 ## Implementation
-[Cabana_Grid_GlobalGrid.hpp](https://github.com/ECP-copa/Cabana/blob/master/cajita/src/Cabana_Grid_GlobalGrid.hpp)
+[Cabana_Grid_GlobalGrid.hpp](https://github.com/ECP-copa/Cabana/blob/master/grid/src/Cabana_Grid_GlobalGrid.hpp)
 
 ## Examples
-- [Global Grid Example](https://github.com/ECP-copa/Cabana/blob/master/example/cajita_tutorial/04_global_grid/global_grid_example.cpp)
-- [Global Grid Unit Test](https://github.com/ECP-copa/Cabana/blob/master/cajita/unit_test/tstGlobalGrid.hpp)
+- [Global Grid Example](https://github.com/ECP-copa/Cabana/blob/master/example/grid_tutorial/04_global_grid/global_grid_example.cpp)
+- [Global Grid Unit Test](https://github.com/ECP-copa/Cabana/blob/master/grid/unit_test/tstGlobalGrid.hpp)
 
 ## Usage
 ```C++
