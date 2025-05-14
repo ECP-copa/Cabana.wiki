@@ -1,4 +1,4 @@
-In order to run unit tests, GTest must be available; if in a non-standard location, pass the location 
+In order to run unit tests, GTest must be available ([see Dependencies](https://github.com/ECP-copa/Cabana/wiki/Build-Dependencies)); if in a non-standard location, pass the location 
 to CMake in addition to Kokkos (and any other optional libraries): `-DCMAKE_PREFIX_PATH="$KOKKOS_PATH;$GTEST_PATH"`
 
 If tests are enabled you can run the Cabana unit test
