@@ -2,7 +2,7 @@ In order to run unit tests, GTest must be available ([see Dependencies](https://
 to CMake in addition to Kokkos (and any other optional libraries): `-DCMAKE_PREFIX_PATH="$KOKKOS_PATH;$GTEST_PATH"`
 
 If tests are enabled you can run the Cabana unit test
-suite by running ``ctest``. A successful test output should look something like
+suite by running ``ctest`` from the build folder. A successful test output should look something like
 this (with different tests depending on the version of Cabana and your configuration options):
 
 ```bash
