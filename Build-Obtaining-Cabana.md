@@ -9,10 +9,10 @@ refer to as ``./kokkos`` (you may find it useful to add the full path as a varia
    git clone https://github.com/kokkos/kokkos.git
 ```
 
-Most head versions of Kokkos should work, but the current minimum supported version is *3.2* (note that versions prior to 3.0 did not offer CMake builds). You can switch to a specific release (for example, 3.4.01) with:
+Most head versions of Kokkos should work, but the current minimum supported version is *4.1*. You can switch to a specific release (for example, 4.6.01) with:
 ```
    git pull origin
-   git checkout 3.4.01
+   git checkout 4.6.01
 ```
 
 ## Obtaining Cabana
@@ -24,10 +24,10 @@ library into a directory we will refer to as `./Cabana` (you may find it useful 
    git clone https://github.com/ECP-copa/Cabana.git
 ```
 
-You can switch to a specific release (for example, 0.4.0) with:
+You can switch to a specific release (for example, 0.7.0) with:
 ```
    git pull origin
-   git checkout 0.4.0
+   git checkout 0.7.0
 ```
 
 ## Spack
