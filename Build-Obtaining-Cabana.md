@@ -32,4 +32,4 @@ You can switch to a specific release (for example, 0.4.0) with:
 
 ## Spack
 
-A spack package for Cabana is also available: https://spack.readthedocs.io/en/latest/package_list.html#cabana
+A spack package for Cabana is also available: https://packages.spack.io/package.html?name=cabana
