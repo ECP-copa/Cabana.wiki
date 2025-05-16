@@ -18,7 +18,7 @@ To require building Cabana with ArborX, add `-D Cabana_REQUIRE_ARBORX=ON`.
 ## heFFTe
 heFFTe provides performance portable 3D fast Fourier transforms in Cabana.
 
-Instructions for building heFFTe are available: https://bitbucket.org/icl/heffte
+Instructions for building heFFTe are available: https://github.com/icl-utk-edu/heffte
 
 To require building Cabana with heFFTe, add `-D Cabana_REQUIRE_HEFFTE=ON`.
 
